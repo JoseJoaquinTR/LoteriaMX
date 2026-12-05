@@ -1,0 +1,16 @@
+package com.itson.cliente.dominio;
+
+/**
+ * Fachada del dominio del cliente. Solo reparte el trabajo a las entidades
+ * (Jugador, Tablero, HistorialCartas...): las reglas del juego viven en ellas.
+ */
+public interface IDominio {
+
+    JugadorInfo crearJugadorLocal(int id, String nombre, String avatar);
+
+    void guardarCartaHistorial(int numero, String nombre, String imagen);
+
+    boolean marcarCasilla(int fila, int columna);
+
+    ResultadoJugada reclamarJugada(TipoJugada tipo);
+}

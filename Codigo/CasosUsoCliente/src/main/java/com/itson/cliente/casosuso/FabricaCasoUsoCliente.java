@@ -1,0 +1,16 @@
+package com.itson.cliente.casosuso;
+
+import com.itson.cliente.dominio.IDominio;
+
+/**
+ * Unica forma de obtener el caso de uso desde fuera del componente.
+ */
+public final class FabricaCasoUsoCliente {
+
+    private FabricaCasoUsoCliente() {
+    }
+
+    public static ICasoUsoCliente crear(IDominio dominio, int puertoLocal) {
+        return new CasoUsoJugarPartida(dominio, puertoLocal);
+    }
+}

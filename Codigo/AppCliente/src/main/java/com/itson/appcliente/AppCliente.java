@@ -1,18 +1,24 @@
 package com.itson.appcliente;
 
-import com.itson.adaptadorred.cliente.comun.EmisorRedCliente;
-import com.itson.adaptadorred.cliente.jugarpartida.ReceptorRedCliente;
-import com.itson.cliente.casosuso.CasoUsoJugarPartida;
+import com.itson.adaptadorred.cliente.EmisorRedCliente;
+import com.itson.adaptadorred.cliente.ReceptorRedCliente;
+import com.itson.cliente.casosuso.FabricaCasoUsoCliente;
+import com.itson.cliente.casosuso.ICasoUsoCliente;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
 import com.itson.cliente.casosuso.dto.NivelDTO;
-import com.itson.cliente.dominio.reglas.DominioLoteria;
+import com.itson.cliente.dominio.FabricaDominio;
+import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.ensamblador.EnsambladorComunicacion;
 import java.io.IOException;
 import javax.swing.SwingUtilities;
-import mvcjugarpartida.controlador.Controlador;
-import mvcjugarpartida.modelo.ModeloPartida;
-import mvcjugarpartida.vista.FrmPartida;
+import mvcjugarpartida.Controlador;
+import mvcjugarpartida.FrmPartida;
+import mvcjugarpartida.ModeloPartida;
 
+/**
+ * Raiz de composicion del cliente: crea los componentes y los conecta. No tiene
+ * logica del juego.
+ */
 public class AppCliente {
 
     private static final NivelDTO NIVEL = NivelDTO.BASICO;
@@ -22,19 +28,15 @@ public class AppCliente {
     private static final int PUERTO_LOCAL = 6001;
 
     public static void main(String[] args) throws IOException {
-        CasoUsoJugarPartida casoUso = new CasoUsoJugarPartida();
-        casoUso.setDominio(new DominioLoteria());
-
+        ICasoUsoCliente casoUso = FabricaCasoUsoCliente.crear(FabricaDominio.crear(), PUERTO_LOCAL);
         JugadorJuegoDTO jugadorLocal = casoUso.crearJugador(ID_JUGADOR, "Jugador" + ID_JUGADOR, "/avatars/image " + ID_JUGADOR + ".png");
-        casoUso.setJugadorLocal(jugadorLocal);
-        casoUso.setPuertoLocal(PUERTO_LOCAL);
 
         ModeloPartida modelo = new ModeloPartida(casoUso, jugadorLocal, NIVEL);
         casoUso.setObservador(modelo);
 
         ReceptorRedCliente receptor = new ReceptorRedCliente();
         receptor.setCasoUso(casoUso);
-        var dispatcher = EnsambladorComunicacion.ensamblar(PUERTO_LOCAL, receptor);
+        IDispatcher dispatcher = EnsambladorComunicacion.ensamblar(PUERTO_LOCAL, receptor);
 
         EmisorRedCliente emisorRed = new EmisorRedCliente();
         emisorRed.setDispatcher(dispatcher);

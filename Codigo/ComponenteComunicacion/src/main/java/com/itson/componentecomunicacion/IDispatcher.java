@@ -1,9 +1,10 @@
 package com.itson.componentecomunicacion;
 
 /**
- * Lo usa la aplicacion para mandar bytes a una IP y puerto.
+ * Puerto de salida del componente: la aplicacion lo usa para mandar bytes a
+ * una IP y puerto.
  */
 public interface IDispatcher {
 
-    public void enviar(byte[] datos, String ip, int puerto);
+    void enviar(byte[] datos, String ip, int puerto);
 }

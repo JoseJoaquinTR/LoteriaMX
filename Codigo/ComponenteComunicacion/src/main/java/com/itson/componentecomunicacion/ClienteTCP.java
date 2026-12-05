@@ -9,14 +9,14 @@ import java.net.Socket;
  * (abre, escribe y cierra). Es singleton: como no guarda ninguna conexion
  * abierta, una sola instancia sirve para todos los Dispatcher.
  */
-public class ClienteTCP implements IObservadorEnvio {
+class ClienteTCP implements IObservadorEnvio {
 
     private static final ClienteTCP instancia = new ClienteTCP();
 
     private ClienteTCP() {
     }
 
-    public static ClienteTCP getInstance() {
+    static ClienteTCP getInstance() {
         return instancia;
     }
 

@@ -1,15 +1,17 @@
 package com.itson.componentecomunicacion;
 
 /**
- * Crea el Dispatcher, le inyecta por setter la unica instancia de ClienteTCP
- * como observador y lo arranca. La aplicacion solo recibe IDispatcher.
+ * Fabrica del lado de envio: crea el Dispatcher y le inyecta por setter la unica
+ * instancia de ClienteTCP como observador. Quien la usa solo recibe IDispatcher.
  */
-public class DispatcherFactory {
+public final class DispatcherFactory {
 
-    public IDispatcher crearDispatcher() {
+    private DispatcherFactory() {
+    }
+
+    public static IDispatcher crear() {
         Dispatcher dispatcher = new Dispatcher();
         dispatcher.setObservadorEnvio(ClienteTCP.getInstance());
-        dispatcher.iniciar();
         return dispatcher;
     }
 }

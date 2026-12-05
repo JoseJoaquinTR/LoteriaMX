@@ -6,26 +6,27 @@ import java.net.Socket;
 
 /**
  * Escucha en un puerto. Conexion intermitente: por cada conexion lee todos los
- * bytes hasta que el otro lado cierra y se los pasa al Receptor.
+ * bytes hasta que el otro lado cierra y se los pasa al Receptor. Es el unico
+ * lugar con un hilo, porque ServerSocket.accept() bloquea.
  */
-public class ServidorTCP {
+class ServidorTCP {
 
     private int puerto;
     private Receptor receptor;
 
-    public void setPuerto(int puerto) {
+    void setPuerto(int puerto) {
         this.puerto = puerto;
     }
 
-    public void setReceptor(Receptor receptor) {
+    void setReceptor(Receptor receptor) {
         this.receptor = receptor;
     }
 
     /**
-     * Abre el puerto aqui mismo para que un error, por ejemplo un puerto ocupado
+     * Abre el puerto aqui mismo para que un error, por ejemplo un puerto ocupado,
      * se detecte al arrancar, y luego acepta conexiones en otro hilo.
      */
-    public void iniciar() throws IOException {
+    void iniciar() throws IOException {
         if (receptor == null) {
             throw new IllegalStateException("No se ha configurado el receptor. Use setReceptor() primero.");
         }
@@ -34,7 +35,7 @@ public class ServidorTCP {
             while (!servidor.isClosed()) {
                 try (Socket conexion = servidor.accept()) {
                     byte[] datos = conexion.getInputStream().readAllBytes();
-                    receptor.encolar(datos, conexion.getInetAddress().getHostAddress());
+                    receptor.notificar(datos, conexion.getInetAddress().getHostAddress());
                 } catch (IOException e) {
                     System.err.println("Error al recibir en el puerto " + puerto + ": " + e.getMessage());
                 }

@@ -1,24 +1,28 @@
 package com.itson.servidor.dominio;
 
-import com.itson.servidor.dominio.entidades.Carta;
-import com.itson.servidor.dominio.entidades.Jugador;
-import com.itson.servidor.dominio.entidades.Mazo;
-import com.itson.servidor.dominio.enums.TipoJugada;
 import java.util.List;
 
+/**
+ * Puerto del dominio del servidor. Es lo unico que ven los casos de uso: la
+ * Partida (raiz del agregado) y sus entidades quedan dentro del componente.
+ */
 public interface IPartida {
 
-    Jugador registrarJugador(int id, String nombre, String avatar, String ip, int puerto);
+    void registrarJugador(int id, String nombre, String avatar, String ip, int puerto);
 
-    void registrarCartaGritada(Carta carta);
+    /**
+     * Saca la siguiente carta del mazo, la guarda en el historial y la regresa.
+     * Regresa null cuando ya no quedan cartas.
+     */
+    Carta gritarCarta();
 
     void registrarMarca(int idJugador, int fila, int columna);
 
-    void registrarMarca(int idJugador, TipoJugada tipo);
+    void registrarJugada(int idJugador, TipoJugada tipo);
 
-    Mazo getMazo();
+    List<Destinatario> getDestinatarios(int idExcluido);
 
     boolean hayJugadores();
 
-    List<Jugador> getJugadores();
+    EstadoPartida getEstado();
 }
