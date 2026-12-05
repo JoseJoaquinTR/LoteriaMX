@@ -1,6 +1,5 @@
 package com.itson.griton.casosuso;
 
-import com.itson.protocolo.dto.CartaDTO;
 import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.Mensaje;
@@ -8,11 +7,11 @@ import com.itson.protocolo.dto.RegistroDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
 import com.itson.servidor.dominio.Carta;
 import com.itson.servidor.dominio.IPartida;
-import com.itson.servidor.dominio.TipoJugada;
 
 /**
  * Caso de uso Jugar partida del Griton. No tiene hilos ni temporizador: quien
- * lo maneja (AppServidor) decide cada cuanto pedir la siguiente carta.
+ * lo maneja (AppServidor) decide cada cuanto pedir la siguiente carta. Tampoco
+ * tiene reglas del juego: las decide la Partida.
  */
 class CasoUsoJugarPartida implements ICasoUsoGriton {
 
@@ -20,6 +19,7 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
 
     private final IPartida partida;
     private IEmisorRedServidor emisor;
+    private boolean resultadoEnviado;
 
     CasoUsoJugarPartida(IPartida partida) {
         this.partida = partida;
@@ -31,20 +31,28 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
     }
 
     @Override
-    public boolean gritarCarta() {
-        Carta carta = partida.gritarCarta();
-        if (carta == null) {
-            emisor.enviarATodos(new Mensaje(TipoMensaje.FIN_MAZO, ID_GRITON, null));
-            return false;
+    public void jugadorRegistrado(int idJugador, RegistroDTO registro) {
+        try {
+            partida.registrarJugador(idJugador, registro.nombre(), registro.avatar(), MapeadorDTO.aNumeros(registro.tablero()));
+        } catch (IllegalArgumentException e) {
+            // Un tablero mal formado no se registra: ese jugador no entra a la partida.
         }
-        CartaDTO dto = new CartaDTO(carta.getNumero(), carta.getNombre(), carta.getImagen());
-        emisor.enviarATodos(new Mensaje(TipoMensaje.CARTA_CANTADA, ID_GRITON, dto));
-        return true;
     }
 
     @Override
-    public void jugadorRegistrado(int idJugador, RegistroDTO registro) {
-        partida.registrarJugador(idJugador, registro.nombre(), registro.avatar());
+    public void iniciarJuego() {
+        emisor.enviarATodos(new Mensaje(TipoMensaje.INICIO_JUEGO, ID_GRITON, MapeadorDTO.aDTO(partida.getJugadores())));
+    }
+
+    @Override
+    public boolean gritarCarta() {
+        Carta carta = partida.gritarCarta();
+        if (carta == null) {
+            enviarResultado();
+            return false;
+        }
+        emisor.enviarATodos(new Mensaje(TipoMensaje.CARTA_CANTADA, ID_GRITON, MapeadorDTO.aDTO(carta)));
+        return true;
     }
 
     @Override
@@ -55,12 +63,29 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
 
     @Override
     public void jugadaReclamadaRecibida(int idJugador, JugadaDTO jugada) {
-        partida.registrarJugada(idJugador, TipoJugada.valueOf(jugada.tipo()));
+        if (!partida.registrarJugada(idJugador, MapeadorDTO.aTipoJugada(jugada.tipo()))) {
+            emisor.enviarA(new Mensaje(TipoMensaje.JUGADA_RECHAZADA, idJugador, jugada), idJugador);
+            return;
+        }
         emisor.enviarATodosExcepto(new Mensaje(TipoMensaje.RECLAMAR_JUGADA, idJugador, jugada), idJugador);
+        if (partida.estaTerminada()) {
+            enviarResultado();
+        }
     }
 
     @Override
     public boolean hayJugadores() {
         return partida.hayJugadores();
+    }
+
+    /**
+     * Avisa a todos quien gano y la tabla de posiciones, una sola vez.
+     */
+    private synchronized void enviarResultado() {
+        if (resultadoEnviado) {
+            return;
+        }
+        resultadoEnviado = true;
+        emisor.enviarATodos(new Mensaje(TipoMensaje.FIN_PARTIDA, ID_GRITON, MapeadorDTO.aDTO(partida.getResultado())));
     }
 }

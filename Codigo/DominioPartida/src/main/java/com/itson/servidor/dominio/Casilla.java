@@ -4,11 +4,13 @@ class Casilla {
 
     private final int fila;
     private final int columna;
+    private final Carta carta;
     private boolean marcada;
 
-    Casilla(int fila, int columna) {
+    Casilla(int fila, int columna, Carta carta) {
         this.fila = fila;
         this.columna = columna;
+        this.carta = carta;
     }
 
     boolean esLaPosicion(int fila, int columna) {
@@ -21,5 +23,9 @@ class Casilla {
 
     boolean isMarcada() {
         return marcada;
+    }
+
+    Carta getCarta() {
+        return carta;
     }
 }

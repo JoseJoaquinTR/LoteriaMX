@@ -28,4 +28,11 @@ class Puntaje {
         jugada.marcarJugada();
         return ResultadoJugada.VALIDA;
     }
+
+    /**
+     * Otro jugador gano este puntaje: ya no esta disponible para este jugador.
+     */
+    void bloquearJugada(TipoJugada tipo) {
+        jugadas.get(tipo).marcarJugada();
+    }
 }

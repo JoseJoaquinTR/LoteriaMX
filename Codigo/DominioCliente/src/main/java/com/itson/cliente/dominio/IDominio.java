@@ -13,4 +13,9 @@ public interface IDominio {
     boolean marcarCasilla(int fila, int columna);
 
     ResultadoJugada reclamarJugada(TipoJugada tipo);
+
+    /**
+     * Otro jugador gano este puntaje: el jugador local ya no puede reclamarlo.
+     */
+    void registrarJugadaDeOtro(TipoJugada tipo);
 }

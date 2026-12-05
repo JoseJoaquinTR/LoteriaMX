@@ -3,6 +3,7 @@ package com.itson.adaptadorred.cliente;
 import com.itson.cliente.casosuso.IEmisorRed;
 import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.protocolo.dto.Mensaje;
+import com.itson.protocolo.traduccion.TraductorMensajes;
 
 public class EmisorRedCliente implements IEmisorRed {
 

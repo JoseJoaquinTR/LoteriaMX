@@ -3,6 +3,7 @@ package mvcjugarpartida;
 import com.itson.cliente.casosuso.dto.CartaJuegoDTO;
 import com.itson.cliente.casosuso.dto.CasillaJuegoDTO;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
+import com.itson.cliente.casosuso.dto.ResultadoPartidaDTO;
 import com.itson.cliente.casosuso.dto.TipoJugadaDTO;
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
@@ -198,7 +199,17 @@ public class FrmPartida extends JFrame implements IObservador {
                 mostrarTableroRemoto(modelo);
             case MENSAJE ->
                 mostrarMensajeDelModelo(modelo);
+            case FIN_PARTIDA ->
+                mostrarResultados(modelo);
         }
+    }
+
+    private void mostrarResultados(IModelo modelo) {
+        ResultadoPartidaDTO resultado = modelo.getResultado();
+        if (resultado == null) {
+            return;
+        }
+        SwingUtilities.invokeLater(() -> new FrmResultados(this, resultado, null).setVisible(true));
     }
 
     private void mostrarCartaGritada(IModelo modelo) {

@@ -31,6 +31,10 @@ class Jugador {
         return puntaje.reclamarJugada(tipo, tablero);
     }
 
+    void registrarJugadaDeOtro(TipoJugada tipo) {
+        puntaje.bloquearJugada(tipo);
+    }
+
     JugadorInfo aInfo() {
         List<CasillaInfo> casillas = new ArrayList<>();
         for (Casilla casilla : tablero.getCasillas()) {

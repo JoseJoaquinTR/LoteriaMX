@@ -6,6 +6,7 @@ import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.RegistroDTO;
+import com.itson.protocolo.traduccion.TraductorMensajes;
 
 public class ReceptorRedServidor implements IReceptorExterno {
 

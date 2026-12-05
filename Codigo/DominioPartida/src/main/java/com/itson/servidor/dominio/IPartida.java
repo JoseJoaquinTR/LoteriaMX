@@ -1,24 +1,47 @@
 package com.itson.servidor.dominio;
 
+import java.util.List;
+
 /**
  * Puerto del dominio del servidor. Es lo unico que ven los casos de uso: la
  * Partida (raiz del agregado) y sus entidades quedan dentro del componente.
  */
 public interface IPartida {
 
-    void registrarJugador(int id, String nombre, String avatar);
+    /**
+     * @param numerosCartas las 16 cartas del tablero del jugador, por filas
+     */
+    void registrarJugador(int id, String nombre, String avatar, int[] numerosCartas);
 
     /**
      * Saca la siguiente carta del mazo, la guarda en el historial y la regresa.
-     * Regresa null cuando ya no quedan cartas.
+     * Regresa null cuando la partida ya termino o cuando se acaba el mazo (en
+     * ese caso termina la partida y gana quien tenga mas puntos).
      */
     Carta gritarCarta();
 
     void registrarMarca(int idJugador, int fila, int columna);
 
-    void registrarJugada(int idJugador, TipoJugada tipo);
+    /**
+     * Registra un puntaje reclamado. Regresa false si ese puntaje ya lo gano
+     * otro jugador o si la partida no esta en curso. Si es la Llena, el jugador
+     * gana y la partida termina.
+     */
+    boolean registrarJugada(int idJugador, TipoJugada tipo);
 
     boolean hayJugadores();
+
+    boolean estaTerminada();
+
+    /**
+     * Los jugadores de la partida con su tablero, en orden de registro.
+     */
+    List<JugadorInfo> getJugadores();
+
+    /**
+     * Quien gano (-1 si la partida no ha terminado) y la tabla de posiciones.
+     */
+    ResultadoPartida getResultado();
 
     EstadoPartida getEstado();
 }

@@ -7,6 +7,7 @@ import com.itson.cliente.casosuso.dto.CasillaJuegoDTO;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
 import com.itson.cliente.casosuso.dto.NivelDTO;
 import com.itson.cliente.casosuso.dto.ResultadoJugadaDTO;
+import com.itson.cliente.casosuso.dto.ResultadoPartidaDTO;
 import com.itson.cliente.casosuso.dto.TipoJugadaDTO;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -41,6 +42,7 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
     private TipoJugadaDTO jugadaActual;
     private int idJugadorAfectado;
     private String mensaje;
+    private ResultadoPartidaDTO resultado;
     private EventoModelo evento;
 
     public ModeloPartida(ICasoUso casoUso, JugadorJuegoDTO jugadorLocal, NivelDTO nivel) {
@@ -67,19 +69,35 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
     }
 
     @Override
+    public synchronized void jugadoresPartida(List<JugadorJuegoDTO> remotos) {
+        for (JugadorJuegoDTO remoto : remotos) {
+            agregarJugadorRemoto(remoto);
+        }
+    }
+
+    @Override
     public synchronized void cartaGritada(CartaJuegoDTO cartaRecibida) {
         mensaje = null;
-        casoUso.guardarCartaHistorial(cartaRecibida);
         cartaActual = cartaRecibida;
         historialCartas.add(cartaRecibida);
         notificar(EventoModelo.CARTA_GRITADA);
     }
 
     @Override
-    public synchronized void noCarta() {
-        mensaje = "Ya no quedan cartas en el mazo";
-        cartaActual = null;
+    public synchronized void jugadaRechazada(TipoJugadaDTO tipo) {
+        jugadasMarcadas.remove(new MarcaJugada(jugadorLocal.id(), tipo));
+        jugadaActual = tipo;
+        idJugadorAfectado = jugadorLocal.id();
+        notificar(EventoModelo.JUGADA_MARCADA);
+        mensaje = "Ese puntaje ya lo gano otro jugador";
         notificar(EventoModelo.MENSAJE);
+    }
+
+    @Override
+    public synchronized void partidaTerminada(ResultadoPartidaDTO resultado) {
+        this.resultado = resultado;
+        mensaje = null;
+        notificar(EventoModelo.FIN_PARTIDA);
     }
 
     public synchronized void marcarCasilla(CasillaJuegoDTO casillaSeleccionada) {
@@ -182,6 +200,11 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
     @Override
     public String getMensaje() {
         return mensaje;
+    }
+
+    @Override
+    public ResultadoPartidaDTO getResultado() {
+        return resultado;
     }
 
     @Override

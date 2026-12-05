@@ -1,4 +1,4 @@
-package com.itson.adaptadorred.cliente;
+package com.itson.protocolo.traduccion;
 
 import com.itson.protocolo.dto.Mensaje;
 import java.io.ByteArrayInputStream;
@@ -10,15 +10,16 @@ import java.io.ObjectOutputStream;
 import java.io.UncheckedIOException;
 
 /**
- * Pasa un Mensaje del protocolo a bytes y de bytes a Mensaje. Es un detalle del
- * adaptador: el caso de uso nunca ve bytes.
+ * Pasa un Mensaje del protocolo a bytes y de bytes a Mensaje. Lo usan los
+ * adaptadores de red del cliente y del servidor; los casos de uso nunca ven
+ * bytes. Solo acepta clases del protocolo al leer.
  */
-class TraductorMensajes {
+public class TraductorMensajes {
 
     private static final ObjectInputFilter FILTRO
             = ObjectInputFilter.Config.createFilter("com.itson.protocolo.**;java.lang.*;!*");
 
-    byte[] traducirABytes(Mensaje m) {
+    public byte[] traducirABytes(Mensaje m) {
         try (ByteArrayOutputStream salida = new ByteArrayOutputStream(); ObjectOutputStream objeto = new ObjectOutputStream(salida)) {
             objeto.writeObject(m);
             objeto.flush();
@@ -28,7 +29,7 @@ class TraductorMensajes {
         }
     }
 
-    Mensaje traducirAMensaje(byte[] datos) {
+    public Mensaje traducirAMensaje(byte[] datos) {
         try (ObjectInputStream objeto = new ObjectInputStream(new ByteArrayInputStream(datos))) {
             objeto.setObjectInputFilter(FILTRO);
             return (Mensaje) objeto.readObject();

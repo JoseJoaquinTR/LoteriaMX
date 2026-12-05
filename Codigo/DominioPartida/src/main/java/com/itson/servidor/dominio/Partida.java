@@ -1,23 +1,36 @@
 package com.itson.servidor.dominio;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Raiz del agregado. Solo hay una partida por servidor, por eso no tiene id; y
- * no hay turnos, todos los jugadores marcan a la vez. El jugador solo guarda su
- * puntaje: el tipo de jugada lo conoce la partida, que termina cuando alguien
- * reclama LLENA o cuando se acaba el mazo.
+ * no hay turnos, todos los jugadores marcan a la vez.
+ *
+ * Reglas de Jugar loteria que viven aqui: cada puntaje se gana una sola vez y
+ * vale lo que dice TipoJugada; gana quien hace la Llena y en ese momento
+ * termina la partida; si se acaba el mazo sin Llena, gana quien tenga mas
+ * puntos (en empate, quien llego primero a ese puntaje).
  */
 class Partida implements IPartida {
 
-    private static final int PUNTOS_POR_JUGADA = 1;
+    private static final Comparator<Jugador> POR_POSICION = Comparator
+            .comparingInt(Jugador::getPuntaje).reversed()
+            .thenComparingLong(Jugador::getMomentoUltimoPunto)
+            .thenComparingInt(Jugador::getOrdenRegistro);
 
     private final String dificultad;
     private final Mazo mazo = new Mazo();
     private final HistorialCartas historial = new HistorialCartas();
     private final List<Jugador> jugadores = new ArrayList<>();
+    private final Set<TipoJugada> puntajesReclamados = EnumSet.noneOf(TipoJugada.class);
     private EstadoPartida estado = EstadoPartida.ESPERA;
+    private Jugador ganador;
+    private int siguienteRegistro;
+    private long siguienteMomento;
 
     Partida() {
         this("BASICO");
@@ -28,9 +41,10 @@ class Partida implements IPartida {
     }
 
     @Override
-    public synchronized void registrarJugador(int id, String nombre, String avatar) {
+    public synchronized void registrarJugador(int id, String nombre, String avatar, int[] numerosCartas) {
+        Tablero tablero = new Tablero(numerosCartas);
         jugadores.removeIf(j -> j.getId() == id);
-        jugadores.add(new Jugador(id, nombre, avatar));
+        jugadores.add(new Jugador(id, nombre, avatar, tablero, siguienteRegistro++));
         if (estado == EstadoPartida.ESPERA) {
             estado = EstadoPartida.CURSO;
         }
@@ -38,9 +52,12 @@ class Partida implements IPartida {
 
     @Override
     public synchronized Carta gritarCarta() {
+        if (estado == EstadoPartida.FINALIZADA) {
+            return null;
+        }
         Carta carta = mazo.sacarCarta();
         if (carta == null) {
-            finalizar();
+            terminar(ordenarJugadores().stream().findFirst().orElse(null));
             return null;
         }
         historial.agregarCarta(carta);
@@ -56,19 +73,47 @@ class Partida implements IPartida {
     }
 
     @Override
-    public synchronized void registrarJugada(int idJugador, TipoJugada tipo) {
+    public synchronized boolean registrarJugada(int idJugador, TipoJugada tipo) {
         Jugador jugador = buscarJugador(idJugador);
-        if (jugador != null) {
-            jugador.sumarPuntaje(PUNTOS_POR_JUGADA);
-            if (tipo == TipoJugada.LLENA) {
-                finalizar();
-            }
+        if (jugador == null || estado != EstadoPartida.CURSO || puntajesReclamados.contains(tipo)) {
+            return false;
         }
+        puntajesReclamados.add(tipo);
+        jugador.sumarPuntaje(tipo.getPuntos(), siguienteMomento++);
+        if (tipo == TipoJugada.LLENA) {
+            terminar(jugador);
+        }
+        return true;
     }
 
     @Override
     public synchronized boolean hayJugadores() {
         return !jugadores.isEmpty();
+    }
+
+    @Override
+    public synchronized boolean estaTerminada() {
+        return estado == EstadoPartida.FINALIZADA;
+    }
+
+    @Override
+    public synchronized List<JugadorInfo> getJugadores() {
+        List<JugadorInfo> info = new ArrayList<>();
+        for (Jugador jugador : jugadores) {
+            info.add(jugador.aInfo());
+        }
+        return info;
+    }
+
+    @Override
+    public synchronized ResultadoPartida getResultado() {
+        List<Posicion> posiciones = new ArrayList<>();
+        int lugar = 1;
+        for (Jugador jugador : ordenarJugadores()) {
+            posiciones.add(new Posicion(lugar++, jugador.getId(), jugador.getNombre(), jugador.getAvatar(), jugador.getPuntaje()));
+        }
+        int idGanador = ganador == null ? -1 : ganador.getId();
+        return new ResultadoPartida(idGanador, posiciones);
     }
 
     synchronized int getNumJugadores() {
@@ -84,8 +129,15 @@ class Partida implements IPartida {
         return estado;
     }
 
-    private void finalizar() {
+    private void terminar(Jugador ganador) {
+        this.ganador = ganador;
         estado = EstadoPartida.FINALIZADA;
+    }
+
+    private List<Jugador> ordenarJugadores() {
+        List<Jugador> ordenados = new ArrayList<>(jugadores);
+        ordenados.sort(POR_POSICION);
+        return ordenados;
     }
 
     private Jugador buscarJugador(int idJugador) {

@@ -2,8 +2,10 @@ package com.itson.protocolo.mensajes;
 
 public enum TipoMensaje {
     REGISTRAR_JUGADOR,
+    INICIO_JUEGO,
     CARTA_CANTADA,
-    FIN_MAZO,
     MARCAR_CASILLA,
-    RECLAMAR_JUGADA
+    RECLAMAR_JUGADA,
+    JUGADA_RECHAZADA,
+    FIN_PARTIDA
 }

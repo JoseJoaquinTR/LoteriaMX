@@ -11,4 +11,6 @@ public interface IEmisorRedServidor {
     void enviarATodos(Mensaje m);
 
     void enviarATodosExcepto(Mensaje m, int idJugador);
+
+    void enviarA(Mensaje m, int idJugador);
 }

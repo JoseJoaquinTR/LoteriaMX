@@ -5,21 +5,34 @@ class Jugador {
     private final int id;
     private final String nombre;
     private final String avatar;
-    private final Tablero tablero = new Tablero();
+    private final Tablero tablero;
+    private final int ordenRegistro;
     private int puntaje;
+    private long momentoUltimoPunto = Long.MAX_VALUE;
 
-    Jugador(int id, String nombre, String avatar) {
+    Jugador(int id, String nombre, String avatar, Tablero tablero, int ordenRegistro) {
         this.id = id;
         this.nombre = nombre;
         this.avatar = avatar;
+        this.tablero = tablero;
+        this.ordenRegistro = ordenRegistro;
     }
 
     void marcarCasilla(int fila, int columna) {
         tablero.marcarCasilla(fila, columna);
     }
 
-    void sumarPuntaje(int puntos) {
+    /**
+     * Suma los puntos y recuerda cuando llego a su puntaje actual: en un
+     * empate gana quien llego primero.
+     */
+    void sumarPuntaje(int puntos, long momento) {
         puntaje += puntos;
+        momentoUltimoPunto = momento;
+    }
+
+    JugadorInfo aInfo() {
+        return new JugadorInfo(id, nombre, avatar, tablero.getCartas());
     }
 
     int getId() {
@@ -36,5 +49,13 @@ class Jugador {
 
     int getPuntaje() {
         return puntaje;
+    }
+
+    long getMomentoUltimoPunto() {
+        return momentoUltimoPunto;
+    }
+
+    int getOrdenRegistro() {
+        return ordenRegistro;
     }
 }

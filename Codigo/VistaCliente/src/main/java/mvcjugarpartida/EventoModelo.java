@@ -8,5 +8,6 @@ public enum EventoModelo {
     CASILLA_MARCADA,
     JUGADA_MARCADA,
     TABLERO_REMOTO,
-    MENSAJE
+    MENSAJE,
+    FIN_PARTIDA
 }

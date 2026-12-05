@@ -29,4 +29,9 @@ class DominioCliente implements IDominio {
     public ResultadoJugada reclamarJugada(TipoJugada tipo) {
         return jugadorLocal.reclamarJugada(tipo);
     }
+
+    @Override
+    public void registrarJugadaDeOtro(TipoJugada tipo) {
+        jugadorLocal.registrarJugadaDeOtro(tipo);
+    }
 }

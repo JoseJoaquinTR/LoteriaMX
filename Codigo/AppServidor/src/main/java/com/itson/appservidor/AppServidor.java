@@ -9,6 +9,10 @@ import com.itson.griton.casosuso.ICasoUsoGriton;
 import com.itson.servidor.dominio.FabricaPartida;
 import java.io.IOException;
 
+/**
+ * Raiz de composicion del servidor: crea los componentes, los conecta y lleva
+ * el ritmo del Griton (una carta cada INTERVALO_MS). No tiene logica del juego.
+ */
 public class AppServidor {
 
     private static final int PUERTO = 5000;
@@ -34,13 +38,15 @@ public class AppServidor {
             Thread.sleep(500);
         }
 
-        boolean quedanCartas = true;
-        while (quedanCartas) {
+        // El inicio del juego (lo dispara Iniciar partida en la version completa)
+        casoUso.iniciarJuego();
+        while (true) {
             System.out.println((INTERVALO_MS / 1000) + " segundos para la siguiente carta");
             Thread.sleep(INTERVALO_MS);
-            quedanCartas = casoUso.gritarCarta();
+            if (!casoUso.gritarCarta()) {
+                break;
+            }
         }
-
-        System.out.println("Ya no quedan cartas. Se aviso fin de mazo.");
+        System.out.println("La partida termino. Se envio el resultado a los jugadores.");
     }
 }

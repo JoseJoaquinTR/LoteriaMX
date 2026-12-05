@@ -3,6 +3,7 @@ package com.itson.adaptadorred.servidor;
 import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.griton.casosuso.IEmisorRedServidor;
 import com.itson.protocolo.dto.Mensaje;
+import com.itson.protocolo.traduccion.TraductorMensajes;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -39,5 +40,13 @@ public class EmisorRedServidor implements IEmisorRedServidor {
                 dispatcher.enviar(datos, ip, puerto);
             }
         });
+    }
+
+    @Override
+    public void enviarA(Mensaje m, int idJugador) {
+        String ip = ipsJugadores.get(idJugador);
+        if (ip != null) {
+            dispatcher.enviar(traductor.traducirABytes(m), ip, puerto);
+        }
     }
 }

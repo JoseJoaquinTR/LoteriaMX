@@ -4,6 +4,7 @@ import com.itson.cliente.casosuso.dto.CartaJuegoDTO;
 import com.itson.cliente.casosuso.dto.CasillaJuegoDTO;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
 import com.itson.cliente.casosuso.dto.NivelDTO;
+import com.itson.cliente.casosuso.dto.ResultadoPartidaDTO;
 import com.itson.cliente.casosuso.dto.TipoJugadaDTO;
 import java.util.Collection;
 import java.util.List;
@@ -38,4 +39,9 @@ public interface IModelo {
     public int getIdJugadorAfectado();
 
     public String getMensaje();
+
+    /**
+     * Quien gano y la tabla de posiciones; null mientras la partida sigue.
+     */
+    public ResultadoPartidaDTO getResultado();
 }
