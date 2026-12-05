@@ -37880,8 +37880,8 @@
 											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": false,
-											"left": 322,
-											"top": 835,
+											"left": 837,
+											"top": 639,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 15,
@@ -37902,8 +37902,8 @@
 											"visible": null,
 											"font": "Arial;13;0",
 											"parentStyle": false,
-											"left": 324,
-											"top": 820,
+											"left": 838,
+											"top": 624,
 											"height": 13,
 											"alpha": 1.5707963267948966,
 											"distance": 30,
@@ -37924,8 +37924,8 @@
 											"visible": false,
 											"font": "Arial;13;0",
 											"parentStyle": false,
-											"left": 317,
-											"top": 864,
+											"left": 834,
+											"top": 668,
 											"height": 13,
 											"alpha": -1.5707963267948966,
 											"distance": 15,
@@ -37944,7 +37944,7 @@
 										"$ref": "eDeAW42KuO9mDjRKIT7xoA=="
 									},
 									"lineStyle": 1,
-									"points": "328:340;320:856;877.4000000000001:931.4496350364964",
+									"points": "510:340;672:400;672:648;1000:672;1000:824;901.4000000000001:928.2511627906977",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "l/OuzOJfDSFgK/rjIxuLpA=="
@@ -58162,8 +58162,8 @@
 											"font": "Arial;12;0",
 											"parentStyle": false,
 											"containerExtending": true,
-											"left": 688,
-											"top": 297,
+											"left": 849,
+											"top": 136,
 											"height": 12,
 											"alpha": 1.5707963267948966,
 											"distance": 15,
@@ -58185,8 +58185,8 @@
 											"font": "Arial;12;0",
 											"parentStyle": false,
 											"containerExtending": true,
-											"left": 688,
-											"top": 312,
+											"left": 849,
+											"top": 151,
 											"height": 12,
 											"alpha": 1.5707963267948966,
 											"distance": 30,
@@ -58208,8 +58208,8 @@
 											"font": "Arial;12;0",
 											"parentStyle": false,
 											"containerExtending": true,
-											"left": 689,
-											"top": 267,
+											"left": 850,
+											"top": 106,
 											"height": 12,
 											"alpha": -1.5707963267948966,
 											"distance": 15,
@@ -58228,7 +58228,7 @@
 									"tail": {
 										"$ref": "yGQcncKOtB9kL7rqZcKDKw=="
 									},
-									"points": "1079:127;1079:288;300:288;300:142",
+									"points": "895:127;805:127",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "CDWByQvLrYUEWlj3xQWB/Q=="
@@ -104742,9 +104742,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 114.87353515625,
+															"width": 106.869140625,
 															"height": 13,
 															"text": "Interaccion JP MVC"
 														},
@@ -104758,7 +104758,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -105802,7 +105802,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1253,
 															"height": 13
 														},
@@ -105816,7 +105816,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1253,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -105850,7 +105850,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1286,
-																			"width": 111.99169921875,
+																			"width": 102.1337890625,
 																			"height": 13,
 																			"text": "[la marca es válida]"
 																		}
@@ -105885,7 +105885,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1560,
-																			"width": 130.0634765625,
+																			"width": 118.3837890625,
 																			"height": 13,
 																			"text": "[la marca no es válida]"
 																		}
@@ -105944,7 +105944,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 2237,
 															"height": 13
 														},
@@ -105958,7 +105958,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 2237,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -105992,7 +105992,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 2270,
-																			"width": 120.7958984375,
+																			"width": 118.28857421875,
 																			"height": 13,
 																			"text": "[resultado = VALIDA]"
 																		}
@@ -106027,7 +106027,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 2544,
-																			"width": 266.73486328125,
+																			"width": 257.6767578125,
 																			"height": 13,
 																			"text": "[resultado = NO_VALIDA o NO_DISPONIBLE]"
 																		}
@@ -114106,9 +114106,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 148.83984375,
+															"width": 136.1064453125,
 															"height": 13,
 															"text": "Interaccion JP CU Cliente"
 														},
@@ -114122,7 +114122,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -114536,7 +114536,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 865,
 															"height": 13
 														},
@@ -114550,7 +114550,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 865,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -114584,7 +114584,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 898,
-																			"width": 111.99169921875,
+																			"width": 102.1337890625,
 																			"height": 13,
 																			"text": "[la marca es válida]"
 																		}
@@ -114619,7 +114619,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1060,
-																			"width": 130.0634765625,
+																			"width": 118.3837890625,
 																			"height": 13,
 																			"text": "[la marca no es válida]"
 																		}
@@ -114678,7 +114678,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1461,
 															"height": 13
 														},
@@ -114692,7 +114692,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1461,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -114726,7 +114726,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1494,
-																			"width": 120.7958984375,
+																			"width": 118.28857421875,
 																			"height": 13,
 																			"text": "[resultado = VALIDA]"
 																		}
@@ -119839,9 +119839,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 177.7470703125,
+															"width": 164.27099609375,
 															"height": 13,
 															"text": "Interaccion JP Dominio Cliente"
 														},
@@ -119855,7 +119855,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -120773,7 +120773,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1029,
 															"height": 13
 														},
@@ -120787,7 +120787,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1029,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -120821,7 +120821,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1062,
-																			"width": 158.24072265625,
+																			"width": 142.19384765625,
 																			"height": 13,
 																			"text": "[la casilla se puede marcar]"
 																		}
@@ -120856,7 +120856,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1224,
-																			"width": 122.84619140625,
+																			"width": 109.357421875,
 																			"height": 13,
 																			"text": "[no se puede marcar]"
 																		}
@@ -120915,7 +120915,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 102.72998046875,
+															"left": 101.99365234375,
 															"top": 2031,
 															"height": 13
 														},
@@ -120929,7 +120929,7 @@
 															"parentStyle": true,
 															"left": 83,
 															"top": 2031,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -120963,7 +120963,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 2064,
-																			"width": 144.5361328125,
+																			"width": 130.29833984375,
 																			"height": 13,
 																			"text": "[la jugada está completa]"
 																		}
@@ -120998,7 +120998,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 2226,
-																			"width": 162.60791015625,
+																			"width": 146.54833984375,
 																			"height": 13,
 																			"text": "[la jugada no está completa]"
 																		}
@@ -121057,7 +121057,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1677,
 															"height": 13
 														},
@@ -121071,7 +121071,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1677,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -121105,7 +121105,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1710,
-																			"width": 163.3251953125,
+																			"width": 147.9638671875,
 																			"height": 13,
 																			"text": "[la jugada ya fue reclamada]"
 																		}
@@ -121140,7 +121140,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1820,
-																			"width": 150.33154296875,
+																			"width": 136.8173828125,
 																			"height": 13,
 																			"text": "[la jugada está disponible]"
 																		}
@@ -126313,9 +126313,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 184.98974609375,
+															"width": 168.60009765625,
 															"height": 13,
 															"text": "Interaccion JP Conexion Cliente"
 														},
@@ -126329,7 +126329,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -127247,7 +127247,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 397,
 															"height": 13
 														},
@@ -127261,7 +127261,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 397,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -127295,7 +127295,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 430,
-																			"width": 154.24169921875,
+																			"width": 153.96240234375,
 																			"height": 13,
 																			"text": "[tipo = CARTA_CANTADA]"
 																		}
@@ -127330,7 +127330,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 540,
-																			"width": 108.72265625,
+																			"width": 108.43701171875,
 																			"height": 13,
 																			"text": "[tipo = FIN_MAZO]"
 																		}
@@ -127365,7 +127365,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 650,
-																			"width": 160.037109375,
+																			"width": 160.44970703125,
 																			"height": 13,
 																			"text": "[tipo = MARCAR_CASILLA]"
 																		}
@@ -127400,7 +127400,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 760,
-																			"width": 175.1953125,
+																			"width": 173.443359375,
 																			"height": 13,
 																			"text": "[tipo = RECLAMAR_JUGADA]"
 																		}
@@ -129914,9 +129914,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 192.9306640625,
+															"width": 175.82373046875,
 															"height": 13,
 															"text": "Interaccion JP Conexion Servidor"
 														},
@@ -129930,7 +129930,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -130848,7 +130848,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 397,
 															"height": 13
 														},
@@ -130862,7 +130862,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 397,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -130896,7 +130896,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 430,
-																			"width": 189.6298828125,
+																			"width": 182.1142578125,
 																			"height": 13,
 																			"text": "[tipo = REGISTRAR_JUGADOR]"
 																		}
@@ -130931,7 +130931,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 540,
-																			"width": 160.037109375,
+																			"width": 160.44970703125,
 																			"height": 13,
 																			"text": "[tipo = MARCAR_CASILLA]"
 																		}
@@ -130966,7 +130966,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 650,
-																			"width": 175.1953125,
+																			"width": 173.443359375,
 																			"height": 13,
 																			"text": "[tipo = RECLAMAR_JUGADA]"
 																		}
@@ -133302,9 +133302,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 156.78076171875,
+															"width": 143.330078125,
 															"height": 13,
 															"text": "Interaccion JP CU Servidor"
 														},
@@ -133318,7 +133318,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -133732,7 +133732,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 301,
 															"height": 13
 														},
@@ -133746,7 +133746,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 301,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -133780,7 +133780,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 334,
-																			"width": 190.7724609375,
+																			"width": 175.068359375,
 																			"height": 13,
 																			"text": "[el temporizador aún no se inicia]"
 																		}
@@ -133839,7 +133839,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 113.578125,
+															"left": 112.11181640625,
 															"top": 823,
 															"height": 13
 														},
@@ -133853,7 +133853,7 @@
 															"parentStyle": true,
 															"left": 83,
 															"top": 823,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -133887,7 +133887,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 856,
-																			"width": 128.63525390625,
+																			"width": 116.94287109375,
 																			"height": 13,
 																			"text": "[por cada destinatario]"
 																		}
@@ -133946,7 +133946,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 113.578125,
+															"left": 112.11181640625,
 															"top": 1159,
 															"height": 13
 														},
@@ -133960,7 +133960,7 @@
 															"parentStyle": true,
 															"left": 83,
 															"top": 1159,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -133994,7 +133994,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 1192,
-																			"width": 128.63525390625,
+																			"width": 116.94287109375,
 																			"height": 13,
 																			"text": "[por cada destinatario]"
 																		}
@@ -134053,7 +134053,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 631,
 															"height": 13
 														},
@@ -134067,7 +134067,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 631,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -134101,7 +134101,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 664,
-																			"width": 74.7880859375,
+																			"width": 72.29345703125,
 																			"height": 13,
 																			"text": "[carta != null]"
 																		}
@@ -134136,7 +134136,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1000,
-																			"width": 192.9306640625,
+																			"width": 175.626953125,
 																			"height": 13,
 																			"text": "[carta == null (se acabó el mazo)]"
 																		}
@@ -134195,7 +134195,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 85.578125,
+															"left": 84.11181640625,
 															"top": 1687,
 															"height": 13
 														},
@@ -134209,7 +134209,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1687,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -134243,7 +134243,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1720,
-																			"width": 128.63525390625,
+																			"width": 116.94287109375,
 																			"height": 13,
 																			"text": "[por cada destinatario]"
 																		}
@@ -134302,7 +134302,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 85.578125,
+															"left": 84.11181640625,
 															"top": 2069,
 															"height": 13
 														},
@@ -134316,7 +134316,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 2069,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -134350,7 +134350,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 2102,
-																			"width": 128.63525390625,
+																			"width": 116.94287109375,
 																			"height": 13,
 																			"text": "[por cada destinatario]"
 																		}
@@ -138162,9 +138162,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 185.68798828125,
+															"width": 171.49462890625,
 															"height": 13,
 															"text": "Interaccion JP Dominio Servidor"
 														},
@@ -138178,7 +138178,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -138970,7 +138970,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 397,
 															"height": 13
 														},
@@ -138984,7 +138984,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 397,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -139018,7 +139018,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 430,
-																			"width": 74.7880859375,
+																			"width": 72.29345703125,
 																			"height": 13,
 																			"text": "[carta != null]"
 																		}
@@ -139053,7 +139053,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 592,
-																			"width": 78.76806640625,
+																			"width": 75.2958984375,
 																			"height": 13,
 																			"text": "[carta == null]"
 																		}
@@ -139112,7 +139112,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1277,
 															"height": 13
 														},
@@ -139126,7 +139126,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1277,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -139160,7 +139160,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1310,
-																			"width": 84.18896484375,
+																			"width": 85.3125,
 																			"height": 13,
 																			"text": "[tipo = LLENA]"
 																		}
@@ -139219,7 +139219,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 85.578125,
+															"left": 84.11181640625,
 															"top": 1511,
 															"height": 13
 														},
@@ -139233,7 +139233,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1511,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -139267,7 +139267,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1544,
-																			"width": 221.86328125,
+																			"width": 205.41015625,
 																			"height": 13,
 																			"text": "[por cada jugador distinto del excluido]"
 																		}
@@ -142869,9 +142869,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 125.708984375,
+															"width": 119.13916015625,
 															"height": 13,
 															"text": "Interaccion CU4 MVC"
 														},
@@ -142885,7 +142885,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -143551,7 +143551,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 1089,
 															"height": 13
 														},
@@ -143565,7 +143565,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1089,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -143599,7 +143599,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1122,
-																			"width": 84.55078125,
+																			"width": 80.49462890625,
 																			"height": 13,
 																			"text": "[tablero valido]"
 																		}
@@ -143634,7 +143634,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1232,
-																			"width": 169.1142578125,
+																			"width": 153.40380859375,
 																			"height": 13,
 																			"text": "[no hay tablero seleccionado]"
 																		}
@@ -149127,9 +149127,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 24.72998046875,
+															"left": 22.55908203125,
 															"top": 5,
-															"width": 159.67529296875,
+															"width": 148.37646484375,
 															"height": 13,
 															"text": "Interaccion CU4 CU Cliente"
 														},
@@ -149143,7 +149143,7 @@
 															"parentStyle": true,
 															"left": 5,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -149430,7 +149430,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 517,
 															"height": 13
 														},
@@ -149444,7 +149444,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 517,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -149478,7 +149478,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 550,
-																			"width": 84.55078125,
+																			"width": 80.49462890625,
 																			"height": 13,
 																			"text": "[tablero valido]"
 																		}
@@ -149513,7 +149513,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 772,
-																			"width": 169.1142578125,
+																			"width": 153.40380859375,
 																			"height": 13,
 																			"text": "[no hay tablero seleccionado]"
 																		}
@@ -153290,9 +153290,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 188.58251953125,
+															"width": 176.541015625,
 															"height": 13,
 															"text": "Interaccion CU4 Dominio Cliente"
 														},
@@ -153306,7 +153306,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -154607,9 +154607,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 195.8251953125,
+															"width": 180.8701171875,
 															"height": 13,
 															"text": "Interaccion CU4 Conexion Cliente"
 														},
@@ -154623,7 +154623,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -155541,7 +155541,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 457,
 															"height": 13
 														},
@@ -155555,7 +155555,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 457,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -155589,7 +155589,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 490,
-																			"width": 205.31494140625,
+																			"width": 198.40869140625,
 																			"height": 13,
 																			"text": "[tipo = TABLEROS_DISPONIBLES]"
 																		}
@@ -155624,7 +155624,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 600,
-																			"width": 178.572265625,
+																			"width": 176.00146484375,
 																			"height": 13,
 																			"text": "[tipo = TABLERO_ASIGNADO]"
 																		}
@@ -155659,7 +155659,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 710,
-																			"width": 174.712890625,
+																			"width": 169.76171875,
 																			"height": 13,
 																			"text": "[tipo = TABLERO_OCUPADO]"
 																		}
@@ -155694,7 +155694,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 820,
-																			"width": 193.2607421875,
+																			"width": 182.126953125,
 																			"height": 13,
 																			"text": "[tipo = ESPERAR_JUGADORES]"
 																		}
@@ -155729,7 +155729,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 930,
-																			"width": 153.0419921875,
+																			"width": 152.68017578125,
 																			"height": 13,
 																			"text": "[tipo = INICIAR_PARTIDA]"
 																		}
@@ -158551,9 +158551,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 203.76611328125,
+															"width": 188.09375,
 															"height": 13,
 															"text": "Interaccion CU4 Conexion Servidor"
 														},
@@ -158567,7 +158567,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -159485,7 +159485,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 457,
 															"height": 13
 														},
@@ -159499,7 +159499,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 457,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -159533,7 +159533,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 490,
-																			"width": 280.20458984375,
+																			"width": 271.755859375,
 																			"height": 13,
 																			"text": "[tipo = SOLICITAR_TABLEROS_DISPONIBLES]"
 																		}
@@ -159568,7 +159568,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 600,
-																			"width": 157.63134765625,
+																			"width": 154.32421875,
 																			"height": 13,
 																			"text": "[tipo = ELEGIR_TABLERO]"
 																		}
@@ -161856,9 +161856,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 167.6162109375,
+															"width": 155.60009765625,
 															"height": 13,
 															"text": "Interaccion CU4 CU Servidor"
 														},
@@ -161872,7 +161872,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -162286,7 +162286,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 141.578125,
+															"left": 140.11181640625,
 															"top": 1213,
 															"height": 13
 														},
@@ -162300,7 +162300,7 @@
 															"parentStyle": true,
 															"left": 111,
 															"top": 1213,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -162334,7 +162334,7 @@
 																			"parentStyle": true,
 																			"left": 126,
 																			"top": 1246,
-																			"width": 104.79345703125,
+																			"width": 96.00830078125,
 																			"height": 13,
 																			"text": "[por cada jugador]"
 																		}
@@ -162393,7 +162393,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 102.72998046875,
+															"left": 101.99365234375,
 															"top": 865,
 															"height": 13
 														},
@@ -162407,7 +162407,7 @@
 															"parentStyle": true,
 															"left": 83,
 															"top": 865,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -162441,7 +162441,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 898,
-																			"width": 328.84033203125,
+																			"width": 293.8583984375,
 																			"height": 13,
 																			"text": "[todos los jugadores conectados tienen tablero asignado]"
 																		}
@@ -162476,7 +162476,7 @@
 																			"parentStyle": true,
 																			"left": 98,
 																			"top": 1450,
-																			"width": 226.205078125,
+																			"width": 207.5556640625,
 																			"height": 13,
 																			"text": "[falta algun jugador por asignar tablero]"
 																		}
@@ -162535,7 +162535,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 561,
 															"height": 13
 														},
@@ -162549,7 +162549,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 561,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -162583,7 +162583,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 594,
-																			"width": 109.12890625,
+																			"width": 102.16552734375,
 																			"height": 13,
 																			"text": "[tablero disponible]"
 																		}
@@ -162618,7 +162618,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1654,
-																			"width": 135.8779296875,
+																			"width": 123.8046875,
 																			"height": 13,
 																			"text": "[tablero ya tiene dueño]"
 																		}
@@ -166121,9 +166121,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 64.72998046875,
+															"left": 62.55908203125,
 															"top": 5,
-															"width": 196.5234375,
+															"width": 183.7646484375,
 															"height": 13,
 															"text": "Interaccion CU4 Dominio Servidor"
 														},
@@ -166137,7 +166137,7 @@
 															"parentStyle": true,
 															"left": 45,
 															"top": 5,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -166803,7 +166803,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 85.578125,
+															"left": 84.11181640625,
 															"top": 241,
 															"height": 13
 														},
@@ -166817,7 +166817,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 241,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -166851,7 +166851,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 274,
-																			"width": 159.70703125,
+																			"width": 145.45654296875,
 																			"height": 13,
 																			"text": "[por cada tablero de la lista]"
 																		}
@@ -166910,7 +166910,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 74.72998046875,
+															"left": 73.99365234375,
 															"top": 831,
 															"height": 13
 														},
@@ -166924,7 +166924,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 831,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -166958,7 +166958,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 864,
-																			"width": 109.12890625,
+																			"width": 102.16552734375,
 																			"height": 13,
 																			"text": "[tablero disponible]"
 																		}
@@ -166993,7 +166993,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1138,
-																			"width": 135.8779296875,
+																			"width": 123.8046875,
 																			"height": 13,
 																			"text": "[tablero ya tiene dueño]"
 																		}
@@ -167052,7 +167052,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 85.578125,
+															"left": 84.11181640625,
 															"top": 1331,
 															"height": 13
 														},
@@ -167066,7 +167066,7 @@
 															"parentStyle": true,
 															"left": 55,
 															"top": 1331,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -167100,7 +167100,7 @@
 																			"parentStyle": true,
 																			"left": 70,
 																			"top": 1364,
-																			"width": 168.39697265625,
+																			"width": 151.9501953125,
 																			"height": 13,
 																			"text": "[por cada jugador conectado]"
 																		}
@@ -178139,7 +178139,7 @@
 											"parentStyle": true,
 											"left": 330,
 											"top": 744,
-											"width": 93.08447265625,
+											"width": 91.88818359375,
 											"height": 25,
 											"stereotypeLabel": {
 												"$ref": "EGPfSXrtDSunooGMvs9oHQ=="
@@ -188780,9 +188780,9 @@
 															},
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 32.72998046875,
+															"left": 30.55908203125,
 															"top": 13,
-															"width": 124.99169921875,
+															"width": 117.6728515625,
 															"height": 13,
 															"text": "solicitar iniciar partida"
 														},
@@ -188796,7 +188796,7 @@
 															"parentStyle": true,
 															"left": 13,
 															"top": 13,
-															"width": 13.72998046875,
+															"width": 11.55908203125,
 															"height": 13,
 															"text": "sd"
 														}
@@ -190049,7 +190049,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 171.578125,
+															"left": 170.11181640625,
 															"top": 325,
 															"height": 13
 														},
@@ -190063,7 +190063,7 @@
 															"parentStyle": true,
 															"left": 141,
 															"top": 325,
-															"width": 24.578125,
+															"width": 23.11181640625,
 															"height": 13,
 															"text": "loop"
 														},
@@ -190097,7 +190097,7 @@
 																			"parentStyle": true,
 																			"left": 156,
 																			"top": 358,
-																			"width": 104.79345703125,
+																			"width": 96.00830078125,
 																			"height": 13,
 																			"text": "[por cada jugador]"
 																		}
@@ -190388,7 +190388,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 189.07177734375,
+															"left": 187.61181640625,
 															"top": 445,
 															"height": 13
 														},
@@ -190402,7 +190402,7 @@
 															"parentStyle": true,
 															"left": 165,
 															"top": 445,
-															"width": 18.07177734375,
+															"width": 16.61181640625,
 															"height": 13,
 															"text": "opt"
 														},
@@ -190436,7 +190436,7 @@
 																			"parentStyle": true,
 																			"left": 180,
 																			"top": 478,
-																			"width": 46.25537109375,
+																			"width": 42.580078125,
 																			"height": 13,
 																			"text": "[aceptó]"
 																		}
@@ -190727,7 +190727,7 @@
 															"visible": false,
 															"font": "Arial;13;0",
 															"parentStyle": true,
-															"left": 48.72998046875,
+															"left": 47.99365234375,
 															"top": 685,
 															"height": 13
 														},
@@ -190741,7 +190741,7 @@
 															"parentStyle": true,
 															"left": 29,
 															"top": 685,
-															"width": 13.72998046875,
+															"width": 12.99365234375,
 															"height": 13,
 															"text": "alt"
 														},
@@ -190775,7 +190775,7 @@
 																			"parentStyle": true,
 																			"left": 44,
 																			"top": 718,
-																			"width": 163.31884765625,
+																			"width": 151.2392578125,
 																			"height": 13,
 																			"text": "[alguien rechazo la solicitud]"
 																		}
@@ -190810,7 +190810,7 @@
 																			"parentStyle": true,
 																			"left": 44,
 																			"top": 887,
-																			"width": 100.4580078125,
+																			"width": 90.60009765625,
 																			"height": 13,
 																			"text": "[todos aceptaron]"
 																		}
@@ -191850,9 +191850,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 32.72998046875,
+													"left": 30.55908203125,
 													"top": 13,
-													"width": 223.99609375,
+													"width": 203.607421875,
 													"height": 13,
 													"text": "secuencia_CU2_SolicitarUnirsePartida"
 												},
@@ -191866,7 +191866,7 @@
 													"parentStyle": true,
 													"left": 13,
 													"top": 13,
-													"width": 13.72998046875,
+													"width": 11.55908203125,
 													"height": 13,
 													"text": "sd"
 												}
@@ -193239,9 +193239,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 40.72998046875,
+													"left": 39.99365234375,
 													"top": 189,
-													"width": 124.2998046875,
+													"width": 116.619140625,
 													"height": 13,
 													"text": "Disponibilidad partida"
 												},
@@ -193255,7 +193255,7 @@
 													"parentStyle": true,
 													"left": 21,
 													"top": 189,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -193289,7 +193289,7 @@
 																	"parentStyle": true,
 																	"left": 36,
 																	"top": 222,
-																	"width": 127.20068359375,
+																	"width": 118.41552734375,
 																	"height": 13,
 																	"text": "[partida no disponible]"
 																}
@@ -193324,7 +193324,7 @@
 																	"parentStyle": true,
 																	"left": 36,
 																	"top": 295,
-																	"width": 109.12890625,
+																	"width": 102.16552734375,
 																	"height": 13,
 																	"text": "[partida disponible]"
 																}
@@ -193615,9 +193615,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 176.72998046875,
+													"left": 175.99365234375,
 													"top": 509,
-													"width": 132.970703125,
+													"width": 119.8564453125,
 													"height": 13,
 													"text": "Respuesta del anfitrion"
 												},
@@ -193631,7 +193631,7 @@
 													"parentStyle": true,
 													"left": 157,
 													"top": 509,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -193665,7 +193665,7 @@
 																	"parentStyle": true,
 																	"left": 172,
 																	"top": 542,
-																	"width": 103.33349609375,
+																	"width": 96.35107421875,
 																	"height": 13,
 																	"text": "[anfitrion rechaza]"
 																}
@@ -193700,7 +193700,7 @@
 																	"parentStyle": true,
 																	"left": 172,
 																	"top": 631,
-																	"width": 96.1162109375,
+																	"width": 89.86376953125,
 																	"height": 13,
 																	"text": "[anfitrion acepta]"
 																}
@@ -194222,9 +194222,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 176.72998046875,
+													"left": 175.99365234375,
 													"top": 709,
-													"width": 145.259765625,
+													"width": 134.31640625,
 													"height": 13,
 													"text": "Disponibilidad de ingreso"
 												},
@@ -194238,7 +194238,7 @@
 													"parentStyle": true,
 													"left": 157,
 													"top": 709,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -194272,7 +194272,7 @@
 																	"parentStyle": true,
 																	"left": 172,
 																	"top": 742,
-																	"width": 125.0107421875,
+																	"width": 116.974609375,
 																	"height": 13,
 																	"text": "[ingreso no permitido]"
 																}
@@ -194307,7 +194307,7 @@
 																	"parentStyle": true,
 																	"left": 172,
 																	"top": 839,
-																	"width": 106.93896484375,
+																	"width": 100.724609375,
 																	"height": 13,
 																	"text": "[ingreso permitido]"
 																}
@@ -196905,9 +196905,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 168.72998046875,
+													"left": 166.55908203125,
 													"top": 5,
-													"width": 144.5234375,
+													"width": 129.94287109375,
 													"height": 13,
 													"text": "Interaccion Jugar Partida"
 												},
@@ -196921,7 +196921,7 @@
 													"parentStyle": true,
 													"left": 149,
 													"top": 5,
-													"width": 13.72998046875,
+													"width": 11.55908203125,
 													"height": 13,
 													"text": "sd"
 												}
@@ -198323,9 +198323,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 368.72998046875,
+													"left": 367.99365234375,
 													"top": 581,
-													"width": 80.9326171875,
+													"width": 75.79736328125,
 													"height": 13,
 													"text": "casillaInvalida"
 												},
@@ -198339,7 +198339,7 @@
 													"parentStyle": true,
 													"left": 349,
 													"top": 581,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -198373,7 +198373,7 @@
 																	"parentStyle": true,
 																	"left": 364,
 																	"top": 614,
-																	"width": 138.0107421875,
+																	"width": 126.69921875,
 																	"height": 13,
 																	"text": "[casilla esta en historial]"
 																}
@@ -198408,7 +198408,7 @@
 																	"parentStyle": true,
 																	"left": 364,
 																	"top": 695,
-																	"width": 31.07177734375,
+																	"width": 28.869140625,
 																	"height": 13,
 																	"text": "[else]"
 																}
@@ -198466,9 +198466,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 368.72998046875,
+													"left": 367.99365234375,
 													"top": 917,
-													"width": 119.970703125,
+													"width": 109.0400390625,
 													"height": 13,
 													"text": "JugadaNoDisponible"
 												},
@@ -198482,7 +198482,7 @@
 													"parentStyle": true,
 													"left": 349,
 													"top": 917,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -198516,7 +198516,7 @@
 																	"parentStyle": true,
 																	"left": 364,
 																	"top": 950,
-																	"width": 110.576171875,
+																	"width": 101.81005859375,
 																	"height": 13,
 																	"text": "[JugadaDisponible]"
 																}
@@ -198551,7 +198551,7 @@
 																	"parentStyle": true,
 																	"left": 364,
 																	"top": 1207,
-																	"width": 31.07177734375,
+																	"width": 28.869140625,
 																	"height": 13,
 																	"text": "[else]"
 																}
@@ -199444,9 +199444,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 392.72998046875,
+													"left": 391.99365234375,
 													"top": 1005,
-													"width": 94.4404296875,
+													"width": 85.1982421875,
 													"height": 13,
 													"text": "JugadaNoValida"
 												},
@@ -199460,7 +199460,7 @@
 													"parentStyle": true,
 													"left": 373,
 													"top": 1005,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -199494,7 +199494,7 @@
 																	"parentStyle": true,
 																	"left": 388,
 																	"top": 1038,
-																	"width": 85.0458984375,
+																	"width": 77.96826171875,
 																	"height": 13,
 																	"text": "[JugadaValida]"
 																}
@@ -199529,7 +199529,7 @@
 																	"parentStyle": true,
 																	"left": 388,
 																	"top": 1143,
-																	"width": 31.07177734375,
+																	"width": 28.869140625,
 																	"height": 13,
 																	"text": "[else]"
 																}
@@ -199587,9 +199587,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 360.72998046875,
+													"left": 359.99365234375,
 													"top": 205,
-													"width": 122.1162109375,
+													"width": 110.4873046875,
 													"height": 13,
 													"text": "CombinedFragment1"
 												},
@@ -199603,7 +199603,7 @@
 													"parentStyle": true,
 													"left": 341,
 													"top": 205,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -199637,7 +199637,7 @@
 																	"parentStyle": true,
 																	"left": 356,
 																	"top": 238,
-																	"width": 112.71533203125,
+																	"width": 103.98095703125,
 																	"height": 13,
 																	"text": "[CartasDisponibles]"
 																}
@@ -199672,7 +199672,7 @@
 																	"parentStyle": true,
 																	"left": 356,
 																	"top": 375,
-																	"width": 31.07177734375,
+																	"width": 28.869140625,
 																	"height": 13,
 																	"text": "[else]"
 																}
@@ -202475,9 +202475,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 64.72998046875,
+													"left": 62.55908203125,
 													"top": 5,
-													"width": 174.87158203125,
+													"width": 158.82470703125,
 													"height": 13,
 													"text": "secuencia_CU4_IniciarPartida"
 												},
@@ -202491,7 +202491,7 @@
 													"parentStyle": true,
 													"left": 45,
 													"top": 5,
-													"width": 13.72998046875,
+													"width": 11.55908203125,
 													"height": 13,
 													"text": "sd"
 												}
@@ -203542,9 +203542,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 130.72998046875,
+													"left": 129.99365234375,
 													"top": 899,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203558,7 +203558,7 @@
 													"parentStyle": true,
 													"left": 111,
 													"top": 899,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203592,7 +203592,7 @@
 																	"parentStyle": true,
 																	"left": 126,
 																	"top": 932,
-																	"width": 109.12890625,
+																	"width": 102.16552734375,
 																	"height": 13,
 																	"text": "[tablero disponible]"
 																}
@@ -203627,7 +203627,7 @@
 																	"parentStyle": true,
 																	"left": 126,
 																	"top": 1206,
-																	"width": 135.8779296875,
+																	"width": 123.8046875,
 																	"height": 13,
 																	"text": "[tablero ya tiene dueño]"
 																}
@@ -203685,9 +203685,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 102.72998046875,
+													"left": 101.99365234375,
 													"top": 537,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203701,7 +203701,7 @@
 													"parentStyle": true,
 													"left": 83,
 													"top": 537,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203735,7 +203735,7 @@
 																	"parentStyle": true,
 																	"left": 98,
 																	"top": 570,
-																	"width": 169.1142578125,
+																	"width": 153.40380859375,
 																	"height": 13,
 																	"text": "[no hay tablero seleccionado]"
 																}
@@ -203770,7 +203770,7 @@
 																	"parentStyle": true,
 																	"left": 98,
 																	"top": 688,
-																	"width": 151.04248046875,
+																	"width": 137.15380859375,
 																	"height": 13,
 																	"text": "[hay tablero seleccionado]"
 																}
@@ -203828,9 +203828,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 85.578125,
+													"left": 84.11181640625,
 													"top": 345,
-													"width": 24.578125,
+													"width": 23.11181640625,
 													"height": 13,
 													"text": "loop"
 												},
@@ -203844,7 +203844,7 @@
 													"parentStyle": true,
 													"left": 55,
 													"top": 345,
-													"width": 24.578125,
+													"width": 23.11181640625,
 													"height": 13,
 													"text": "loop"
 												},
@@ -203878,7 +203878,7 @@
 																	"parentStyle": true,
 																	"left": 70,
 																	"top": 378,
-																	"width": 271.73681640625,
+																	"width": 245.47021484375,
 																	"height": 13,
 																	"text": "[mientras el jugador no tenga tablero asignado]"
 																}
@@ -203936,9 +203936,9 @@
 													},
 													"font": "Arial;13;0",
 													"parentStyle": true,
-													"left": 74.72998046875,
+													"left": 73.99365234375,
 													"top": 1579,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203952,7 +203952,7 @@
 													"parentStyle": true,
 													"left": 55,
 													"top": 1579,
-													"width": 13.72998046875,
+													"width": 12.99365234375,
 													"height": 13,
 													"text": "alt"
 												},
@@ -203986,7 +203986,7 @@
 																	"parentStyle": true,
 																	"left": 70,
 																	"top": 1612,
-																	"width": 328.84033203125,
+																	"width": 293.8583984375,
 																	"height": 13,
 																	"text": "[todos los jugadores conectados tienen tablero asignado]"
 																}
@@ -204021,7 +204021,7 @@
 																	"parentStyle": true,
 																	"left": 70,
 																	"top": 1878,
-																	"width": 226.205078125,
+																	"width": 207.5556640625,
 																	"height": 13,
 																	"text": "[falta algun jugador por asignar tablero]"
 																}
@@ -214768,7 +214768,7 @@
 									"containerExtending": true,
 									"left": 236,
 									"top": 644,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwUDisA="
@@ -214966,7 +214966,7 @@
 									"containerExtending": true,
 									"left": 236,
 									"top": 708,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwUNPPA="
@@ -215164,7 +215164,7 @@
 									"containerExtending": true,
 									"left": 236,
 									"top": 764,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwUX1MI="
@@ -215362,7 +215362,7 @@
 									"containerExtending": true,
 									"left": 236,
 									"top": 820,
-									"width": 92.013671875,
+									"width": 83.685546875,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwUheuw="
@@ -215560,7 +215560,7 @@
 									"containerExtending": true,
 									"left": 236,
 									"top": 876,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwUrJAI="
@@ -215679,7 +215679,7 @@
 									"font": "Arial;12;0",
 									"parentStyle": false,
 									"containerExtending": true,
-									"left": 347,
+									"left": 343,
 									"top": 634,
 									"height": 12,
 									"alpha": 1.5707963267948966,
@@ -215702,7 +215702,7 @@
 									"font": "Arial;12;0",
 									"parentStyle": false,
 									"containerExtending": true,
-									"left": 347,
+									"left": 343,
 									"top": 619,
 									"height": 12,
 									"alpha": 1.5707963267948966,
@@ -215725,7 +215725,7 @@
 									"font": "Arial;12;0",
 									"parentStyle": false,
 									"containerExtending": true,
-									"left": 347,
+									"left": 343,
 									"top": 664,
 									"height": 12,
 									"alpha": -1.5707963267948966,
@@ -216530,7 +216530,7 @@
 									"containerExtending": true,
 									"left": 740,
 									"top": 60,
-									"width": 120.396484375,
+									"width": 113.427734375,
 									"height": 22
 								},
 								{
@@ -216696,7 +216696,7 @@
 									"containerExtending": true,
 									"left": 740,
 									"top": 96,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzfwVeqg8="
@@ -216894,7 +216894,7 @@
 									"containerExtending": true,
 									"left": 740,
 									"top": 148,
-									"width": 79.380859375,
+									"width": 72.3125,
 									"height": 36,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGh8BTzgAVoMnE="
