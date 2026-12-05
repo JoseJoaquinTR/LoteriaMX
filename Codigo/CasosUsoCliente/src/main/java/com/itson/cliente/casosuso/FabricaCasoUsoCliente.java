@@ -10,7 +10,7 @@ public final class FabricaCasoUsoCliente {
     private FabricaCasoUsoCliente() {
     }
 
-    public static ICasoUsoCliente crear(IDominio dominio, int puertoLocal) {
-        return new CasoUsoJugarPartida(dominio, puertoLocal);
+    public static ICasoUsoCliente crear(IDominio dominio) {
+        return new CasoUsoJugarPartida(dominio);
     }
 }

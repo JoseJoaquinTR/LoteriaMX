@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>mx.loteria</groupId>
+    <artifactId>Loteria-Parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>ProtocoloLoteria</module>
+        <module>ComponenteComunicacion</module>
+        <module>Ensamblador</module>
+        <module>DominioCliente</module>
+        <module>DominioPartida</module>
+        <module>CasosUsoCliente</module>
+        <module>CasosUsoGriton</module>
+        <module>AdaptadorRedCliente</module>
+        <module>AdaptadorRedServidor</module>
+        <module>VistaCliente</module>
+        <module>AppCliente</module>
+        <module>AppServidor</module>
+    </modules>
+</project>

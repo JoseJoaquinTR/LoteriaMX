@@ -10,9 +10,17 @@ import com.itson.protocolo.dto.RegistroDTO;
  */
 public interface IJuegoGriton {
 
-    void jugadorRegistrado(int idJugador, String ip, RegistroDTO registro);
+    void jugadorRegistrado(int idJugador, RegistroDTO registro);
 
     void casillaMarcadaRecibida(int idJugador, CasillaDTO casilla);
 
     void jugadaReclamadaRecibida(int idJugador, JugadaDTO jugada);
+
+    /**
+     * Grita la siguiente carta a los jugadores. Regresa false cuando ya no
+     * quedan cartas (en ese caso avisa FIN_MAZO).
+     */
+    boolean gritarCarta();
+
+    boolean hayJugadores();
 }

@@ -6,8 +6,8 @@ import java.net.Socket;
 
 /**
  * Escucha en un puerto. Conexion intermitente: por cada conexion lee todos los
- * bytes hasta que el otro lado cierra y se los pasa al Receptor. Es el unico
- * lugar con un hilo, porque ServerSocket.accept() bloquea.
+ * bytes hasta que el otro lado cierra y se los encola al Receptor. Acepta en su
+ * propio hilo, porque ServerSocket.accept() bloquea.
  */
 class ServidorTCP {
 
@@ -35,7 +35,7 @@ class ServidorTCP {
             while (!servidor.isClosed()) {
                 try (Socket conexion = servidor.accept()) {
                     byte[] datos = conexion.getInputStream().readAllBytes();
-                    receptor.notificar(datos, conexion.getInetAddress().getHostAddress());
+                    receptor.encolar(datos, conexion.getInetAddress().getHostAddress());
                 } catch (IOException e) {
                     System.err.println("Error al recibir en el puerto " + puerto + ": " + e.getMessage());
                 }

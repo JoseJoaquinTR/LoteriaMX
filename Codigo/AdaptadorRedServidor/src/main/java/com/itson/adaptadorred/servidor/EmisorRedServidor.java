@@ -1,20 +1,43 @@
 package com.itson.adaptadorred.servidor;
 
 import com.itson.componentecomunicacion.IDispatcher;
-import com.itson.griton.casosuso.INotificadorCartas;
+import com.itson.griton.casosuso.IEmisorRedServidor;
 import com.itson.protocolo.dto.Mensaje;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-public class EmisorRedServidor implements INotificadorCartas {
+public class EmisorRedServidor implements IEmisorRedServidor {
 
     private final TraductorMensajes traductor = new TraductorMensajes();
+    private final Map<Integer, String> ipsJugadores = new ConcurrentHashMap<>();
     private IDispatcher dispatcher;
+    private int puerto;
 
     public void setDispatcher(IDispatcher dispatcher) {
         this.dispatcher = dispatcher;
     }
 
+    public void setPuerto(int puerto) {
+        this.puerto = puerto;
+    }
+
+    void registrarIp(int idJugador, String ip) {
+        ipsJugadores.put(idJugador, ip);
+    }
+
     @Override
-    public void notificar(Mensaje m, String ip, int puerto) {
-        dispatcher.enviar(traductor.traducirABytes(m), ip, puerto);
+    public void enviarATodos(Mensaje m) {
+        byte[] datos = traductor.traducirABytes(m);
+        ipsJugadores.values().forEach(ip -> dispatcher.enviar(datos, ip, puerto));
+    }
+
+    @Override
+    public void enviarATodosExcepto(Mensaje m, int idJugador) {
+        byte[] datos = traductor.traducirABytes(m);
+        ipsJugadores.forEach((id, ip) -> {
+            if (id != idJugador) {
+                dispatcher.enviar(datos, ip, puerto);
+            }
+        });
     }
 }

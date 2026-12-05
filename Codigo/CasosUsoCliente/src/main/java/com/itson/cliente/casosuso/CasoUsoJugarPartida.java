@@ -22,14 +22,12 @@ import com.itson.protocolo.mensajes.TipoMensaje;
 class CasoUsoJugarPartida implements ICasoUsoCliente {
 
     private final IDominio dominio;
-    private final int puertoLocal;
     private IEmisorRed emisorRed;
     private IObservadorPartida observador;
     private JugadorJuegoDTO jugadorLocal;
 
-    CasoUsoJugarPartida(IDominio dominio, int puertoLocal) {
+    CasoUsoJugarPartida(IDominio dominio) {
         this.dominio = dominio;
-        this.puertoLocal = puertoLocal;
     }
 
     @Override
@@ -50,7 +48,7 @@ class CasoUsoJugarPartida implements ICasoUsoCliente {
 
     @Override
     public void unirseAPartida() {
-        RegistroDTO registro = new RegistroDTO(puertoLocal, jugadorLocal.nombre(), jugadorLocal.avatar());
+        RegistroDTO registro = new RegistroDTO(jugadorLocal.nombre(), jugadorLocal.avatar());
         emisorRed.enviar(new Mensaje(TipoMensaje.REGISTRAR_JUGADOR, jugadorLocal.id(), registro));
     }
 

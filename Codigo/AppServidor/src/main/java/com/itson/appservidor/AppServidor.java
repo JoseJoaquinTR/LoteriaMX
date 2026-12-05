@@ -8,20 +8,15 @@ import com.itson.griton.casosuso.FabricaCasoUsoGriton;
 import com.itson.griton.casosuso.ICasoUsoGriton;
 import com.itson.servidor.dominio.FabricaPartida;
 import java.io.IOException;
-import java.util.concurrent.CountDownLatch;
 
-/**
- * Raiz de composicion del servidor: crea los componentes y los conecta. El
- * temporizador del Griton vive en el caso de uso; aqui solo se deja el proceso
- * corriendo.
- */
 public class AppServidor {
 
     private static final int PUERTO = 5000;
-    private static final int INTERVALO_SEGUNDOS = 4;
+    private static final int PUERTO_CLIENTES = 6001;
+    private static final int INTERVALO_MS = 4000;
 
     public static void main(String[] args) throws IOException, InterruptedException {
-        ICasoUsoGriton casoUso = FabricaCasoUsoGriton.crear(FabricaPartida.crear(), INTERVALO_SEGUNDOS);
+        ICasoUsoGriton casoUso = FabricaCasoUsoGriton.crear(FabricaPartida.crear());
 
         ReceptorRedServidor receptor = new ReceptorRedServidor();
         receptor.setJuego(casoUso);
@@ -29,9 +24,23 @@ public class AppServidor {
 
         EmisorRedServidor emisorRed = new EmisorRedServidor();
         emisorRed.setDispatcher(dispatcher);
-        casoUso.setNotificador(emisorRed);
+        emisorRed.setPuerto(PUERTO_CLIENTES);
+        receptor.setEmisor(emisorRed);
+        casoUso.setEmisor(emisorRed);
 
-        System.out.println("Griton escuchando en el puerto " + PUERTO + ". Esperando jugadores...");
-        new CountDownLatch(1).await();
+        System.out.println("Griton escuchando en el puerto " + PUERTO);
+        System.out.println("Esperando jugadores...");
+        while (!casoUso.hayJugadores()) {
+            Thread.sleep(500);
+        }
+
+        boolean quedanCartas = true;
+        while (quedanCartas) {
+            System.out.println((INTERVALO_MS / 1000) + " segundos para la siguiente carta");
+            Thread.sleep(INTERVALO_MS);
+            quedanCartas = casoUso.gritarCarta();
+        }
+
+        System.out.println("Ya no quedan cartas. Se aviso fin de mazo.");
     }
 }

@@ -28,7 +28,7 @@ public class AppCliente {
     private static final int PUERTO_LOCAL = 6001;
 
     public static void main(String[] args) throws IOException {
-        ICasoUsoCliente casoUso = FabricaCasoUsoCliente.crear(FabricaDominio.crear(), PUERTO_LOCAL);
+        ICasoUsoCliente casoUso = FabricaCasoUsoCliente.crear(FabricaDominio.crear());
         JugadorJuegoDTO jugadorLocal = casoUso.crearJugador(ID_JUGADOR, "Jugador" + ID_JUGADOR, "/avatars/image " + ID_JUGADOR + ".png");
 
         ModeloPartida modelo = new ModeloPartida(casoUso, jugadorLocal, NIVEL);

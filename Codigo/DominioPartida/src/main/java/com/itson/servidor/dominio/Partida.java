@@ -28,9 +28,9 @@ class Partida implements IPartida {
     }
 
     @Override
-    public synchronized void registrarJugador(int id, String nombre, String avatar, String ip, int puerto) {
+    public synchronized void registrarJugador(int id, String nombre, String avatar) {
         jugadores.removeIf(j -> j.getId() == id);
-        jugadores.add(new Jugador(id, nombre, avatar, ip, puerto));
+        jugadores.add(new Jugador(id, nombre, avatar));
         if (estado == EstadoPartida.ESPERA) {
             estado = EstadoPartida.CURSO;
         }
@@ -64,17 +64,6 @@ class Partida implements IPartida {
                 finalizar();
             }
         }
-    }
-
-    @Override
-    public synchronized List<Destinatario> getDestinatarios(int idExcluido) {
-        List<Destinatario> destinatarios = new ArrayList<>();
-        for (Jugador jugador : jugadores) {
-            if (jugador.getId() != idExcluido) {
-                destinatarios.add(jugador.getDestinatario());
-            }
-        }
-        return destinatarios;
     }
 
     @Override

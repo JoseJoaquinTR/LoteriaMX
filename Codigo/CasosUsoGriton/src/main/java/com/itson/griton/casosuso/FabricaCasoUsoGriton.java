@@ -10,7 +10,7 @@ public final class FabricaCasoUsoGriton {
     private FabricaCasoUsoGriton() {
     }
 
-    public static ICasoUsoGriton crear(IPartida partida, int intervaloSegundos) {
-        return new CasoUsoJugarPartida(partida, intervaloSegundos);
+    public static ICasoUsoGriton crear(IPartida partida) {
+        return new CasoUsoJugarPartida(partida);
     }
 }

@@ -11,17 +11,24 @@ public class ReceptorRedServidor implements IReceptorExterno {
 
     private final TraductorMensajes traductor = new TraductorMensajes();
     private IJuegoGriton juego;
+    private EmisorRedServidor emisor;
 
     public void setJuego(IJuegoGriton juego) {
         this.juego = juego;
+    }
+
+    public void setEmisor(EmisorRedServidor emisor) {
+        this.emisor = emisor;
     }
 
     @Override
     public void recibir(byte[] datos, String ipOrigen) {
         Mensaje m = traductor.traducirAMensaje(datos);
         switch (m.getTipo()) {
-            case REGISTRAR_JUGADOR ->
-                juego.jugadorRegistrado(m.getIdJugador(), ipOrigen, (RegistroDTO) m.getContenido());
+            case REGISTRAR_JUGADOR -> {
+                emisor.registrarIp(m.getIdJugador(), ipOrigen);
+                juego.jugadorRegistrado(m.getIdJugador(), (RegistroDTO) m.getContenido());
+            }
             case MARCAR_CASILLA ->
                 juego.casillaMarcadaRecibida(m.getIdJugador(), (CasillaDTO) m.getContenido());
             case RECLAMAR_JUGADA ->

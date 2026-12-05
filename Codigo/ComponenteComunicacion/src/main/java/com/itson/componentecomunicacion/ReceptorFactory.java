@@ -14,6 +14,7 @@ public final class ReceptorFactory {
     public static void crear(int puertoLocal, IReceptorExterno receptorExterno) throws IOException {
         Receptor receptor = new Receptor();
         receptor.setReceptorExterno(receptorExterno);
+        receptor.iniciar();
 
         ServidorTCP servidorTCP = new ServidorTCP();
         servidorTCP.setPuerto(puertoLocal);
