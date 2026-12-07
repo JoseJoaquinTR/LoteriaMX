@@ -9,5 +9,6 @@ public enum EventoModelo {
     JUGADA_MARCADA,
     TABLERO_REMOTO,
     MENSAJE,
-    FIN_PARTIDA
+    FIN_PARTIDA,
+    JUEGO_INICIADO
 }

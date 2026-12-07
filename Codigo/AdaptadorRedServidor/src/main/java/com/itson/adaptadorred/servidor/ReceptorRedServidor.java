@@ -2,20 +2,27 @@ package com.itson.adaptadorred.servidor;
 
 import com.itson.componentecomunicacion.IReceptorExterno;
 import com.itson.griton.casosuso.IJuegoGriton;
+import com.itson.griton.casosuso.ISolicitarInicioGriton;
 import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.RegistroDTO;
+import com.itson.protocolo.dto.SolicitudDTO;
 import com.itson.protocolo.traduccion.TraductorMensajes;
 
 public class ReceptorRedServidor implements IReceptorExterno {
 
     private final TraductorMensajes traductor = new TraductorMensajes();
     private IJuegoGriton juego;
+    private ISolicitarInicioGriton griton;
     private EmisorRedServidor emisor;
 
     public void setJuego(IJuegoGriton juego) {
         this.juego = juego;
+    }
+
+    public void setGriton(ISolicitarInicioGriton griton) {
+        this.griton = griton;
     }
 
     public void setEmisor(EmisorRedServidor emisor) {
@@ -34,6 +41,10 @@ public class ReceptorRedServidor implements IReceptorExterno {
                 juego.casillaMarcadaRecibida(m.getIdJugador(), (CasillaDTO) m.getContenido());
             case RECLAMAR_JUGADA ->
                 juego.jugadaReclamadaRecibida(m.getIdJugador(), (JugadaDTO) m.getContenido());
+            case SOLICITAR_INICIO ->
+                griton.solicitarInicio(m.getIdJugador());
+            case RESPONDER_SOLICITUD ->
+                griton.responderSolicitud(m.getIdJugador(), ((SolicitudDTO) m.getContenido()).isAcepta());
             default -> {
             }
         }

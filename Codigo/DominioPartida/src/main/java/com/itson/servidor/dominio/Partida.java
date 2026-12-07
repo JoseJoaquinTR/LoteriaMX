@@ -21,6 +21,7 @@ class Partida implements IPartida {
             .comparingInt(Jugador::getPuntaje).reversed()
             .thenComparingLong(Jugador::getMomentoUltimoPunto)
             .thenComparingInt(Jugador::getOrdenRegistro);
+    private static final int SIN_SOLICITUD = -1;
 
     private final String dificultad;
     private final Mazo mazo = new Mazo();
@@ -29,6 +30,7 @@ class Partida implements IPartida {
     private final Set<TipoJugada> puntajesReclamados = EnumSet.noneOf(TipoJugada.class);
     private EstadoPartida estado = EstadoPartida.ESPERA;
     private Jugador ganador;
+    private int idSolicitante = SIN_SOLICITUD;
     private int siguienteRegistro;
     private long siguienteMomento;
 
@@ -45,9 +47,50 @@ class Partida implements IPartida {
         Tablero tablero = new Tablero(numerosCartas);
         jugadores.removeIf(j -> j.getId() == id);
         jugadores.add(new Jugador(id, nombre, avatar, tablero, siguienteRegistro++));
+    }
+
+    @Override
+    public synchronized void iniciar() {
         if (estado == EstadoPartida.ESPERA) {
             estado = EstadoPartida.CURSO;
         }
+    }
+
+    @Override
+    public synchronized boolean puedeSolicitarInicio() {
+        int n = jugadores.size();
+        return estado == EstadoPartida.ESPERA && n >= 2 && n <= 3 && idSolicitante == SIN_SOLICITUD;
+    }
+
+    @Override
+    public synchronized void registrarSolicitud(int idJugador) {
+        idSolicitante = idJugador;
+        jugadores.forEach(Jugador::reiniciarAceptacion);
+        registrarAceptacion(idJugador);
+    }
+
+    @Override
+    public synchronized void registrarAceptacion(int idJugador) {
+        Jugador jugador = buscarJugador(idJugador);
+        if (jugador != null) {
+            jugador.aceptar();
+        }
+    }
+
+    @Override
+    public synchronized int getNumAceptados() {
+        return (int) jugadores.stream().filter(Jugador::haAceptado).count();
+    }
+
+    @Override
+    public synchronized boolean todosAceptaron() {
+        return !jugadores.isEmpty() && jugadores.stream().allMatch(Jugador::haAceptado);
+    }
+
+    @Override
+    public synchronized void terminarSolicitud() {
+        idSolicitante = SIN_SOLICITUD;
+        jugadores.forEach(Jugador::reiniciarAceptacion);
     }
 
     @Override
@@ -87,11 +130,6 @@ class Partida implements IPartida {
     }
 
     @Override
-    public synchronized boolean hayJugadores() {
-        return !jugadores.isEmpty();
-    }
-
-    @Override
     public synchronized boolean estaTerminada() {
         return estado == EstadoPartida.FINALIZADA;
     }
@@ -116,7 +154,8 @@ class Partida implements IPartida {
         return new ResultadoPartida(idGanador, posiciones);
     }
 
-    synchronized int getNumJugadores() {
+    @Override
+    public synchronized int getNumJugadores() {
         return jugadores.size();
     }
 

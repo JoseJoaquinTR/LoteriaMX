@@ -1,0 +1,60 @@
+package com.itson.cliente.casosuso;
+
+import com.itson.protocolo.dto.Mensaje;
+import com.itson.protocolo.dto.SolicitudDTO;
+import com.itson.protocolo.mensajes.TipoMensaje;
+
+// Caso de uso Solicitar inicio (CU3) del cliente. Envia y avisa, las reglas las decide el servidor.
+public class CasoUsoSolicitarInicio implements ISolicitarInicio {
+
+    private final int jugadorLocal;
+    private IEmisorRed emisor;
+    private IObservadorSolicitud observador;
+
+    public CasoUsoSolicitarInicio(int jugadorLocal) {
+        this.jugadorLocal = jugadorLocal;
+    }
+
+    public void setEmisor(IEmisorRed emisor) {
+        this.emisor = emisor;
+    }
+
+    public void setObservador(IObservadorSolicitud observador) {
+        this.observador = observador;
+    }
+
+    @Override
+    public void solicitarInicio() {
+        emisor.enviar(new Mensaje(TipoMensaje.SOLICITAR_INICIO, jugadorLocal, null));
+    }
+
+    @Override
+    public void responderSolicitud(boolean acepta) {
+        emisor.enviar(new Mensaje(TipoMensaje.RESPONDER_SOLICITUD, jugadorLocal, new SolicitudDTO(0, 0, acepta)));
+    }
+
+    @Override
+    public void solicitudRecibida(int idSolicitante, int total) {
+        observador.updateSolicitudRecibida(idSolicitante, total);
+    }
+
+    @Override
+    public void aceptacionRecibida(int idJugador, int aceptados, int total) {
+        observador.updateAceptacion(idJugador, aceptados, total);
+    }
+
+    @Override
+    public void rechazoRecibido(int idJugador) {
+        observador.updateRechazo(idJugador);
+    }
+
+    @Override
+    public void solicitudAceptada() {
+        observador.updateSolicitudAceptada();
+    }
+
+    @Override
+    public void solicitudRechazada() {
+        observador.updateSolicitudRechazada();
+    }
+}

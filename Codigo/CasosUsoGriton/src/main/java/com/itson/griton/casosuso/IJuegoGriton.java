@@ -29,6 +29,4 @@ public interface IJuegoGriton {
      * el resultado a todos.
      */
     boolean gritarCarta();
-
-    boolean hayJugadores();
 }

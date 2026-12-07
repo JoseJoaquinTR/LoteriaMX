@@ -20,7 +20,6 @@ import javax.swing.*;
 public class FrmPartida extends JFrame implements IObservador {
 
     //colores
-    static final Color MARCO = new Color(0x1E1E1E);
     static final Color FONDO = new Color(0xFDEAE6);
     static final Color NARANJA_OPCION = new Color(0xF5A31A);
     static final Color NARANJA_NOMBRE = new Color(0xF7931E);
@@ -86,11 +85,10 @@ public class FrmPartida extends JFrame implements IObservador {
         fondo.add(panelRemotos, BorderLayout.NORTH);
         fondo.add(crearPanelInferior(), BorderLayout.CENTER);
 
-        JPanel marco = new JPanel(new BorderLayout());
-        marco.setBackground(MARCO);
-        marco.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-        marco.add(fondo);
-        setContentPane(marco);
+        JPanel base = new JPanel(new BorderLayout());
+        base.setBackground(FONDO);
+        base.add(fondo);
+        setContentPane(base);
 
         panelCarta.actualizarCarta(modelo.getCarta());
         panelHistorial.actualizarHistorial(modelo.getHistorial());
@@ -201,6 +199,8 @@ public class FrmPartida extends JFrame implements IObservador {
                 mostrarMensajeDelModelo(modelo);
             case FIN_PARTIDA ->
                 mostrarResultados(modelo);
+            case JUEGO_INICIADO ->
+                SwingUtilities.invokeLater(() -> setVisible(true));
         }
     }
 

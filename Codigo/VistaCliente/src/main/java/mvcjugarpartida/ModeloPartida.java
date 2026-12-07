@@ -73,6 +73,7 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
         for (JugadorJuegoDTO remoto : remotos) {
             agregarJugadorRemoto(remoto);
         }
+        notificar(EventoModelo.JUEGO_INICIADO);
     }
 
     @Override

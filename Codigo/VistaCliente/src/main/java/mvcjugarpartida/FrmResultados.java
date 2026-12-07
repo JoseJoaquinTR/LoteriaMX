@@ -39,11 +39,10 @@ public class FrmResultados extends JDialog {
         fondo.add(new PanelPodio(resultado.posiciones()), BorderLayout.CENTER);
         fondo.add(crearBotones(alSiguientePartida), BorderLayout.SOUTH);
 
-        JPanel marco = new JPanel(new BorderLayout());
-        marco.setBackground(FrmPartida.MARCO);
-        marco.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-        marco.add(fondo);
-        setContentPane(marco);
+        JPanel base = new JPanel(new BorderLayout());
+        base.setBackground(FrmPartida.FONDO);
+        base.add(fondo);
+        setContentPane(base);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         pack();
         setLocationRelativeTo(duenio);

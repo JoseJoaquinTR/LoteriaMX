@@ -9,6 +9,7 @@ class Jugador {
     private final int ordenRegistro;
     private int puntaje;
     private long momentoUltimoPunto = Long.MAX_VALUE;
+    private boolean acepto;
 
     Jugador(int id, String nombre, String avatar, Tablero tablero, int ordenRegistro) {
         this.id = id;
@@ -29,6 +30,19 @@ class Jugador {
     void sumarPuntaje(int puntos, long momento) {
         puntaje += puntos;
         momentoUltimoPunto = momento;
+    }
+
+    // Solicitud de inicio (CU3)
+    void aceptar() {
+        acepto = true;
+    }
+
+    boolean haAceptado() {
+        return acepto;
+    }
+
+    void reiniciarAceptacion() {
+        acepto = false;
     }
 
     JugadorInfo aInfo() {

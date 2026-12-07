@@ -13,6 +13,9 @@ public interface IPartida {
      */
     void registrarJugador(int id, String nombre, String avatar, int[] numerosCartas);
 
+    // Pasa la partida de ESPERA a CURSO.
+    void iniciar();
+
     /**
      * Saca la siguiente carta del mazo, la guarda en el historial y la regresa.
      * Regresa null cuando la partida ya termino o cuando se acaba el mazo (en
@@ -29,8 +32,6 @@ public interface IPartida {
      */
     boolean registrarJugada(int idJugador, TipoJugada tipo);
 
-    boolean hayJugadores();
-
     boolean estaTerminada();
 
     /**
@@ -44,4 +45,23 @@ public interface IPartida {
     ResultadoPartida getResultado();
 
     EstadoPartida getEstado();
+
+    int getNumJugadores();
+
+    // Solicitud de inicio (CU3)
+
+    // En ESPERA, con 2 o 3 jugadores y sin otra solicitud.
+    boolean puedeSolicitarInicio();
+
+    // Guarda quien solicito y el solicitante queda aceptado.
+    void registrarSolicitud(int idJugador);
+
+    void registrarAceptacion(int idJugador);
+
+    int getNumAceptados();
+
+    boolean todosAceptaron();
+
+    // Borra la solicitud y las aceptaciones.
+    void terminarSolicitud();
 }
