@@ -9,6 +9,7 @@ import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.FinPartidaDTO;
 import com.itson.protocolo.dto.InicioJuegoDTO;
 import com.itson.protocolo.dto.JugadaDTO;
+import com.itson.protocolo.dto.JugadoresSalaDTO;
 import com.itson.protocolo.dto.ListaTablerosDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.SolicitudDTO;
@@ -62,6 +63,8 @@ public class ReceptorRedCliente implements IReceptorExterno {
                 solicitarInicio.solicitudAceptada();
             case SOLICITUD_RECHAZADA ->
                 solicitarInicio.solicitudRechazada();
+            case JUGADORES_SALA ->
+                solicitarInicio.jugadoresSalaRecibidos((JugadoresSalaDTO) m.getContenido());
             case TABLEROS_DISPONIBLES ->
                 iniciarPartida.tablerosDisponiblesRecibidos((ListaTablerosDTO) m.getContenido());
             case TABLERO_ASIGNADO ->

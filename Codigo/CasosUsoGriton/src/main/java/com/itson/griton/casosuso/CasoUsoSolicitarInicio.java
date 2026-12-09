@@ -1,5 +1,6 @@
 package com.itson.griton.casosuso;
 
+import com.itson.protocolo.dto.JugadoresSalaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.SolicitudDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
@@ -65,5 +66,11 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicioGriton {
                 observador.solicitudAceptada();
             }
         }
+    }
+
+    @Override
+    public synchronized void jugadoresActualizados() {
+        JugadoresSalaDTO sala = new JugadoresSalaDTO(MapeadorDTO.aDTO(partida.obtenerJugadores()).jugadores());
+        emisor.enviarATodos(new Mensaje(TipoMensaje.JUGADORES_SALA, ID_GRITON, sala));
     }
 }

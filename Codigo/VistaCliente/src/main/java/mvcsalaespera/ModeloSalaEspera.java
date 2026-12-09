@@ -114,6 +114,11 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         cerrar("No se puede iniciar la partida");
     }
 
+    @Override
+    public void updateJugadores(List<JugadorJuegoDTO> jugadores) {
+        setJugadores(jugadores);
+    }
+
     private void cerrar(String mensaje) {
         solicitudActiva = false;
         this.mensaje = mensaje;

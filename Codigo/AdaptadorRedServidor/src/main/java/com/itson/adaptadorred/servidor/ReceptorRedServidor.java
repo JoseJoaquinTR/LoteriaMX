@@ -43,6 +43,8 @@ public class ReceptorRedServidor implements IReceptorExterno {
             case REGISTRAR_JUGADOR -> {
                 emisor.registrarIp(m.getIdJugador(), ipOrigen);
                 juego.jugadorRegistrado(m.getIdJugador(), (RegistroDTO) m.getContenido());
+                // TEMPORAL: hasta que el CU de unirse a partida mande la lista
+                griton.jugadoresActualizados();
             }
             case MARCAR_CASILLA ->
                 juego.casillaMarcadaRecibida(m.getIdJugador(), (CasillaDTO) m.getContenido());

@@ -15,7 +15,6 @@ import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.ensamblador.EnsambladorComunicacion;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import javax.swing.SwingUtilities;
@@ -94,9 +93,6 @@ public class AppCliente {
         SwingUtilities.invokeLater(() -> {
             FrmSalaEspera sala = new FrmSalaEspera(new ControladorSalaEspera(modeloSala));
             modeloSala.agregarObserver(sala);
-            modeloSala.setJugadores(List.of(
-                    new JugadorJuegoDTO(1, "Jugador1", "/avatars/image 1.png", List.of()),
-                    new JugadorJuegoDTO(2, "Jugador2", "/avatars/image 2.png", List.of())));
             modeloSala.setAjustes(NIVEL, PUNTAJES);
             sala.setVisible(true);
 

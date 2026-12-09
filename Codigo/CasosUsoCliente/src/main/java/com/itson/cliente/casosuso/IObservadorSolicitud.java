@@ -1,5 +1,8 @@
 package com.itson.cliente.casosuso;
 
+import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
+import java.util.List;
+
 // Puerto de salida de Solicitar inicio hacia la vista.
 public interface IObservadorSolicitud {
 
@@ -12,4 +15,6 @@ public interface IObservadorSolicitud {
     void updateSolicitudAceptada();
 
     void updateSolicitudRechazada();
+
+    void updateJugadores(List<JugadorJuegoDTO> jugadores);
 }

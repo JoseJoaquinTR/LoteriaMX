@@ -6,4 +6,7 @@ public interface ISolicitarInicioGriton {
     void solicitarInicio(int idJugador);
 
     void responderSolicitud(int idJugador, boolean acepta);
+
+    // TEMPORAL: manda la lista de la sala hasta que exista el CU de unirse a partida
+    void jugadoresActualizados();
 }
