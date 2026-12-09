@@ -1,6 +1,7 @@
 package com.itson.servidor.dominio;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -10,10 +11,6 @@ import java.util.Set;
  * Raiz del agregado. Solo hay una partida por servidor, por eso no tiene id; y
  * no hay turnos, todos los jugadores marcan a la vez.
  *
- * Reglas de Jugar loteria que viven aqui: cada puntaje se gana una sola vez y
- * vale lo que dice TipoJugada; gana quien hace la Llena y en ese momento
- * termina la partida; si se acaba el mazo sin Llena, gana quien tenga mas
- * puntos (en empate, quien llego primero a ese puntaje).
  */
 class Partida implements IPartida {
 
@@ -24,9 +21,11 @@ class Partida implements IPartida {
     private static final int SIN_SOLICITUD = -1;
 
     private final String dificultad;
+    private final ListaTablero listaTablero = new ListaTablero();
     private final Mazo mazo = new Mazo();
     private final HistorialCartas historial = new HistorialCartas();
     private final List<Jugador> jugadores = new ArrayList<>();
+    private final List<Integer> ordenTurnos = new ArrayList<>();
     private final Set<TipoJugada> puntajesReclamados = EnumSet.noneOf(TipoJugada.class);
     private EstadoPartida estado = EstadoPartida.ESPERA;
     private Jugador ganador;
@@ -44,9 +43,51 @@ class Partida implements IPartida {
 
     @Override
     public synchronized void registrarJugador(int id, String nombre, String avatar, int[] numerosCartas) {
-        Tablero tablero = new Tablero(numerosCartas);
+        boolean sinTablero = numerosCartas == null || numerosCartas.length == 0;
+        Tablero tablero = null;
+        if (!sinTablero) {
+            tablero = new Tablero(numerosCartas);
+        }
         jugadores.removeIf(j -> j.getId() == id);
         jugadores.add(new Jugador(id, nombre, avatar, tablero, siguienteRegistro++));
+    }
+
+    @Override
+    public synchronized List<TableroInfo> obtenerTablerosDisponibles() {
+        List<TableroInfo> disponibles = new ArrayList<>();
+        for (Tablero tablero : listaTablero.obtenerTablerosDisponibles()) {
+            disponibles.add(tablero.aInfo());
+        }
+        return disponibles;
+    }
+
+    @Override
+    public synchronized boolean asignarTablero(int idJugador, int numero) {
+        Jugador jugador = buscarJugador(idJugador);
+        Tablero tablero = listaTablero.buscarTablero(numero);
+        if (jugador == null || tablero == null || jugador.tieneTablero() || !tablero.estaDisponible()) {
+            return false;
+        }
+        tablero.marcarNoDisponible();
+        jugador.asignarTablero(tablero);
+        return true;
+    }
+
+    @Override
+    public synchronized boolean todosTienenTablero() {
+        return !jugadores.isEmpty() && jugadores.stream().allMatch(Jugador::tieneTablero);
+    }
+
+    @Override
+    public synchronized void barajar() {
+        mazo.barajar();
+    }
+
+    @Override
+    public synchronized void definirOrdenTurnos() {
+        ordenTurnos.clear();
+        jugadores.forEach(j -> ordenTurnos.add(j.getId()));
+        Collections.shuffle(ordenTurnos);
     }
 
     @Override
@@ -135,7 +176,7 @@ class Partida implements IPartida {
     }
 
     @Override
-    public synchronized List<JugadorInfo> getJugadores() {
+    public synchronized List<JugadorInfo> obtenerJugadores() {
         List<JugadorInfo> info = new ArrayList<>();
         for (Jugador jugador : jugadores) {
             info.add(jugador.aInfo());

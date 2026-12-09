@@ -15,11 +15,16 @@ class Mazo {
     private final Deque<Carta> pila = new ArrayDeque<>();
 
     Mazo() {
+        barajar();
+    }
+
+    void barajar() {
         List<Carta> cartas = new ArrayList<>();
         for (int numero = 1; numero <= CatalogoCartas.NOMBRES.length; numero++) {
             cartas.add(CatalogoCartas.carta(numero));
         }
         Collections.shuffle(cartas);
+        pila.clear();
         for (Carta carta : cartas) {
             pila.push(carta);
         }

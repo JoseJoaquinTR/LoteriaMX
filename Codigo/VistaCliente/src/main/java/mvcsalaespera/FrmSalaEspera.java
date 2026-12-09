@@ -56,13 +56,13 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         fondo.add(btnSalir);
         fondo.add(btnIniciar);
 
-        JPanel base = new JPanel(new BorderLayout());
+        JPanel base = new JPanel(new GridBagLayout());
         base.setBackground(Estilo.FONDO);
         base.add(fondo);
         setContentPane(base);
-        setResizable(false);
         pack();
         setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     public void solicitarInicio() {

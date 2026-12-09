@@ -6,6 +6,10 @@ package com.itson.cliente.dominio;
  */
 public interface IDominio {
 
+    boolean validarTableroSeleccionado(int[] numerosCartas);
+
+    JugadorInfo asignarTablero(int[] numerosCartas);
+
     JugadorInfo crearJugadorLocal(int id, String nombre, String avatar);
 
     void guardarCartaHistorial(int numero, String nombre, String imagen);

@@ -37,7 +37,7 @@ public interface IPartida {
     /**
      * Los jugadores de la partida con su tablero, en orden de registro.
      */
-    List<JugadorInfo> getJugadores();
+    List<JugadorInfo> obtenerJugadores();
 
     /**
      * Quien gano (-1 si la partida no ha terminado) y la tabla de posiciones.
@@ -64,4 +64,15 @@ public interface IPartida {
 
     // Borra la solicitud y las aceptaciones.
     void terminarSolicitud();
+
+
+    List<TableroInfo> obtenerTablerosDisponibles();
+
+    boolean asignarTablero(int idJugador, int numero);
+
+    boolean todosTienenTablero();
+
+    void barajar();
+
+    void definirOrdenTurnos();
 }

@@ -12,14 +12,14 @@ public class EmisorRedServidor implements IEmisorRedServidor {
     private final TraductorMensajes traductor = new TraductorMensajes();
     private final Map<Integer, String> ipsJugadores = new ConcurrentHashMap<>();
     private IDispatcher dispatcher;
-    private int puerto;
+    private int puertoBase;
 
     public void setDispatcher(IDispatcher dispatcher) {
         this.dispatcher = dispatcher;
     }
 
-    public void setPuerto(int puerto) {
-        this.puerto = puerto;
+    public void setPuertoBase(int puertoBase) {
+        this.puertoBase = puertoBase;
     }
 
     void registrarIp(int idJugador, String ip) {
@@ -29,7 +29,7 @@ public class EmisorRedServidor implements IEmisorRedServidor {
     @Override
     public void enviarATodos(Mensaje m) {
         byte[] datos = traductor.traducirABytes(m);
-        ipsJugadores.values().forEach(ip -> dispatcher.enviar(datos, ip, puerto));
+        ipsJugadores.forEach((id, ip) -> dispatcher.enviar(datos, ip, puertoBase + id));
     }
 
     @Override
@@ -37,7 +37,8 @@ public class EmisorRedServidor implements IEmisorRedServidor {
         byte[] datos = traductor.traducirABytes(m);
         ipsJugadores.forEach((id, ip) -> {
             if (id != idJugador) {
-                dispatcher.enviar(datos, ip, puerto);
+                dispatcher.enviar(datos, ip, puertoBase + id);
+
             }
         });
     }
@@ -46,7 +47,7 @@ public class EmisorRedServidor implements IEmisorRedServidor {
     public void enviarA(Mensaje m, int idJugador) {
         String ip = ipsJugadores.get(idJugador);
         if (ip != null) {
-            dispatcher.enviar(traductor.traducirABytes(m), ip, puerto);
+            dispatcher.enviar(traductor.traducirABytes(m), ip, puertoBase + idJugador);
         }
     }
 }

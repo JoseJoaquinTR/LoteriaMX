@@ -8,7 +8,7 @@ class Jugador {
     private final int id;
     private final String nombre;
     private final String avatar;
-    private final Tablero tablero;
+    private Tablero tablero;
     private final Puntaje puntaje;
 
     Jugador(int id, String nombre, String avatar, Tablero tablero, Puntaje puntaje) {
@@ -21,6 +21,10 @@ class Jugador {
 
     static Jugador crear(int id, String nombre, String avatar) {
         return new Jugador(id, nombre, avatar, Tablero.aleatorio(), new Puntaje());
+    }
+
+    void asignarTablero(Tablero tablero) {
+        this.tablero = tablero;
     }
 
     boolean marcarCasilla(int fila, int columna, HistorialCartas historial) {

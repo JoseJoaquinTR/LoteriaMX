@@ -4,12 +4,15 @@ import com.itson.protocolo.dto.CartaDTO;
 import com.itson.protocolo.dto.FinPartidaDTO;
 import com.itson.protocolo.dto.InicioJuegoDTO;
 import com.itson.protocolo.dto.JugadorPartidaDTO;
+import com.itson.protocolo.dto.ListaTablerosDTO;
 import com.itson.protocolo.dto.PosicionDTO;
+import com.itson.protocolo.dto.TableroDTO;
 import com.itson.protocolo.dto.TipoPuntaje;
 import com.itson.servidor.dominio.Carta;
 import com.itson.servidor.dominio.JugadorInfo;
 import com.itson.servidor.dominio.Posicion;
 import com.itson.servidor.dominio.ResultadoPartida;
+import com.itson.servidor.dominio.TableroInfo;
 import com.itson.servidor.dominio.TipoJugada;
 import java.util.List;
 
@@ -57,5 +60,18 @@ final class MapeadorDTO {
             posiciones[i] = new PosicionDTO(p.lugar(), p.idJugador(), p.nombre(), p.avatar(), p.puntos());
         }
         return new FinPartidaDTO(resultado.idGanador(), posiciones);
+    }
+
+    static ListaTablerosDTO aListaTableros(List<TableroInfo> tableros) {
+        TableroDTO[] dtos = new TableroDTO[tableros.size()];
+        for (int i = 0; i < dtos.length; i++) {
+            TableroInfo tablero = tableros.get(i);
+            int[] numeros = new int[tablero.numerosCartas().size()];
+            for (int j = 0; j < numeros.length; j++) {
+                numeros[j] = tablero.numerosCartas().get(j);
+            }
+            dtos[i] = new TableroDTO(tablero.idTablero(), numeros);
+        }
+        return new ListaTablerosDTO(dtos);
     }
 }

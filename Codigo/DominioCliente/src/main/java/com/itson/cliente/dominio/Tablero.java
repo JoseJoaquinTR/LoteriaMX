@@ -2,7 +2,9 @@ package com.itson.cliente.dominio;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Tablero de 4x4. Marcar una casilla es transparente para quien lo usa: el
@@ -34,6 +36,33 @@ class Tablero {
         for (int fila = 0; fila < LADO; fila++) {
             for (int columna = 0; columna < LADO; columna++) {
                 int numero = numeros.get(fila * LADO + columna);
+                casillas.add(new Casilla(fila, columna, new Carta(numero, CatalogoCartas.NOMBRES[numero - 1], null)));
+            }
+        }
+        return new Tablero(casillas);
+    }
+
+    static boolean esValido(int[] numerosCartas) {
+        if (numerosCartas == null || numerosCartas.length != LADO * LADO) {
+            return false;
+        }
+        Set<Integer> vistas = new HashSet<>();
+        for (int numero : numerosCartas) {
+            if (numero < 1 || numero > CatalogoCartas.NOMBRES.length || !vistas.add(numero)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static Tablero deNumeros(int[] numerosCartas) {
+        if (!esValido(numerosCartas)) {
+            throw new IllegalArgumentException("Tablero invalido");
+        }
+        List<Casilla> casillas = new ArrayList<>();
+        for (int fila = 0; fila < LADO; fila++) {
+            for (int columna = 0; columna < LADO; columna++) {
+                int numero = numerosCartas[fila * LADO + columna];
                 casillas.add(new Casilla(fila, columna, new Carta(numero, CatalogoCartas.NOMBRES[numero - 1], null)));
             }
         }

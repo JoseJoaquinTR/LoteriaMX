@@ -1,11 +1,13 @@
 package com.itson.servidor.dominio;
 
+import java.util.List;
+
 class Jugador {
 
     private final int id;
     private final String nombre;
     private final String avatar;
-    private final Tablero tablero;
+    private Tablero tablero;
     private final int ordenRegistro;
     private int puntaje;
     private long momentoUltimoPunto = Long.MAX_VALUE;
@@ -19,13 +21,23 @@ class Jugador {
         this.ordenRegistro = ordenRegistro;
     }
 
+    void asignarTablero(Tablero tablero) {
+        this.tablero = tablero;
+    }
+
+    boolean tieneTablero() {
+        return tablero != null;
+    }
+
     void marcarCasilla(int fila, int columna) {
-        tablero.marcarCasilla(fila, columna);
+        if (tablero != null) {
+            tablero.marcarCasilla(fila, columna);
+        }
     }
 
     /**
-     * Suma los puntos y recuerda cuando llego a su puntaje actual: en un
-     * empate gana quien llego primero.
+     * Suma los puntos y recuerda cuando llego a su puntaje actual: en un empate
+     * gana quien llego primero.
      */
     void sumarPuntaje(int puntos, long momento) {
         puntaje += puntos;
@@ -46,7 +58,11 @@ class Jugador {
     }
 
     JugadorInfo aInfo() {
-        return new JugadorInfo(id, nombre, avatar, tablero.getCartas());
+        List<Carta> cartas = List.of();
+        if (tablero != null) {
+            cartas = tablero.getCartas();
+        }
+        return new JugadorInfo(id, nombre, avatar, cartas);
     }
 
     int getId() {

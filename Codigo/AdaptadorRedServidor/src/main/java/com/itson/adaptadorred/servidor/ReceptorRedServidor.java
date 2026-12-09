@@ -1,6 +1,7 @@
 package com.itson.adaptadorred.servidor;
 
 import com.itson.componentecomunicacion.IReceptorExterno;
+import com.itson.griton.casosuso.IIniciarPartidaGriton;
 import com.itson.griton.casosuso.IJuegoGriton;
 import com.itson.griton.casosuso.ISolicitarInicioGriton;
 import com.itson.protocolo.dto.CasillaDTO;
@@ -8,6 +9,7 @@ import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.RegistroDTO;
 import com.itson.protocolo.dto.SolicitudDTO;
+import com.itson.protocolo.dto.TableroDTO;
 import com.itson.protocolo.traduccion.TraductorMensajes;
 
 public class ReceptorRedServidor implements IReceptorExterno {
@@ -15,6 +17,7 @@ public class ReceptorRedServidor implements IReceptorExterno {
     private final TraductorMensajes traductor = new TraductorMensajes();
     private IJuegoGriton juego;
     private ISolicitarInicioGriton griton;
+    private IIniciarPartidaGriton iniciarPartida;
     private EmisorRedServidor emisor;
 
     public void setJuego(IJuegoGriton juego) {
@@ -23,6 +26,10 @@ public class ReceptorRedServidor implements IReceptorExterno {
 
     public void setGriton(ISolicitarInicioGriton griton) {
         this.griton = griton;
+    }
+
+    public void setIniciarPartida(IIniciarPartidaGriton iniciarPartida) {
+        this.iniciarPartida = iniciarPartida;
     }
 
     public void setEmisor(EmisorRedServidor emisor) {
@@ -45,6 +52,10 @@ public class ReceptorRedServidor implements IReceptorExterno {
                 griton.solicitarInicio(m.getIdJugador());
             case RESPONDER_SOLICITUD ->
                 griton.responderSolicitud(m.getIdJugador(), ((SolicitudDTO) m.getContenido()).isAcepta());
+            case SOLICITAR_TABLEROS_DISPONIBLES ->
+                iniciarPartida.tablerosDisponiblesSolicitados(m.getIdJugador());
+            case ELEGIR_TABLERO ->
+                iniciarPartida.tableroElegido(m.getIdJugador(), (TableroDTO) m.getContenido());
             default -> {
             }
         }

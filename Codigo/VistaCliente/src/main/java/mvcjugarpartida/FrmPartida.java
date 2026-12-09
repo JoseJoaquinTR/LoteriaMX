@@ -85,7 +85,7 @@ public class FrmPartida extends JFrame implements IObservador {
         fondo.add(panelRemotos, BorderLayout.NORTH);
         fondo.add(crearPanelInferior(), BorderLayout.CENTER);
 
-        JPanel base = new JPanel(new BorderLayout());
+        JPanel base = new JPanel(new GridBagLayout());
         base.setBackground(FONDO);
         base.add(fondo);
         setContentPane(base);
@@ -96,6 +96,7 @@ public class FrmPartida extends JFrame implements IObservador {
         pack();
         setSize(Math.max(getWidth(), ANCHO_MINIMO), getHeight());
         setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     private int cartasHistorial(IModelo modelo) {
@@ -315,7 +316,7 @@ public class FrmPartida extends JFrame implements IObservador {
     }
 
     //dibuja la carta, si no la encuentra pone el numero
-    static void pintarCarta(Graphics2D g, CartaJuegoDTO carta, int x, int y, int w, int h) {
+    public static void pintarCarta(Graphics2D g, CartaJuegoDTO carta, int x, int y, int w, int h) {
         String ruta = "/cartas/" + carta.numero() + ".jpg";
         if (carta.imagen() != null) {
             ruta = carta.imagen();

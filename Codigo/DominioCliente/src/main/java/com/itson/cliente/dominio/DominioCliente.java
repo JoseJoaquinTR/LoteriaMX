@@ -16,6 +16,17 @@ class DominioCliente implements IDominio {
     }
 
     @Override
+    public boolean validarTableroSeleccionado(int[] numerosCartas) {
+        return Tablero.esValido(numerosCartas);
+    }
+
+    @Override
+    public JugadorInfo asignarTablero(int[] numerosCartas) {
+        jugadorLocal.asignarTablero(Tablero.deNumeros(numerosCartas));
+        return jugadorLocal.aInfo();
+    }
+
+    @Override
     public void guardarCartaHistorial(int numero, String nombre, String imagen) {
         historial.agregarCarta(new Carta(numero, nombre, imagen));
     }

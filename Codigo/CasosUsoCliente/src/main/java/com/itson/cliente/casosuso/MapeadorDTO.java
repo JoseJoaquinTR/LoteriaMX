@@ -65,18 +65,6 @@ final class MapeadorDTO {
         return new JugadorJuegoDTO(jugador.id(), jugador.nombre(), jugador.avatar(), casillas);
     }
 
-    /**
-     * Las 16 cartas del tablero, por filas, para enviarlas al servidor.
-     */
-    static CartaDTO[] aTablero(JugadorJuegoDTO jugador, int lado) {
-        CartaDTO[] tablero = new CartaDTO[lado * lado];
-        for (CasillaJuegoDTO casilla : jugador.casillas()) {
-            CartaJuegoDTO carta = casilla.carta();
-            tablero[casilla.fila() * lado + casilla.columna()] = new CartaDTO(carta.numero(), carta.nombre(), carta.imagen());
-        }
-        return tablero;
-    }
-
     static JugadorJuegoDTO aDTO(JugadorPartidaDTO jugador, int lado) {
         List<CasillaJuegoDTO> casillas = new ArrayList<>();
         CartaDTO[] tablero = jugador.tablero();

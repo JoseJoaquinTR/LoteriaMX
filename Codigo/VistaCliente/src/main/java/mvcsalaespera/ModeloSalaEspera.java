@@ -20,6 +20,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
     private final List<JugadorJuegoDTO> jugadores = new ArrayList<>();
     private IObservadorSala observador;
     private EventoSala evento;
+    private Runnable alAceptarse;
 
     private int idSolicitante;
     private int idJugadorAfectado;
@@ -35,6 +36,10 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         this.casosUso = casosUso;
         this.jugadorLocal = jugadorLocal;
         jugadores.add(jugadorLocal);
+    }
+
+    public void setAlAceptarse(Runnable alAceptarse) {
+        this.alAceptarse = alAceptarse;
     }
 
     // Al conectarse, la vista recibe los jugadores y ajustes actuales.
@@ -99,6 +104,9 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
     public synchronized void updateSolicitudAceptada() {
         aceptada = true;
         cerrar("¡Todos aceptaron la solicitud!");
+        if (alAceptarse != null) {
+            alAceptarse.run();
+        }
     }
 
     @Override

@@ -1,0 +1,11 @@
+package mvciniciarpartida;
+
+public enum EventoElegirTablero {
+    TABLEROS_DISPONIBLES,
+    TABLERO_SELECCIONADO,
+    TABLERO_INVALIDO,
+    TABLERO_ASIGNADO,
+    TABLERO_OCUPADO,
+    ESPERAR_JUGADORES,
+    PARTIDA_INICIADA
+}

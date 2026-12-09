@@ -42,7 +42,7 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
     @Override
     public void iniciarJuego() {
         partida.iniciar();
-        emisor.enviarATodos(new Mensaje(TipoMensaje.INICIO_JUEGO, ID_GRITON, MapeadorDTO.aDTO(partida.getJugadores())));
+        emisor.enviarATodos(new Mensaje(TipoMensaje.INICIO_JUEGO, ID_GRITON, MapeadorDTO.aDTO(partida.obtenerJugadores())));
     }
 
     @Override

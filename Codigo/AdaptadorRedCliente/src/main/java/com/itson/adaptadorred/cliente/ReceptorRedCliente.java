@@ -1,5 +1,6 @@
 package com.itson.adaptadorred.cliente;
 
+import com.itson.cliente.casosuso.IIniciarPartida;
 import com.itson.cliente.casosuso.IJugarPartida;
 import com.itson.cliente.casosuso.ISolicitarInicio;
 import com.itson.componentecomunicacion.IReceptorExterno;
@@ -8,8 +9,10 @@ import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.FinPartidaDTO;
 import com.itson.protocolo.dto.InicioJuegoDTO;
 import com.itson.protocolo.dto.JugadaDTO;
+import com.itson.protocolo.dto.ListaTablerosDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.SolicitudDTO;
+import com.itson.protocolo.dto.TableroDTO;
 import com.itson.protocolo.traduccion.TraductorMensajes;
 
 public class ReceptorRedCliente implements IReceptorExterno {
@@ -17,6 +20,7 @@ public class ReceptorRedCliente implements IReceptorExterno {
     private final TraductorMensajes traductor = new TraductorMensajes();
     private IJugarPartida casoUso;
     private ISolicitarInicio solicitarInicio;
+    private IIniciarPartida iniciarPartida;
 
     public void setCasoUso(IJugarPartida casoUso) {
         this.casoUso = casoUso;
@@ -24,6 +28,10 @@ public class ReceptorRedCliente implements IReceptorExterno {
 
     public void setSolicitarInicio(ISolicitarInicio solicitarInicio) {
         this.solicitarInicio = solicitarInicio;
+    }
+
+    public void setIniciarPartida(IIniciarPartida iniciarPartida) {
+        this.iniciarPartida = iniciarPartida;
     }
 
     @Override
@@ -54,6 +62,16 @@ public class ReceptorRedCliente implements IReceptorExterno {
                 solicitarInicio.solicitudAceptada();
             case SOLICITUD_RECHAZADA ->
                 solicitarInicio.solicitudRechazada();
+            case TABLEROS_DISPONIBLES ->
+                iniciarPartida.tablerosDisponiblesRecibidos((ListaTablerosDTO) m.getContenido());
+            case TABLERO_ASIGNADO ->
+                iniciarPartida.tableroAsignadoRecibido((TableroDTO) m.getContenido());
+            case TABLERO_OCUPADO ->
+                iniciarPartida.tableroOcupadoRecibido((TableroDTO) m.getContenido());
+            case ESPERAR_JUGADORES ->
+                iniciarPartida.esperarJugadoresRecibido();
+            case INICIAR_PARTIDA ->
+                iniciarPartida.partidaIniciadaRecibida();
             default -> {
             }
         }

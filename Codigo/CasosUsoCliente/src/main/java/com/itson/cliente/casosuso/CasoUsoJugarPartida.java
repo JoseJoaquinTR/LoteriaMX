@@ -55,8 +55,7 @@ class CasoUsoJugarPartida implements ICasoUsoCliente {
 
     @Override
     public void unirseAPartida() {
-        CartaDTO[] tablero = MapeadorDTO.aTablero(jugadorLocal, LADO_TABLERO);
-        RegistroDTO registro = new RegistroDTO(jugadorLocal.nombre(), jugadorLocal.avatar(), tablero);
+        RegistroDTO registro = new RegistroDTO(jugadorLocal.nombre(), jugadorLocal.avatar(), new CartaDTO[0]);
         emisorRed.enviar(new Mensaje(TipoMensaje.REGISTRAR_JUGADOR, jugadorLocal.id(), registro));
     }
 
