@@ -2,9 +2,9 @@ package com.itson.appcliente;
 
 import com.itson.adaptadorred.cliente.EmisorRedCliente;
 import com.itson.adaptadorred.cliente.ReceptorRedCliente;
-import com.itson.cliente.casosuso.CasoUsoSolicitarInicio;
 import com.itson.cliente.casosuso.FabricaCasoUsoCliente;
 import com.itson.cliente.casosuso.ICasoUsoCliente;
+import com.itson.cliente.casosuso.ICasoUsoSolicitarInicio;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
 import com.itson.cliente.casosuso.dto.NivelDTO;
 import com.itson.cliente.casosuso.dto.TipoJugadaDTO;
@@ -50,7 +50,7 @@ public class AppCliente {
         casoUso.setObservador(modelo);
 
         // Solicitar inicio (CU3)
-        CasoUsoSolicitarInicio solicitarInicio = new CasoUsoSolicitarInicio(idJugador);
+        ICasoUsoSolicitarInicio solicitarInicio = FabricaCasoUsoCliente.crearSolicitarInicio(idJugador);
         ModeloSalaEspera modeloSala = new ModeloSalaEspera(solicitarInicio, jugadorLocal);
         solicitarInicio.setObservador(modeloSala);
 

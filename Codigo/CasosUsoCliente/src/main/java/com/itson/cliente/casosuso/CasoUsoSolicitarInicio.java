@@ -5,20 +5,22 @@ import com.itson.protocolo.dto.SolicitudDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
 
 // Caso de uso Solicitar inicio (CU3) del cliente. Envia y avisa, las reglas las decide el servidor.
-public class CasoUsoSolicitarInicio implements ISolicitarInicio {
+class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
 
     private final int jugadorLocal;
     private IEmisorRed emisor;
     private IObservadorSolicitud observador;
 
-    public CasoUsoSolicitarInicio(int jugadorLocal) {
+    CasoUsoSolicitarInicio(int jugadorLocal) {
         this.jugadorLocal = jugadorLocal;
     }
 
+    @Override
     public void setEmisor(IEmisorRed emisor) {
         this.emisor = emisor;
     }
 
+    @Override
     public void setObservador(IObservadorSolicitud observador) {
         this.observador = observador;
     }

@@ -6,7 +6,7 @@ import com.itson.protocolo.mensajes.TipoMensaje;
 import com.itson.servidor.dominio.IPartida;
 
 // Caso de uso Solicitar inicio (CU3) del Griton. Las reglas las decide la Partida.
-public class CasoUsoSolicitarInicio implements ISolicitarInicioGriton {
+class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicioGriton {
 
     private static final int ID_GRITON = -1;
 
@@ -14,14 +14,16 @@ public class CasoUsoSolicitarInicio implements ISolicitarInicioGriton {
     private IEmisorRedServidor emisor;
     private IObservadorInicio observador;
 
-    public CasoUsoSolicitarInicio(IPartida partida) {
+    CasoUsoSolicitarInicio(IPartida partida) {
         this.partida = partida;
     }
 
+    @Override
     public void setEmisor(IEmisorRedServidor emisor) {
         this.emisor = emisor;
     }
 
+    @Override
     public void setObservador(IObservadorInicio observador) {
         this.observador = observador;
     }

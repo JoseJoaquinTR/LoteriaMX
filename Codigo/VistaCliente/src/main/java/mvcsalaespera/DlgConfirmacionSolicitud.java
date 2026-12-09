@@ -5,7 +5,7 @@ import java.awt.*;
 import javax.swing.*;
 
 // Le pregunta a los demas jugadores si aceptan iniciar.
-public class DlgConfirmacionSolicitud extends DialogoSala {
+class DlgConfirmacionSolicitud extends DialogoSala {
 
     private static final int ANCHO = 520;
     private final ControladorSalaEspera controlador;
@@ -13,7 +13,7 @@ public class DlgConfirmacionSolicitud extends DialogoSala {
     private int aceptados;
     private int total;
 
-    public DlgConfirmacionSolicitud(Frame duenio, ControladorSalaEspera controlador) {
+    DlgConfirmacionSolicitud(Frame duenio, ControladorSalaEspera controlador) {
         super(duenio, "Solicitud de inicio", ANCHO, 210);
         this.controlador = controlador;
         JComponent texto = new JComponent() {
@@ -46,19 +46,19 @@ public class DlgConfirmacionSolicitud extends DialogoSala {
         g.dispose();
     }
 
-    public void mostrar(JugadorJuegoDTO solicitante, int aceptados, int total) {
+    void mostrar(JugadorJuegoDTO solicitante, int aceptados, int total) {
         this.solicitante = solicitante;
         actualizar(aceptados, total);
         mostrarSobreSala();
     }
 
-    public void actualizar(int aceptados, int total) {
+    void actualizar(int aceptados, int total) {
         this.aceptados = aceptados;
         this.total = total;
         repaint();
     }
 
-    public void responderSolicitud(boolean acepta) {
+    void responderSolicitud(boolean acepta) {
         dispose();
         controlador.responderSolicitud(acepta);
     }

@@ -9,7 +9,7 @@ import java.util.Set;
 import javax.swing.*;
 
 // Lo ve el solicitante: quien ya acepto y quien sigue pendiente.
-public class DlgSolicitudEnviada extends DialogoSala {
+class DlgSolicitudEnviada extends DialogoSala {
 
     private static final int ANCHO = 520;
     private final List<JugadorJuegoDTO> jugadores = new ArrayList<>();
@@ -21,7 +21,7 @@ public class DlgSolicitudEnviada extends DialogoSala {
         }
     };
 
-    public DlgSolicitudEnviada(Frame duenio) {
+    DlgSolicitudEnviada(Frame duenio) {
         super(duenio, "Solicitud enviada", ANCHO, 280);
         contenido.add(lista);
     }
@@ -40,7 +40,7 @@ public class DlgSolicitudEnviada extends DialogoSala {
     }
 
     // Recibe a los demas jugadores, todos empiezan pendientes
-    public void mostrar(List<JugadorJuegoDTO> jugadores) {
+    void mostrar(List<JugadorJuegoDTO> jugadores) {
         this.jugadores.clear();
         this.jugadores.addAll(jugadores);
         aceptados.clear();
@@ -50,7 +50,7 @@ public class DlgSolicitudEnviada extends DialogoSala {
         mostrarSobreSala();
     }
 
-    public void marcarAceptado(String nombre, int aceptados, int total) {
+    void marcarAceptado(String nombre, int aceptados, int total) {
         this.aceptados.add(nombre);
         repaint();
     }

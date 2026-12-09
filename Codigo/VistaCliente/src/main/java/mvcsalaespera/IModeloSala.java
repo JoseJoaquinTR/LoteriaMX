@@ -9,6 +9,8 @@ import java.util.Map;
 // Lo que la vista puede leer del modelo de la sala.
 public interface IModeloSala {
 
+    EventoSala getEvento();
+
     JugadorJuegoDTO getJugadorLocal();
 
     List<JugadorJuegoDTO> getJugadores();

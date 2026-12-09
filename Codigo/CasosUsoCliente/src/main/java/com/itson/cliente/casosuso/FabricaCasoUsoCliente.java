@@ -13,4 +13,8 @@ public final class FabricaCasoUsoCliente {
     public static ICasoUsoCliente crear(IDominio dominio) {
         return new CasoUsoJugarPartida(dominio);
     }
+
+    public static ICasoUsoSolicitarInicio crearSolicitarInicio(int idJugador) {
+        return new CasoUsoSolicitarInicio(idJugador);
+    }
 }

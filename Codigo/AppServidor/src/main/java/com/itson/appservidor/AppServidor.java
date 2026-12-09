@@ -4,9 +4,9 @@ import com.itson.adaptadorred.servidor.EmisorRedServidor;
 import com.itson.adaptadorred.servidor.ReceptorRedServidor;
 import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.ensamblador.EnsambladorComunicacion;
-import com.itson.griton.casosuso.CasoUsoSolicitarInicio;
 import com.itson.griton.casosuso.FabricaCasoUsoGriton;
 import com.itson.griton.casosuso.ICasoUsoGriton;
+import com.itson.griton.casosuso.ICasoUsoSolicitarInicioGriton;
 import com.itson.servidor.dominio.FabricaPartida;
 import com.itson.servidor.dominio.IPartida;
 import java.io.IOException;
@@ -25,7 +25,7 @@ public class AppServidor {
     public static void main(String[] args) throws IOException, InterruptedException {
         IPartida partida = FabricaPartida.crear();
         ICasoUsoGriton casoUso = FabricaCasoUsoGriton.crear(partida);
-        CasoUsoSolicitarInicio solicitarInicio = new CasoUsoSolicitarInicio(partida);
+        ICasoUsoSolicitarInicioGriton solicitarInicio = FabricaCasoUsoGriton.crearSolicitarInicio(partida);
 
         ReceptorRedServidor receptor = new ReceptorRedServidor();
         receptor.setJuego(casoUso);

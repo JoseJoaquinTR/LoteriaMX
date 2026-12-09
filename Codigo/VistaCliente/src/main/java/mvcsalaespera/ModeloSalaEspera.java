@@ -19,6 +19,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
     private final JugadorJuegoDTO jugadorLocal;
     private final List<JugadorJuegoDTO> jugadores = new ArrayList<>();
     private IObservadorSala observador;
+    private EventoSala evento;
 
     private int idSolicitante;
     private int idJugadorAfectado;
@@ -39,15 +40,15 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
     // Al conectarse, la vista recibe los jugadores y ajustes actuales.
     public void agregarObserver(IObservadorSala observador) {
         this.observador = observador;
-        notificarJugadores();
-        observador.updateAjustes(this);
+        notificar(EventoSala.JUGADORES);
+        notificar(EventoSala.AJUSTES);
     }
 
     // Los jugadores de la sala (los manda quien la abre).
     public synchronized void setJugadores(List<JugadorJuegoDTO> jugadores) {
         this.jugadores.clear();
         this.jugadores.addAll(jugadores);
-        notificarJugadores();
+        notificar(EventoSala.JUGADORES);
     }
 
     // Nivel y puntajes de la partida (los manda quien la abre).
@@ -55,9 +56,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         this.nivel = nivel;
         this.puntajes.clear();
         this.puntajes.putAll(puntajes);
-        if (observador != null) {
-            observador.updateAjustes(this);
-        }
+        notificar(EventoSala.AJUSTES);
     }
 
     public synchronized void solicitarInicio() {
@@ -66,7 +65,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         aceptados = 1;
         total = 0; // lo manda el servidor
         casosUso.solicitarInicio();
-        notificarSolicitudEnviada();
+        notificar(EventoSala.SOLICITUD_ENVIADA);
     }
 
     public void responderSolicitud(boolean acepta) {
@@ -79,7 +78,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         this.idSolicitante = idSolicitante;
         this.aceptados = 1;
         this.total = total;
-        notificarConfirmacion();
+        notificar(EventoSala.CONFIRMACION);
     }
 
     @Override
@@ -87,7 +86,7 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         idJugadorAfectado = idJugador;
         this.aceptados = aceptados;
         this.total = total;
-        notificarAceptacion();
+        notificar(EventoSala.ACEPTACION);
     }
 
     @Override
@@ -110,44 +109,20 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
     private void cerrar(String mensaje) {
         solicitudActiva = false;
         this.mensaje = mensaje;
-        notificarSolicitudCerrada();
-        notificarMensaje();
+        notificar(EventoSala.SOLICITUD_CERRADA);
+        notificar(EventoSala.MENSAJE);
     }
 
-    public void notificarSolicitudEnviada() {
+    private void notificar(EventoSala evento) {
+        this.evento = evento;
         if (observador != null) {
-            observador.updateSolicitudEnviada(this);
+            observador.update(this);
         }
     }
 
-    public void notificarConfirmacion() {
-        if (observador != null) {
-            observador.updateConfirmacion(this);
-        }
-    }
-
-    public void notificarAceptacion() {
-        if (observador != null) {
-            observador.updateAceptacion(this);
-        }
-    }
-
-    public void notificarSolicitudCerrada() {
-        if (observador != null) {
-            observador.updateSolicitudCerrada(this);
-        }
-    }
-
-    public void notificarJugadores() {
-        if (observador != null) {
-            observador.updateJugadores(this);
-        }
-    }
-
-    public void notificarMensaje() {
-        if (observador != null) {
-            observador.updateMensaje(this);
-        }
+    @Override
+    public EventoSala getEvento() {
+        return evento;
     }
 
     @Override

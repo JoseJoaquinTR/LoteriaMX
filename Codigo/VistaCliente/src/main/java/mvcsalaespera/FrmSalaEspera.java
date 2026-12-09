@@ -15,7 +15,6 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
     private final PanelJugadores panelJugadores = new PanelJugadores();
     private final PanelAjustes panelAjustes = new PanelAjustes();
     private final JButton btnIniciar = Estilo.boton("Iniciar", Estilo.VERDE, Color.BLACK, 24);
-    private boolean mensajeConOk;
 
     public FrmSalaEspera(ControladorSalaEspera controlador) {
         super("Lotería Mexicana");
@@ -72,7 +71,26 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
 
     // Las notificaciones llegan de hilos de red, se pinta en el hilo de Swing.
     @Override
-    public void updateSolicitudEnviada(IModeloSala modelo) {
+    public void update(IModeloSala modelo) {
+        switch (modelo.getEvento()) {
+            case SOLICITUD_ENVIADA ->
+                mostrarSolicitudEnviada(modelo);
+            case CONFIRMACION ->
+                mostrarConfirmacion(modelo);
+            case ACEPTACION ->
+                mostrarAceptacion(modelo);
+            case SOLICITUD_CERRADA ->
+                cerrarSolicitud(modelo);
+            case MENSAJE ->
+                mostrarMensaje(modelo);
+            case JUGADORES ->
+                mostrarJugadores(modelo);
+            case AJUSTES ->
+                mostrarAjustes(modelo);
+        }
+    }
+
+    private void mostrarSolicitudEnviada(IModeloSala modelo) {
         // El dialogo muestra solo a los demas
         List<JugadorJuegoDTO> otros = new ArrayList<>(modelo.getJugadores());
         otros.removeIf(j -> j.id() == modelo.getJugadorLocal().id());
@@ -83,8 +101,7 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         });
     }
 
-    @Override
-    public void updateConfirmacion(IModeloSala modelo) {
+    private void mostrarConfirmacion(IModeloSala modelo) {
         JugadorJuegoDTO solicitante = modelo.getJugador(modelo.getIdSolicitante());
         int aceptados = modelo.getAceptados();
         int total = modelo.getTotal();
@@ -95,8 +112,7 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         });
     }
 
-    @Override
-    public void updateAceptacion(IModeloSala modelo) {
+    private void mostrarAceptacion(IModeloSala modelo) {
         String nombre = modelo.getJugador(modelo.getIdJugadorAfectado()).nombre();
         int aceptados = modelo.getAceptados();
         int total = modelo.getTotal();
@@ -106,8 +122,7 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         });
     }
 
-    @Override
-    public void updateSolicitudCerrada(IModeloSala modelo) {
+    private void cerrarSolicitud(IModeloSala modelo) {
         boolean puede = modelo.puedeSolicitarInicio();
         SwingUtilities.invokeLater(() -> {
             dlgEnviada.dispose();
@@ -116,18 +131,13 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         });
     }
 
-    @Override
-    public void updateMensaje(IModeloSala modelo) {
+    private void mostrarMensaje(IModeloSala modelo) {
         String mensaje = modelo.getMensaje();
         boolean conOk = !modelo.isSolicitudAceptada();
-        SwingUtilities.invokeLater(() -> {
-            mensajeConOk = conOk;
-            mostrarMensaje(mensaje);
-        });
+        SwingUtilities.invokeLater(() -> dlgMensaje.mostrar(mensaje, conOk));
     }
 
-    @Override
-    public void updateJugadores(IModeloSala modelo) {
+    private void mostrarJugadores(IModeloSala modelo) {
         List<JugadorJuegoDTO> jugadores = modelo.getJugadores();
         boolean puede = modelo.puedeSolicitarInicio();
         SwingUtilities.invokeLater(() -> {
@@ -137,14 +147,10 @@ public class FrmSalaEspera extends JFrame implements IObservadorSala {
         });
     }
 
-    @Override
-    public void updateAjustes(IModeloSala modelo) {
+    private void mostrarAjustes(IModeloSala modelo) {
         var nivel = modelo.getNivel();
         var puntajes = modelo.getPuntajes();
         SwingUtilities.invokeLater(() -> panelAjustes.mostrarAjustes(nivel, puntajes));
     }
 
-    public void mostrarMensaje(String mensaje) {
-        dlgMensaje.mostrar(mensaje, mensajeConOk);
-    }
 }

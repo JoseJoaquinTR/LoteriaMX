@@ -13,4 +13,8 @@ public final class FabricaCasoUsoGriton {
     public static ICasoUsoGriton crear(IPartida partida) {
         return new CasoUsoJugarPartida(partida);
     }
+
+    public static ICasoUsoSolicitarInicioGriton crearSolicitarInicio(IPartida partida) {
+        return new CasoUsoSolicitarInicio(partida);
+    }
 }
