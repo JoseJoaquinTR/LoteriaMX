@@ -30,6 +30,8 @@ class Partida implements IPartida {
     private EstadoPartida estado = EstadoPartida.ESPERA;
     private Jugador ganador;
     private int idSolicitante = SIN_SOLICITUD;
+    // Una vez que todos aceptan ya no se puede volver a solicitar
+    private boolean solicitudAceptada;
     private int siguienteRegistro;
     private long siguienteMomento;
 
@@ -100,7 +102,7 @@ class Partida implements IPartida {
     @Override
     public synchronized boolean puedeSolicitarInicio() {
         int n = jugadores.size();
-        return estado == EstadoPartida.ESPERA && n >= 2 && n <= 3 && idSolicitante == SIN_SOLICITUD;
+        return estado == EstadoPartida.ESPERA && n >= 2 && n <= 3 && idSolicitante == SIN_SOLICITUD && !solicitudAceptada;
     }
 
     @Override
@@ -115,6 +117,9 @@ class Partida implements IPartida {
         Jugador jugador = buscarJugador(idJugador);
         if (jugador != null) {
             jugador.aceptar();
+        }
+        if (todosAceptaron()) {
+            solicitudAceptada = true;
         }
     }
 

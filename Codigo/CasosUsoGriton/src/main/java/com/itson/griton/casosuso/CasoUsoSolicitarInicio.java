@@ -69,7 +69,11 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicioGriton {
     }
 
     @Override
-    public synchronized void jugadoresActualizados() {
+    public synchronized void jugadoresActualizados(int idJugadorNuevo) {
+        if (partida.getNumAceptados() > 0) {
+            partida.terminarSolicitud();
+            emisor.enviarATodosExcepto(new Mensaje(TipoMensaje.SOLICITUD_RECHAZADA, ID_GRITON, null), idJugadorNuevo);
+        }
         JugadoresSalaDTO sala = new JugadoresSalaDTO(MapeadorDTO.aDTO(partida.obtenerJugadores()).jugadores());
         emisor.enviarATodos(new Mensaje(TipoMensaje.JUGADORES_SALA, ID_GRITON, sala));
     }
