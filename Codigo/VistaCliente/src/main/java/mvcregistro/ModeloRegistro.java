@@ -8,6 +8,7 @@ import com.itson.cliente.casosuso.dto.PartidaDTO;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.swing.SwingUtilities;
+import mvcingreso.ControladorIngreso;
 
 public class ModeloRegistro implements IModeloRegistro, IObservadorRegistro {
 
@@ -17,6 +18,7 @@ public class ModeloRegistro implements IModeloRegistro, IObservadorRegistro {
     private JugadorDTO jugadorLocal;
     private PartidaDTO partida;
     private String mensaje;
+    private ControladorIngreso controladorIngreso;
 
     public ModeloRegistro(ICasoUsoRegistro casoUso) {
         this.casoUso = casoUso;
@@ -34,9 +36,8 @@ public class ModeloRegistro implements IModeloRegistro, IObservadorRegistro {
         casoUso.configurarPartida(configuracion);
     }
 
-    // Gancho del CU2 (Solicitar unirse): aqui se llamara a su caso de uso.
     public void solicitarUnirse() {
-        cambiar(EstadoVistaRegistro.SOLICITAR_UNIRSE, "La solicitud para unirse estará disponible con el CU2");
+        controladorIngreso.solicitarIngreso(jugadorLocal);
     }
 
     @Override
@@ -93,4 +94,13 @@ public class ModeloRegistro implements IModeloRegistro, IObservadorRegistro {
     public synchronized String getMensaje() {
         return mensaje;
     }
+
+    public void setControladorIngreso(ControladorIngreso controladorIngreso) {
+        this.controladorIngreso = controladorIngreso;
+    }
+
+    public void mostrarResultadoIngreso(String mensaje) {
+        cambiar(EstadoVistaRegistro.SOLICITAR_UNIRSE, mensaje);
+    }
+
 }

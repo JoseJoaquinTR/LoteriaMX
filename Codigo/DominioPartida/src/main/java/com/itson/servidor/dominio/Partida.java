@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -23,6 +24,8 @@ class Partida implements IPartida {
     private static final int SIN_ANFITRION = -1;
     // Con mas jugadores ya no se solicita inicio (CU3)
     private static final int MAX_PARA_SOLICITAR = 3;
+
+    private final Set<Integer> idsSolicitantesPendientes = new HashSet<>();
 
     private Configuracion configuracion;
     private int idAnfitrion = SIN_ANFITRION;
@@ -161,7 +164,7 @@ class Partida implements IPartida {
     @Override
     public synchronized boolean puedeSolicitarInicio() {
         int n = jugadores.size();
-        return estado == EstadoPartida.ESPERA && n >= 2 && n <= MAX_PARA_SOLICITAR &&idSolicitante == SIN_SOLICITUD && !solicitudAceptada;
+        return estado == EstadoPartida.ESPERA && n >= 2 && n <= MAX_PARA_SOLICITAR && idSolicitante == SIN_SOLICITUD && !solicitudAceptada;
     }
 
     @Override
@@ -265,7 +268,8 @@ class Partida implements IPartida {
         return jugadores.size();
     }
 
-    String getDificultad() {
+    @Override
+    public synchronized String getDificultad() {
         return configuracion.getDificultad();
     }
 
@@ -293,4 +297,73 @@ class Partida implements IPartida {
         }
         return null;
     }
+
+    // Solicitar unirse a una partida (CU2)
+    @Override
+    public synchronized boolean validarDisponibilidad() {
+        return existeAnfitrion()
+                && getEstado() == EstadoPartida.ESPERA
+                && getNumJugadores() < configuracion.getMaxJugadores()
+                && idSolicitante == SIN_SOLICITUD
+                && !solicitudAceptada;
+    }
+
+    @Override
+    public synchronized boolean registrarSolicitudIngreso(int idJugador) {
+        return validarDisponibilidad()
+                && buscarJugador(idJugador) == null
+                && idsSolicitantesPendientes.add(idJugador);
+    }
+
+    @Override
+    public synchronized boolean aceptarSolicitudIngreso(int idJugador) {
+        boolean disponible = validarDisponibilidad();
+        boolean solicitudPendiente = idsSolicitantesPendientes.remove(idJugador);
+
+        return disponible && solicitudPendiente
+                && buscarJugador(idJugador) == null;
+    }
+
+    @Override
+    public synchronized void rechazarSolicitudIngreso(int idJugador) {
+        idsSolicitantesPendientes.remove(idJugador);
+    }
+
+    @Override
+    public synchronized void agregarJugador(int id, String nombre,
+            String avatar, int puerto) {
+        if (!validarDisponibilidad()
+                || buscarJugador(id) != null
+                || !validarNombreDisponible(nombre)) {
+            return;
+        }
+
+        registrarJugador(id, nombre, avatar, null);
+        buscarJugador(id).setPuerto(puerto);
+    }
+
+    @Override
+    public synchronized int getIdAnfitrion() {
+        return idAnfitrion;
+    }
+
+    @Override
+    public synchronized int getMaxJugadores() {
+        return configuracion.getMaxJugadores();
+    }
+
+    @Override
+    public synchronized List<Jugada> obtenerPuntajes() {
+        List<Jugada> puntajes = new ArrayList<>();
+
+        for (TipoJugada tipo : TipoJugada.values()) {
+            if (configuracion.estaActivo(tipo)) {
+                puntajes.add(new Jugada(
+                        tipo, configuracion.puntosDe(tipo)));
+            }
+        }
+
+        return puntajes;
+    }
+
 }

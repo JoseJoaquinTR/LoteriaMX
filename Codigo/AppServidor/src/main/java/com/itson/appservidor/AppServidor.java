@@ -10,6 +10,7 @@ import com.itson.griton.casosuso.FabricaCasoUsoGriton;
 import com.itson.griton.casosuso.ICasoUsoGriton;
 import com.itson.griton.casosuso.ICasoUsoRegistroGriton;
 import com.itson.griton.casosuso.ICasoUsoSolicitarInicioGriton;
+import com.itson.griton.casosuso.IGestionIngreso;
 import com.itson.servidor.dominio.FabricaPartida;
 import com.itson.servidor.dominio.IPartida;
 
@@ -47,6 +48,10 @@ public class AppServidor {
         solicitarInicio.setEmisor(emisorRed);
         iniciarPartida.setEmisor(emisorRed);
         registro.setEmisor(emisorRed);
+        // Solicitar unirse a una partida (CU2)
+        IGestionIngreso gestionIngreso = FabricaCasoUsoGriton.crearGestionIngreso(partida, emisorRed);
+
+        receptor.setGestionIngreso(gestionIngreso);
 
         System.out.println("Griton escuchando en el puerto " + PUERTO);
         System.out.println("Esperando que se acepte una solicitud de inicio y que todos elijan tablero...");

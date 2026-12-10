@@ -40,6 +40,10 @@ import mvcregistro.ModeloRegistro;
 import mvcsalaespera.ControladorSalaEspera;
 import mvcsalaespera.FrmSalaEspera;
 import mvcsalaespera.ModeloSalaEspera;
+import com.itson.cliente.casosuso.CasoUsoSolicitarIngreso;
+import mvcingreso.ModeloIngreso;
+import mvcingreso.ControladorIngreso;
+import mvcingreso.FrmRegistro;
 
 /**
  * Raiz de composicion del cliente: crea los componentes y los conecta. No tiene
@@ -104,6 +108,26 @@ public class AppCliente {
         solicitarInicio.setEmisor(emisorRed);
         iniciarPartida.setEmisorRed(emisorRed);
 
+        // Solicitar unirse a una partida (CU2)
+        CasoUsoSolicitarIngreso casoUsoIngreso = FabricaCasoUsoCliente.crearSolicitarIngreso(dominio, emisorRed, idJugador, puertoLocal);
+
+        ModeloIngreso modeloIngreso = new ModeloIngreso(casoUsoIngreso);
+
+        ControladorIngreso controladorIngreso = new ControladorIngreso(modeloIngreso);
+
+        FrmRegistro frmIngreso = new FrmRegistro(controladorIngreso, modeloIngreso, modeloRegistro);
+
+        mvcingreso.FrmSalaEspera frmSalaIngreso = new mvcingreso.FrmSalaEspera(controladorIngreso, modeloIngreso);
+
+        modeloIngreso.registrarObservador(frmIngreso);
+        modeloIngreso.registrarObservador(frmSalaIngreso);
+
+        casoUsoIngreso.setObservadorIngreso(modeloIngreso);
+        casoUsoIngreso.setObservadorSalaEspera(modeloIngreso);
+
+        modeloRegistro.setControladorIngreso(controladorIngreso);
+        receptor.setRecepcionIngreso(casoUsoIngreso);
+
         // El nivel que se juega; el anfitrion lo cambia al configurar
         AtomicReference<NivelDTO> nivel = new AtomicReference<>(NIVEL);
         modeloElegir.agregarSubscriptor(modelo -> {
@@ -121,34 +145,87 @@ public class AppCliente {
                 casoUso.unirseAPartida();
             });
         } else {
-            SwingUtilities.invokeLater(() -> abrirRegistro(modeloRegistro, casoUso, solicitarInicio, modeloElegir, nivel));
+            SwingUtilities.invokeLater(() -> abrirRegistro(
+                    modeloRegistro, casoUso, solicitarInicio,
+                    modeloElegir, nivel, frmSalaIngreso));
         }
         System.out.println("Jugador " + idJugador + " escuchando en el puerto " + puertoLocal + ", servidor en " + ipServidor + ":" + PUERTO_SERVIDOR);
     }
 
     // Registrarse como jugador (CU1)
-    private static void abrirRegistro(ModeloRegistro modeloRegistro, ICasoUsoCliente casoUso,
-            ICasoUsoSolicitarInicio solicitarInicio, ModeloElegirTablero modeloElegir, AtomicReference<NivelDTO> nivel) {
+    private static void abrirRegistro(
+            ModeloRegistro modeloRegistro,
+            ICasoUsoCliente casoUso,
+            ICasoUsoSolicitarInicio solicitarInicio,
+            ModeloElegirTablero modeloElegir,
+            AtomicReference<NivelDTO> nivel,
+            mvcingreso.FrmSalaEspera frmSalaIngreso) {
+
         ControladorRegistro controlador = new ControladorRegistro(modeloRegistro);
+
         FrmRegistrarJugador frmRegistrar = new FrmRegistrarJugador(controlador);
+
         modeloRegistro.agregarObservador(frmRegistrar);
         modeloRegistro.agregarObservador(new FrmConfigurarPartida(controlador));
 
-        // La sala de espera es la del CU3, se conecta aqui para que las vistas no se conozcan
         AtomicReference<ModeloSalaEspera> modeloSala = new AtomicReference<>();
+
         modeloRegistro.agregarObservador(modelo -> {
-            if (modelo.getEstadoVista() == EstadoVistaRegistro.CONFIGURAR_PARTIDA) {
-                // Se crea antes de configurar para no perder la lista de jugadores
+
+            if (modelo.getEstadoVista()
+                    == EstadoVistaRegistro.CONFIGURAR_PARTIDA) {
+
                 JugadorDTO jugador = modelo.getJugadorLocal();
-                modeloSala.set(new ModeloSalaEspera(solicitarInicio,
-                        casoUso.crearJugador(jugador.id(), jugador.nombre(), jugador.avatar())));
+
+                modeloSala.set(new ModeloSalaEspera(
+                        solicitarInicio,
+                        casoUso.crearJugador(
+                                jugador.id(),
+                                jugador.nombre(),
+                                jugador.avatar())));
+
                 solicitarInicio.setObservador(modeloSala.get());
+                frmSalaIngreso.setModeloSala(modeloSala.get());
+
             } else if (modelo.getEstadoVista() == EstadoVistaRegistro.SALA_ESPERA) {
+
                 ConfiguracionDTO configuracion = modelo.getPartida().configuracion();
+
+                // Si es un jugador invitado, se crea su sala.
+                if (modeloSala.get() == null) {
+
+                    JugadorDTO jugador = modelo.getJugadorLocal();
+
+                    modeloSala.set(new ModeloSalaEspera(solicitarInicio, casoUso.crearJugador(
+                            jugador.id(),
+                            jugador.nombre(),
+                            jugador.avatar())));
+
+                    solicitarInicio.setObservador(modeloSala.get());
+                    frmSalaIngreso.setModeloSala(modeloSala.get());
+                }
+
+                List<JugadorJuegoDTO> jugadores = modelo.getPartida().jugadores()
+                        .stream()
+                        .map(j -> new JugadorJuegoDTO(
+                        j.id(),
+                        j.nombre(),
+                        j.avatar(),
+                        List.of()))
+                        .toList();
+
+                modeloSala.get().setJugadores(jugadores);
+
                 nivel.set(configuracion.dificultad());
-                abrirSala(modeloSala.get(), modeloElegir, configuracion.dificultad(), configuracion.puntajes());
+
+                abrirSala(
+                        modeloSala.get(),
+                        modeloElegir,
+                        configuracion.dificultad(),
+                        configuracion.puntajes());
             }
         });
+
         frmRegistrar.mostrar();
     }
 
