@@ -8,6 +8,7 @@ import com.itson.ensamblador.EnsambladorComunicacion;
 import com.itson.griton.casosuso.CasoUsoIniciarPartida;
 import com.itson.griton.casosuso.FabricaCasoUsoGriton;
 import com.itson.griton.casosuso.ICasoUsoGriton;
+import com.itson.griton.casosuso.ICasoUsoRegistroGriton;
 import com.itson.griton.casosuso.ICasoUsoSolicitarInicioGriton;
 import com.itson.servidor.dominio.FabricaPartida;
 import com.itson.servidor.dominio.IPartida;
@@ -34,6 +35,8 @@ public class AppServidor {
         receptor.setJuego(casoUso);
         receptor.setGriton(solicitarInicio);
         receptor.setIniciarPartida(iniciarPartida);
+        ICasoUsoRegistroGriton registro = FabricaCasoUsoGriton.crearRegistro(partida);
+        receptor.setRegistro(registro);
         IDispatcher dispatcher = EnsambladorComunicacion.ensamblar(PUERTO, receptor);
 
         EmisorRedServidor emisorRed = new EmisorRedServidor();
@@ -43,6 +46,7 @@ public class AppServidor {
         casoUso.setEmisor(emisorRed);
         solicitarInicio.setEmisor(emisorRed);
         iniciarPartida.setEmisor(emisorRed);
+        registro.setEmisor(emisorRed);
 
         System.out.println("Griton escuchando en el puerto " + PUERTO);
         System.out.println("Esperando que se acepte una solicitud de inicio y que todos elijan tablero...");

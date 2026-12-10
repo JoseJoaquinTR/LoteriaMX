@@ -16,8 +16,15 @@ import com.itson.protocolo.dto.FinPartidaDTO;
 import com.itson.protocolo.dto.JugadorPartidaDTO;
 import com.itson.protocolo.dto.PosicionDTO;
 import com.itson.protocolo.dto.TipoPuntaje;
+import com.itson.cliente.casosuso.dto.ConfiguracionDTO;
+import com.itson.cliente.casosuso.dto.JugadorDTO;
+import com.itson.cliente.casosuso.dto.NivelDTO;
+import com.itson.protocolo.dto.ConfiguracionPartidaDTO;
+import com.itson.protocolo.dto.PuntajeDTO;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Convierte entre los datos del dominio, los del protocolo de red y los que
@@ -72,6 +79,33 @@ final class MapeadorDTO {
             casillas.add(new CasillaJuegoDTO(i / lado, i % lado, aDTO(tablero[i])));
         }
         return new JugadorJuegoDTO(jugador.id(), jugador.nombre(), jugador.avatar(), casillas);
+    }
+
+    // Registrarse como jugador (CU1)
+
+    static JugadorDTO aJugadorDTO(JugadorInfo jugador, boolean esAnfitrion) {
+        return new JugadorDTO(jugador.id(), jugador.nombre(), jugador.avatar(), esAnfitrion);
+    }
+
+    static Map<TipoJugada, Integer> aPuntajesDominio(Map<TipoJugadaDTO, Integer> puntajes) {
+        Map<TipoJugada, Integer> resultado = new EnumMap<>(TipoJugada.class);
+        puntajes.forEach((tipo, valor) -> resultado.put(aTipoJugada(tipo), valor));
+        return resultado;
+    }
+
+    static ConfiguracionPartidaDTO aProtocolo(ConfiguracionDTO configuracion) {
+        PuntajeDTO[] puntajes = configuracion.puntajes().entrySet().stream()
+                .map(e -> new PuntajeDTO(TipoPuntaje.valueOf(e.getKey().name()), e.getValue()))
+                .toArray(PuntajeDTO[]::new);
+        return new ConfiguracionPartidaDTO(configuracion.dificultad().name(), configuracion.numJugadores(), puntajes);
+    }
+
+    static ConfiguracionDTO aDTO(ConfiguracionPartidaDTO configuracion) {
+        Map<TipoJugadaDTO, Integer> puntajes = new EnumMap<>(TipoJugadaDTO.class);
+        for (PuntajeDTO puntaje : configuracion.puntajes()) {
+            puntajes.put(aDTO(puntaje.tipo()), puntaje.valor());
+        }
+        return new ConfiguracionDTO(NivelDTO.valueOf(configuracion.dificultad()), configuracion.maxJugadores(), puntajes);
     }
 
     static ResultadoPartidaDTO aDTO(FinPartidaDTO fin) {

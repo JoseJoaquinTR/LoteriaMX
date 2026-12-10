@@ -1,7 +1,9 @@
 package com.itson.adaptadorred.servidor;
 
 import com.itson.componentecomunicacion.IReceptorExterno;
+import com.itson.griton.casosuso.ICasoUsoRegistroGriton;
 import com.itson.griton.casosuso.IIniciarPartidaGriton;
+import com.itson.protocolo.dto.ConfiguracionPartidaDTO;
 import com.itson.griton.casosuso.IJuegoGriton;
 import com.itson.griton.casosuso.ISolicitarInicioGriton;
 import com.itson.protocolo.dto.CasillaDTO;
@@ -19,6 +21,7 @@ public class ReceptorRedServidor implements IReceptorExterno {
     private ISolicitarInicioGriton griton;
     private IIniciarPartidaGriton iniciarPartida;
     private EmisorRedServidor emisor;
+    private ICasoUsoRegistroGriton registro;
 
     public void setJuego(IJuegoGriton juego) {
         this.juego = juego;
@@ -36,11 +39,29 @@ public class ReceptorRedServidor implements IReceptorExterno {
         this.emisor = emisor;
     }
 
+    public void setRegistro(ICasoUsoRegistroGriton registro) {
+        this.registro = registro;
+    }
+
     @Override
     public void recibir(byte[] datos, String ipOrigen) {
         Mensaje m = traductor.traducirAMensaje(datos);
         switch (m.getTipo()) {
+            case VALIDAR_NOMBRE -> {
+                // Solo el anfitrion entra a la lista de avisos
+                if (registro.validarNombre(m.getIdJugador(), ipOrigen, (RegistroDTO) m.getContenido())) {
+                    emisor.registrarIp(m.getIdJugador(), ipOrigen);
+                }
+            }
+            case CONFIGURAR_PARTIDA -> {
+                if (registro.configurarPartida(m.getIdJugador(), (ConfiguracionPartidaDTO) m.getContenido())) {
+                    griton.jugadoresActualizados(m.getIdJugador());
+                }
+            }
             case REGISTRAR_JUGADOR -> {
+                if (!registro.hayCupo(m.getIdJugador())) {
+                    break;
+                }
                 emisor.registrarIp(m.getIdJugador(), ipOrigen);
                 juego.jugadorRegistrado(m.getIdJugador(), (RegistroDTO) m.getContenido());
                 // TEMPORAL: hasta que el CU de unirse a partida mande la lista

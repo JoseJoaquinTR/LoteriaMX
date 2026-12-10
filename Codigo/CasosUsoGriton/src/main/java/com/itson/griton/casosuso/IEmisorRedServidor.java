@@ -13,4 +13,7 @@ public interface IEmisorRedServidor {
     void enviarATodosExcepto(Mensaje m, int idJugador);
 
     void enviarA(Mensaje m, int idJugador);
+
+    // Respuesta directa a quien no esta en la partida (CU1); no lo registra.
+    void notificar(Mensaje m, String ip, int puerto);
 }

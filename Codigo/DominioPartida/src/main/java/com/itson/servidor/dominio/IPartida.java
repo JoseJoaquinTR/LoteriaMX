@@ -75,4 +75,22 @@ public interface IPartida {
     void barajar();
 
     void definirOrdenTurnos();
+
+    // Registrarse como jugador (CU1)
+
+    // No vacio y sin otro jugador con el mismo nombre (sin importar mayusculas).
+    boolean validarNombreDisponible(String nombre);
+
+    boolean existeAnfitrion();
+
+    boolean esAnfitrion(int idJugador);
+
+    // Agrega al anfitrion y deja la partida EN_CONFIGURACION.
+    boolean registrarAnfitrion(int id, String nombre, String avatar, int puerto);
+
+    // Regresa el motivo del error o null si quedo configurada.
+    String configurarPartida(String dificultad, int maxJugadores, List<Jugada> puntajes);
+
+    // Si el jugador ya esta o todavia cabe en la partida.
+    boolean hayCupo(int idJugador);
 }

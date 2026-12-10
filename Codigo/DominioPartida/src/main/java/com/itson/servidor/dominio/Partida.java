@@ -20,7 +20,12 @@ class Partida implements IPartida {
             .thenComparingInt(Jugador::getOrdenRegistro);
     private static final int SIN_SOLICITUD = -1;
 
-    private final String dificultad;
+    private static final int SIN_ANFITRION = -1;
+    // Con mas jugadores ya no se solicita inicio (CU3)
+    private static final int MAX_PARA_SOLICITAR = 3;
+
+    private Configuracion configuracion;
+    private int idAnfitrion = SIN_ANFITRION;
     private final ListaTablero listaTablero = new ListaTablero();
     private final Mazo mazo = new Mazo();
     private final HistorialCartas historial = new HistorialCartas();
@@ -40,11 +45,65 @@ class Partida implements IPartida {
     }
 
     Partida(String dificultad) {
-        this.dificultad = dificultad;
+        this.configuracion = Configuracion.porDefecto(dificultad);
+    }
+
+    @Override
+    public synchronized boolean validarNombreDisponible(String nombre) {
+        return nombre != null && !nombre.isBlank()
+                && jugadores.stream().noneMatch(j -> j.getNombre().strip().equalsIgnoreCase(nombre.strip()));
+    }
+
+    @Override
+    public synchronized boolean existeAnfitrion() {
+        return idAnfitrion != SIN_ANFITRION;
+    }
+
+    @Override
+    public synchronized boolean esAnfitrion(int idJugador) {
+        return existeAnfitrion() && idAnfitrion == idJugador;
+    }
+
+    @Override
+    public synchronized boolean registrarAnfitrion(int id, String nombre, String avatar, int puerto) {
+        if (existeAnfitrion() || estado != EstadoPartida.ESPERA) {
+            return false;
+        }
+        registrarJugador(id, nombre, avatar, null);
+        buscarJugador(id).setPuerto(puerto);
+        idAnfitrion = id;
+        estado = EstadoPartida.EN_CONFIGURACION;
+        return true;
+    }
+
+    @Override
+    public synchronized String configurarPartida(String dificultad, int maxJugadores, List<Jugada> puntajes) {
+        if (estado != EstadoPartida.EN_CONFIGURACION) {
+            return "La partida ya no se puede configurar";
+        }
+        Configuracion nueva = Configuracion.de(dificultad, maxJugadores, puntajes);
+        String error = nueva.validar();
+        if (error != null) {
+            return error;
+        }
+        if (jugadores.size() > maxJugadores) {
+            return "Ya hay " + jugadores.size() + " jugadores en la partida";
+        }
+        configuracion = nueva;
+        estado = EstadoPartida.ESPERA;
+        return null;
+    }
+
+    @Override
+    public synchronized boolean hayCupo(int idJugador) {
+        return buscarJugador(idJugador) != null || jugadores.size() < configuracion.getMaxJugadores();
     }
 
     @Override
     public synchronized void registrarJugador(int id, String nombre, String avatar, int[] numerosCartas) {
+        if (!hayCupo(id)) {
+            return;
+        }
         boolean sinTablero = numerosCartas == null || numerosCartas.length == 0;
         Tablero tablero = null;
         if (!sinTablero) {
@@ -102,7 +161,7 @@ class Partida implements IPartida {
     @Override
     public synchronized boolean puedeSolicitarInicio() {
         int n = jugadores.size();
-        return estado == EstadoPartida.ESPERA && n >= 2 && n <= 3 && idSolicitante == SIN_SOLICITUD && !solicitudAceptada;
+        return estado == EstadoPartida.ESPERA && n >= 2 && n <= MAX_PARA_SOLICITAR &&idSolicitante == SIN_SOLICITUD && !solicitudAceptada;
     }
 
     @Override
@@ -164,11 +223,12 @@ class Partida implements IPartida {
     @Override
     public synchronized boolean registrarJugada(int idJugador, TipoJugada tipo) {
         Jugador jugador = buscarJugador(idJugador);
-        if (jugador == null || estado != EstadoPartida.CURSO || puntajesReclamados.contains(tipo)) {
+        if (jugador == null || estado != EstadoPartida.CURSO || puntajesReclamados.contains(tipo)
+                || !configuracion.estaActivo(tipo)) {
             return false;
         }
         puntajesReclamados.add(tipo);
-        jugador.sumarPuntaje(tipo.getPuntos(), siguienteMomento++);
+        jugador.sumarPuntaje(configuracion.puntosDe(tipo), siguienteMomento++);
         if (tipo == TipoJugada.LLENA) {
             terminar(jugador);
         }
@@ -206,7 +266,7 @@ class Partida implements IPartida {
     }
 
     String getDificultad() {
-        return dificultad;
+        return configuracion.getDificultad();
     }
 
     @Override

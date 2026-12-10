@@ -44,6 +44,11 @@ public class EmisorRedServidor implements IEmisorRedServidor {
     }
 
     @Override
+    public void notificar(Mensaje m, String ip, int puerto) {
+        dispatcher.enviar(traductor.traducirABytes(m), ip, puerto);
+    }
+
+    @Override
     public void enviarA(Mensaje m, int idJugador) {
         String ip = ipsJugadores.get(idJugador);
         if (ip != null) {

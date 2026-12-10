@@ -5,7 +5,10 @@ import com.itson.adaptadorred.cliente.ReceptorRedCliente;
 import com.itson.cliente.casosuso.CasoUsoIniciarPartida;
 import com.itson.cliente.casosuso.FabricaCasoUsoCliente;
 import com.itson.cliente.casosuso.ICasoUsoCliente;
+import com.itson.cliente.casosuso.ICasoUsoRegistroCliente;
 import com.itson.cliente.casosuso.ICasoUsoSolicitarInicio;
+import com.itson.cliente.casosuso.dto.ConfiguracionDTO;
+import com.itson.cliente.casosuso.dto.JugadorDTO;
 import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
 import com.itson.cliente.casosuso.dto.NivelDTO;
 import com.itson.cliente.casosuso.dto.TipoJugadaDTO;
@@ -15,8 +18,12 @@ import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.ensamblador.EnsambladorComunicacion;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.SwingUtilities;
 import mvcjugarpartida.Controlador;
 import mvcjugarpartida.FrmPartida;
@@ -25,6 +32,11 @@ import mvciniciarpartida.ControladorElegirTablero;
 import mvciniciarpartida.EventoElegirTablero;
 import mvciniciarpartida.FrmElegirTablero;
 import mvciniciarpartida.ModeloElegirTablero;
+import mvcregistro.ControladorRegistro;
+import mvcregistro.EstadoVistaRegistro;
+import mvcregistro.FrmConfigurarPartida;
+import mvcregistro.FrmRegistrarJugador;
+import mvcregistro.ModeloRegistro;
 import mvcsalaespera.ControladorSalaEspera;
 import mvcsalaespera.FrmSalaEspera;
 import mvcsalaespera.ModeloSalaEspera;
@@ -32,45 +44,45 @@ import mvcsalaespera.ModeloSalaEspera;
 /**
  * Raiz de composicion del cliente: crea los componentes y los conecta. No tiene
  * logica del juego.
+ *
+ * Arranca con Registrarse como jugador (CU1). Con --prueba se registra solo
+ * como "JugadorN" y abre la sala de espera, para probar CU3 y CU4.
  */
 public class AppCliente {
 
     private static final NivelDTO NIVEL = NivelDTO.BASICO;
     private static final int PUERTO_SERVIDOR = 5000;
     private static final int PUERTO_BASE_LOCAL = 6000;
-    // Puntajes de Jugar, hasta que el CU1 los mande
+    // Puntajes del modo de prueba (los de TipoJugada del servidor)
     private static final Map<TipoJugadaDTO, Integer> PUNTAJES = Map.of(
             TipoJugadaDTO.LLENA, 1000,
             TipoJugadaDTO.CHORRO, 100,
             TipoJugadaDTO.CUATRO_ESQUINAS, 300,
             TipoJugadaDTO.CENTRO, 300);
 
-    // id del jugador (por defecto 1) e IP del servidor (por defecto 127.0.0.1)
+    // Argumentos: [id] [ipServidor] [--prueba]
     public static void main(String[] args) throws IOException {
-        int id = 1;
+        List<String> parametros = new ArrayList<>(Arrays.asList(args));
+        boolean prueba = parametros.remove("--prueba");
 
-        System.out.println("Ingresa numero de jugador prueba: ");
-
-        id = new Scanner(System.in).nextInt();
-
-        int idJugador = id;
-        if (args.length > 0) {
-            idJugador = Integer.parseInt(args[0]);
+        int idJugador;
+        if (!parametros.isEmpty()) {
+            idJugador = Integer.parseInt(parametros.get(0));
+        } else {
+            System.out.println("Ingresa numero de jugador prueba: ");
+            idJugador = new Scanner(System.in).nextInt();
         }
-        String ipServidor = "127.0.0.1";
-        if (args.length > 1) {
-            ipServidor = args[1];
-        }
+        String ipServidor = parametros.size() > 1 ? parametros.get(1) : "127.0.0.1";
         int puertoLocal = PUERTO_BASE_LOCAL + idJugador;
 
         IDominio dominio = FabricaDominio.crear();
         ICasoUsoCliente casoUso = FabricaCasoUsoCliente.crear(dominio);
-        JugadorJuegoDTO jugadorLocal = casoUso.crearJugador(idJugador, "Jugador" + idJugador, "/avatars/image " + idJugador + ".png");
+        ICasoUsoRegistroCliente registro = FabricaCasoUsoCliente.crearRegistro(dominio, idJugador, puertoLocal);
+        ModeloRegistro modeloRegistro = new ModeloRegistro(registro);
+        registro.setObservador(modeloRegistro);
 
         // Solicitar inicio (CU3)
         ICasoUsoSolicitarInicio solicitarInicio = FabricaCasoUsoCliente.crearSolicitarInicio(idJugador);
-        ModeloSalaEspera modeloSala = new ModeloSalaEspera(solicitarInicio, jugadorLocal);
-        solicitarInicio.setObservador(modeloSala);
 
         CasoUsoIniciarPartida iniciarPartida = new CasoUsoIniciarPartida(dominio, idJugador);
         ModeloElegirTablero modeloElegir = new ModeloElegirTablero(iniciarPartida);
@@ -80,6 +92,7 @@ public class AppCliente {
         receptor.setCasoUso(casoUso);
         receptor.setSolicitarInicio(solicitarInicio);
         receptor.setIniciarPartida(iniciarPartida);
+        receptor.setRegistro(registro);
         IDispatcher dispatcher = EnsambladorComunicacion.ensamblar(puertoLocal, receptor);
 
         EmisorRedCliente emisorRed = new EmisorRedCliente();
@@ -87,37 +100,77 @@ public class AppCliente {
         emisorRed.setIpServidor(ipServidor);
         emisorRed.setPuerto(PUERTO_SERVIDOR);
         casoUso.setEmisorRed(emisorRed);
+        registro.setEmisor(emisorRed);
         solicitarInicio.setEmisor(emisorRed);
         iniciarPartida.setEmisorRed(emisorRed);
 
-        SwingUtilities.invokeLater(() -> {
-            FrmSalaEspera sala = new FrmSalaEspera(new ControladorSalaEspera(modeloSala));
-            modeloSala.agregarObserver(sala);
-            modeloSala.setAjustes(NIVEL, PUNTAJES);
-            sala.setVisible(true);
-
-            ControladorElegirTablero controladorElegir = new ControladorElegirTablero(modeloElegir);
-            FrmElegirTablero frmElegir = new FrmElegirTablero(controladorElegir);
-            modeloElegir.agregarSubscriptor(frmElegir);
-            modeloSala.setAlAceptarse(() -> SwingUtilities.invokeLater(() -> {
-                sala.dispose();
-                frmElegir.setVisible(true);
-                controladorElegir.solicitarTablerosDisponibles();
-            }));
-
-            casoUso.unirseAPartida();
-
-        });
-        System.out.println("Jugador " + idJugador + " escuchando en el puerto " + puertoLocal + ", servidor en " + ipServidor + ":" + PUERTO_SERVIDOR);
+        // El nivel que se juega; el anfitrion lo cambia al configurar
+        AtomicReference<NivelDTO> nivel = new AtomicReference<>(NIVEL);
         modeloElegir.agregarSubscriptor(modelo -> {
             if (modelo.getEvento() == EventoElegirTablero.TABLERO_ASIGNADO) {
-                armarPartida(casoUso, modeloElegir.getJugadorLocal());
+                armarPartida(casoUso, modeloElegir.getJugadorLocal(), nivel.get());
             }
         });
+
+        if (prueba) {
+            JugadorJuegoDTO jugadorLocal = casoUso.crearJugador(idJugador, "Jugador" + idJugador, "/avatars/image " + idJugador + ".png");
+            ModeloSalaEspera modeloSala = new ModeloSalaEspera(solicitarInicio, jugadorLocal);
+            solicitarInicio.setObservador(modeloSala);
+            SwingUtilities.invokeLater(() -> {
+                abrirSala(modeloSala, modeloElegir, NIVEL, PUNTAJES);
+                casoUso.unirseAPartida();
+            });
+        } else {
+            SwingUtilities.invokeLater(() -> abrirRegistro(modeloRegistro, casoUso, solicitarInicio, modeloElegir, nivel));
+        }
+        System.out.println("Jugador " + idJugador + " escuchando en el puerto " + puertoLocal + ", servidor en " + ipServidor + ":" + PUERTO_SERVIDOR);
     }
 
-    private static void armarPartida(ICasoUsoCliente casoUso, JugadorJuegoDTO jugadorConTablero) {
-        ModeloPartida modelo = new ModeloPartida(casoUso, jugadorConTablero, NIVEL);
+    // Registrarse como jugador (CU1)
+    private static void abrirRegistro(ModeloRegistro modeloRegistro, ICasoUsoCliente casoUso,
+            ICasoUsoSolicitarInicio solicitarInicio, ModeloElegirTablero modeloElegir, AtomicReference<NivelDTO> nivel) {
+        ControladorRegistro controlador = new ControladorRegistro(modeloRegistro);
+        FrmRegistrarJugador frmRegistrar = new FrmRegistrarJugador(controlador);
+        modeloRegistro.agregarObservador(frmRegistrar);
+        modeloRegistro.agregarObservador(new FrmConfigurarPartida(controlador));
+
+        // La sala de espera es la del CU3, se conecta aqui para que las vistas no se conozcan
+        AtomicReference<ModeloSalaEspera> modeloSala = new AtomicReference<>();
+        modeloRegistro.agregarObservador(modelo -> {
+            if (modelo.getEstadoVista() == EstadoVistaRegistro.CONFIGURAR_PARTIDA) {
+                // Se crea antes de configurar para no perder la lista de jugadores
+                JugadorDTO jugador = modelo.getJugadorLocal();
+                modeloSala.set(new ModeloSalaEspera(solicitarInicio,
+                        casoUso.crearJugador(jugador.id(), jugador.nombre(), jugador.avatar())));
+                solicitarInicio.setObservador(modeloSala.get());
+            } else if (modelo.getEstadoVista() == EstadoVistaRegistro.SALA_ESPERA) {
+                ConfiguracionDTO configuracion = modelo.getPartida().configuracion();
+                nivel.set(configuracion.dificultad());
+                abrirSala(modeloSala.get(), modeloElegir, configuracion.dificultad(), configuracion.puntajes());
+            }
+        });
+        frmRegistrar.mostrar();
+    }
+
+    private static void abrirSala(ModeloSalaEspera modeloSala, ModeloElegirTablero modeloElegir,
+            NivelDTO nivel, Map<TipoJugadaDTO, Integer> puntajes) {
+        FrmSalaEspera sala = new FrmSalaEspera(new ControladorSalaEspera(modeloSala));
+        modeloSala.agregarObserver(sala);
+        modeloSala.setAjustes(nivel, puntajes);
+        sala.setVisible(true);
+
+        ControladorElegirTablero controladorElegir = new ControladorElegirTablero(modeloElegir);
+        FrmElegirTablero frmElegir = new FrmElegirTablero(controladorElegir);
+        modeloElegir.agregarSubscriptor(frmElegir);
+        modeloSala.setAlAceptarse(() -> SwingUtilities.invokeLater(() -> {
+            sala.dispose();
+            frmElegir.setVisible(true);
+            controladorElegir.solicitarTablerosDisponibles();
+        }));
+    }
+
+    private static void armarPartida(ICasoUsoCliente casoUso, JugadorJuegoDTO jugadorConTablero, NivelDTO nivel) {
+        ModeloPartida modelo = new ModeloPartida(casoUso, jugadorConTablero, nivel);
         casoUso.setObservador(modelo);
         Controlador controlador = new Controlador(modelo);
         try {

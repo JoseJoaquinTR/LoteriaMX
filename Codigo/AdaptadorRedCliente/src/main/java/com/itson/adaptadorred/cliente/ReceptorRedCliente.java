@@ -2,6 +2,8 @@ package com.itson.adaptadorred.cliente;
 
 import com.itson.cliente.casosuso.IIniciarPartida;
 import com.itson.cliente.casosuso.IJugarPartida;
+import com.itson.cliente.casosuso.IRegistrarJugador;
+import com.itson.protocolo.dto.ConfiguracionPartidaDTO;
 import com.itson.cliente.casosuso.ISolicitarInicio;
 import com.itson.componentecomunicacion.IReceptorExterno;
 import com.itson.protocolo.dto.CartaDTO;
@@ -22,6 +24,7 @@ public class ReceptorRedCliente implements IReceptorExterno {
     private IJugarPartida casoUso;
     private ISolicitarInicio solicitarInicio;
     private IIniciarPartida iniciarPartida;
+    private IRegistrarJugador registro;
 
     public void setCasoUso(IJugarPartida casoUso) {
         this.casoUso = casoUso;
@@ -35,10 +38,24 @@ public class ReceptorRedCliente implements IReceptorExterno {
         this.iniciarPartida = iniciarPartida;
     }
 
+    public void setRegistro(IRegistrarJugador registro) {
+        this.registro = registro;
+    }
+
     @Override
     public void recibir(byte[] datos, String ipOrigen) {
         Mensaje m = traductor.traducirAMensaje(datos);
         switch (m.getTipo()) {
+            case NOMBRE_DISPONIBLE ->
+                registro.nombreDisponibleRecibido();
+            case PARTIDA_EN_CONFIGURACION ->
+                registro.partidaEnConfiguracionRecibida();
+            case NOMBRE_NO_DISPONIBLE ->
+                registro.nombreNoDisponibleRecibido((String) m.getContenido());
+            case PARTIDA_CONFIGURADA ->
+                registro.partidaConfiguradaRecibida((ConfiguracionPartidaDTO) m.getContenido());
+            case ERROR_CONFIGURACION ->
+                registro.errorConfiguracionRecibido((String) m.getContenido());
             case INICIO_JUEGO ->
                 casoUso.juegoIniciado((InicioJuegoDTO) m.getContenido());
             case CARTA_CANTADA ->
