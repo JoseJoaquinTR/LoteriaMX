@@ -21,6 +21,17 @@ class Jugador {
         this.ordenRegistro = ordenRegistro;
     }
 
+    // Puerto donde escucha el cliente (CU1)
+    private int puerto;
+
+    void setPuerto(int puerto) {
+        this.puerto = puerto;
+    }
+
+    int getPuerto() {
+        return puerto;
+    }
+
     void asignarTablero(Tablero tablero) {
         this.tablero = tablero;
     }

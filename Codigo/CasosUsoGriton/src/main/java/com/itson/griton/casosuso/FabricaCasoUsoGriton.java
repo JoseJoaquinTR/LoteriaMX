@@ -17,4 +17,12 @@ public final class FabricaCasoUsoGriton {
     public static ICasoUsoSolicitarInicioGriton crearSolicitarInicio(IPartida partida) {
         return new CasoUsoSolicitarInicio(partida);
     }
+
+    public static ICasoUsoRegistroGriton crearRegistro(IPartida partida) {
+        return new CasoUsoRegistroGriton(partida);
+    }
+
+    public static IGestionIngreso crearGestionIngreso(IPartida partida, IEmisorRedServidor notificador) {
+        return new CasoUsoGestionIngreso(partida, notificador);
+    }
 }

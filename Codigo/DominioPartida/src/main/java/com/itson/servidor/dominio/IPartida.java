@@ -49,7 +49,6 @@ public interface IPartida {
     int getNumJugadores();
 
     // Solicitud de inicio (CU3)
-
     // En ESPERA, con 2 o 3 jugadores y sin otra solicitud.
     boolean puedeSolicitarInicio();
 
@@ -65,7 +64,6 @@ public interface IPartida {
     // Borra la solicitud y las aceptaciones.
     void terminarSolicitud();
 
-
     List<TableroInfo> obtenerTablerosDisponibles();
 
     boolean asignarTablero(int idJugador, int numero);
@@ -75,4 +73,41 @@ public interface IPartida {
     void barajar();
 
     void definirOrdenTurnos();
+
+    // Registrarse como jugador (CU1)
+    // No vacio y sin otro jugador con el mismo nombre (sin importar mayusculas).
+    boolean validarNombreDisponible(String nombre);
+
+    boolean existeAnfitrion();
+
+    boolean esAnfitrion(int idJugador);
+
+    // Agrega al anfitrion y deja la partida EN_CONFIGURACION.
+    boolean registrarAnfitrion(int id, String nombre, String avatar, int puerto);
+
+    // Regresa el motivo del error o null si quedo configurada.
+    String configurarPartida(String dificultad, int maxJugadores, List<Jugada> puntajes);
+
+    // Si el jugador ya esta o todavia cabe en la partida.
+    boolean hayCupo(int idJugador);
+
+    // Solicitar unirse a una partida (CU2)
+    boolean validarDisponibilidad();
+
+    boolean registrarSolicitudIngreso(int idJugador);
+
+    boolean aceptarSolicitudIngreso(int idJugador);
+
+    void rechazarSolicitudIngreso(int idJugador);
+
+    void agregarJugador(int id, String nombre, String avatar, int puerto);
+
+    int getIdAnfitrion();
+
+    String getDificultad();
+
+    int getMaxJugadores();
+
+    List<Jugada> obtenerPuntajes();
+
 }

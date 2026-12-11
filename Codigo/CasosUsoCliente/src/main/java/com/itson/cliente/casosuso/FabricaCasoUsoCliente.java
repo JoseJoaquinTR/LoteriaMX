@@ -17,4 +17,12 @@ public final class FabricaCasoUsoCliente {
     public static ICasoUsoSolicitarInicio crearSolicitarInicio(int idJugador) {
         return new CasoUsoSolicitarInicio(idJugador);
     }
+
+    public static ICasoUsoRegistroCliente crearRegistro(IDominio dominio, int idJugador, int puertoLocal) {
+        return new CasoUsoRegistro(dominio, idJugador, puertoLocal);
+    }
+
+    public static CasoUsoSolicitarIngreso crearSolicitarIngreso(IDominio dominio, IEmisorRed emisorRed, int idJugador, int puertoLocal) {
+        return new CasoUsoSolicitarIngreso(dominio, emisorRed, idJugador, puertoLocal);
+    }
 }
