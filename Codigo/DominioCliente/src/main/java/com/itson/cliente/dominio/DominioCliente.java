@@ -1,5 +1,7 @@
 package com.itson.cliente.dominio;
 
+import java.util.Map;
+
 /**
  * Implementacion de la fachada. No tiene reglas de negocio: cada operacion se
  * delega al Jugador o al HistorialCartas, que son los que tienen los datos.
@@ -44,5 +46,15 @@ class DominioCliente implements IDominio {
     @Override
     public void registrarJugadaDeOtro(TipoJugada tipo) {
         jugadorLocal.registrarJugadaDeOtro(tipo);
+    }
+
+    @Override
+    public String validarDatosRegistro(String nombre, String avatar) {
+        return Jugador.validarDatos(nombre, avatar);
+    }
+
+    @Override
+    public String validarConfiguracion(int numJugadores, Map<TipoJugada, Integer> puntajes) {
+        return Partida.validarConfiguracion(numJugadores, puntajes);
     }
 }

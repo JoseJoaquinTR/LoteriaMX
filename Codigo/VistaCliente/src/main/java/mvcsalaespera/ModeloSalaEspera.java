@@ -38,8 +38,12 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
         jugadores.add(jugadorLocal);
     }
 
-    public void setAlAceptarse(Runnable alAceptarse) {
+    public synchronized void setAlAceptarse(Runnable alAceptarse) {
         this.alAceptarse = alAceptarse;
+
+        if (aceptada && alAceptarse != null) {
+            alAceptarse.run();
+        }
     }
 
     // Al conectarse, la vista recibe los jugadores y ajustes actuales.
@@ -102,8 +106,13 @@ public class ModeloSalaEspera implements IModeloSala, IObservadorSolicitud {
 
     @Override
     public synchronized void updateSolicitudAceptada() {
+        if (aceptada) {
+            return;
+        }
+
         aceptada = true;
-        cerrar("¡Todos aceptaron la solicitud!");
+        cerrar("¡La partida está lista para comenzar!");
+
         if (alAceptarse != null) {
             alAceptarse.run();
         }

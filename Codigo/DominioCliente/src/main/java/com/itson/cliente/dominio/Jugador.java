@@ -19,6 +19,20 @@ class Jugador {
         this.puntaje = puntaje;
     }
 
+    // Registrarse como jugador (CU1): regresa el motivo del error o null.
+    static String validarDatos(String nombre, String avatar) {
+        if (nombre == null || nombre.isBlank()) {
+            return "Escribe tu nombre";
+        }
+        if (nombre.strip().length() > 15) {
+            return "El nombre admite hasta 15 letras";
+        }
+        if (avatar == null) {
+            return "Elige un avatar";
+        }
+        return null;
+    }
+
     static Jugador crear(int id, String nombre, String avatar) {
         return new Jugador(id, nombre, avatar, Tablero.aleatorio(), new Puntaje());
     }

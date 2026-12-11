@@ -22,7 +22,8 @@ public class EmisorRedServidor implements IEmisorRedServidor {
         this.puertoBase = puertoBase;
     }
 
-    void registrarIp(int idJugador, String ip) {
+    @Override
+    public void registrarIp(int idJugador, String ip) {
         ipsJugadores.put(idJugador, ip);
     }
 
@@ -41,6 +42,11 @@ public class EmisorRedServidor implements IEmisorRedServidor {
 
             }
         });
+    }
+
+    @Override
+    public void notificar(Mensaje m, String ip, int puerto) {
+        dispatcher.enviar(traductor.traducirABytes(m), ip, puerto);
     }
 
     @Override

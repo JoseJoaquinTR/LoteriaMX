@@ -15,6 +15,7 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
     private final int jugadorLocal;
     private IEmisorRed emisor;
     private IObservadorSolicitud observador;
+    private boolean inicioPendiente;
 
     CasoUsoSolicitarInicio(int jugadorLocal) {
         this.jugadorLocal = jugadorLocal;
@@ -26,8 +27,13 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
     }
 
     @Override
-    public void setObservador(IObservadorSolicitud observador) {
+    public synchronized void setObservador(IObservadorSolicitud observador) {
         this.observador = observador;
+
+        if (inicioPendiente && observador != null) {
+            inicioPendiente = false;
+            observador.updateSolicitudAceptada();
+        }
     }
 
     @Override
@@ -56,7 +62,12 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
     }
 
     @Override
-    public void solicitudAceptada() {
+    public synchronized void solicitudAceptada() {
+        if (observador == null) {
+            inicioPendiente = true;
+            return;
+        }
+
         observador.updateSolicitudAceptada();
     }
 
