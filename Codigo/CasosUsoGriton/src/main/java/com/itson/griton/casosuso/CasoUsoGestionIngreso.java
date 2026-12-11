@@ -95,6 +95,12 @@ public class CasoUsoGestionIngreso implements IGestionIngreso {
         notificador.enviarATodos(prepararActualizacionJugadores(listaJugadores));
 
         limpiarContextoPendiente(idJugador);
+
+        // Inicio automatico al los cuatro jugadores.
+        if (partida.getNumJugadores() == 4) {
+            notificador.enviarATodos(new Mensaje(TipoMensaje.SOLICITUD_ACEPTADA, ID_GRITON, null));
+        }
+
     }
 
     private Mensaje prepararAvisoPartidaNoDisponible() {
