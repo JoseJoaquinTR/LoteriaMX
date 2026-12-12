@@ -96,6 +96,7 @@ public class ModeloElegirTablero implements IModeloElegirTablero, IObservadorIni
         tableroSeleccionado = null;
         mensaje = "Esa carta ya tiene dueño";
         notificarSubscriptores(EventoElegirTablero.TABLERO_OCUPADO);
+        casoUso.solicitarTablerosDisponibles();
     }
 
     @Override
