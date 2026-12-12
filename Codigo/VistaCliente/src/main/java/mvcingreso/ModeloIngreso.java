@@ -47,6 +47,14 @@ public class ModeloIngreso implements IObservadorIngreso, IObservadorSalaEspera 
         casoUso.responderSolicitud(idJugador, acepta);
     }
 
+    public void regresarAPartida(JugadorDTO datosJugador) {
+        casoUso.regresarAPartida(datosJugador);
+    }
+
+    public void salirDePartida() {
+        casoUso.salirDePartida();
+    }
+
     public void cambiarVista() {
         salaEsperaActiva = true;
     }

@@ -110,4 +110,18 @@ public interface IPartida {
 
     List<Jugada> obtenerPuntajes();
 
+    // Volver a jugar y salir de la partida
+    // Con 4 jugadores en ESPERA la marca como aceptada y regresa true.
+    boolean iniciarSiEstaCompleta();
+
+    // Al terminar: los jugadores salen y pueden volver sin pedir permiso.
+    void reiniciarJuego();
+
+    // Regresa a un jugador de la partida anterior.
+    boolean regresarJugador(int id, String nombre, String avatar);
+
+    // Quita al jugador; si era el anfitrion, lo es el siguiente. Regresa si estaba.
+    boolean quitarJugador(int id);
+
+    boolean isSolicitudAceptada();
 }

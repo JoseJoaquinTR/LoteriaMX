@@ -14,5 +14,4 @@ public interface ICasoUsoRegistroGriton {
     // Regresa true si la partida quedo configurada.
     boolean configurarPartida(int idJugador, ConfiguracionPartidaDTO configuracion);
 
-    boolean hayCupo(int idJugador);
 }

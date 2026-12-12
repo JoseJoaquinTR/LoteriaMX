@@ -1,7 +1,5 @@
 package com.itson.cliente.casosuso;
 
-import com.itson.protocolo.dto.JugadoresSalaDTO;
-
 // Puerto de entrada de Solicitar inicio (CU3): lo usan la vista y la red.
 public interface ISolicitarInicio {
 
@@ -19,7 +17,4 @@ public interface ISolicitarInicio {
 
     // El servidor no permitio la solicitud.
     void solicitudRechazada();
-
-    // Jugadores que estan en la sala.
-    void jugadoresSalaRecibidos(JugadoresSalaDTO sala);
 }

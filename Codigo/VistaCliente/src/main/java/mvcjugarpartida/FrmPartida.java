@@ -51,7 +51,8 @@ public class FrmPartida extends JFrame implements IObservador {
         this.controlador = controlador;
         this.modelo = modelo;
         construirPartida();
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        // Al salir se avisa al servidor (lo hace quien arma la aplicacion)
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
 
     public void seleccionarCasilla(CasillaJuegoDTO casilla) {
@@ -163,7 +164,7 @@ public class FrmPartida extends JFrame implements IObservador {
         salir.setFocusPainted(false);
         salir.setBorder(BorderFactory.createEmptyBorder(2, 14, 2, 14));
         salir.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        salir.addActionListener(e -> dispose());
+        salir.addActionListener(e -> System.exit(0));
         return salir;
     }
 
@@ -210,7 +211,10 @@ public class FrmPartida extends JFrame implements IObservador {
         if (resultado == null) {
             return;
         }
-        SwingUtilities.invokeLater(() -> new FrmResultados(this, resultado, null).setVisible(true));
+        SwingUtilities.invokeLater(() -> new FrmResultados(this, resultado, () -> {
+            dispose();
+            controlador.siguientePartida();
+        }).setVisible(true));
     }
 
     private void mostrarCartaGritada(IModelo modelo) {

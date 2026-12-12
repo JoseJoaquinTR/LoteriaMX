@@ -7,7 +7,6 @@ public interface ISolicitarInicioGriton {
 
     void responderSolicitud(int idJugador, boolean acepta);
 
-    // Si entra un jugador con una solicitud activa, se cancela.
-    // TEMPORAL: tambien manda la lista de la sala hasta que exista el CU de unirse a partida
-    void jugadoresActualizados(int idJugadorNuevo);
+    // Si entra o sale un jugador con una solicitud activa, se cancela.
+    void jugadoresActualizados(int idJugador);
 }

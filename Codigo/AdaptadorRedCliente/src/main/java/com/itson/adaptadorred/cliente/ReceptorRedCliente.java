@@ -94,8 +94,6 @@ public class ReceptorRedCliente implements IReceptorExterno {
                     solicitarInicio.solicitudRechazada();
                 }
             }
-            case JUGADORES_SALA ->
-                solicitarInicio.jugadoresSalaRecibidos((JugadoresSalaDTO) m.getContenido());
             case TABLEROS_DISPONIBLES ->
                 iniciarPartida.tablerosDisponiblesRecibidos((ListaTablerosDTO) m.getContenido());
             case TABLERO_ASIGNADO ->

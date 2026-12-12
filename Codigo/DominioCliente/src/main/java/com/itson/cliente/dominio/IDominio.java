@@ -30,4 +30,7 @@ public interface IDominio {
     String validarDatosRegistro(String nombre, String avatar);
 
     String validarConfiguracion(int numJugadores, Map<TipoJugada, Integer> puntajes);
+
+    // Volver a jugar: el mismo jugador sin tablero, puntos ni historial.
+    void reiniciarPartida();
 }

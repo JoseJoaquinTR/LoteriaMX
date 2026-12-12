@@ -29,4 +29,12 @@ public class ControladorIngreso {
     public void cambiarASalaEspera() {
         modelo.cambiarVista();
     }
+
+    public void regresarAPartida(JugadorDTO datosJugador) {
+        modelo.regresarAPartida(datosJugador);
+    }
+
+    public void salirDePartida() {
+        modelo.salirDePartida();
+    }
 }

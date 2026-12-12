@@ -18,11 +18,9 @@ import com.itson.componentecomunicacion.IDispatcher;
 import com.itson.ensamblador.EnsambladorComunicacion;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.SwingUtilities;
 import mvcjugarpartida.Controlador;
@@ -49,35 +47,37 @@ import mvcingreso.FrmRegistro;
  * Raiz de composicion del cliente: crea los componentes y los conecta. No tiene
  * logica del juego.
  *
- * Arranca con Registrarse como jugador (CU1). Con --prueba se registra solo
- * como "JugadorN" y abre la sala de espera, para probar CU3 y CU4.
+ * Arranca con Registrarse como jugador (CU1). El numero de jugador se elige
+ * solo: es un puerto libre (6000 + numero) de esta computadora.
  */
 public class AppCliente {
 
     private static final NivelDTO NIVEL = NivelDTO.BASICO;
     private static final int PUERTO_SERVIDOR = 5000;
     private static final int PUERTO_BASE_LOCAL = 6000;
-    // Puntajes del modo de prueba (los de TipoJugada del servidor)
-    private static final Map<TipoJugadaDTO, Integer> PUNTAJES = Map.of(
-            TipoJugadaDTO.LLENA, 1000,
-            TipoJugadaDTO.CHORRO, 100,
-            TipoJugadaDTO.CUATRO_ESQUINAS, 300,
-            TipoJugadaDTO.CENTRO, 300);
+    private static final int MAX_ID_JUGADOR = 999;
+    private static final int INTENTOS_PUERTO = 50;
 
-    // Argumentos: [id] [ipServidor] [--prueba]
+    // La ventana de elegir tablero de la partida actual
+    private static FrmElegirTablero frmElegirActual;
+
+    // Argumentos: [ipServidor] [numeroJugador]
     public static void main(String[] args) throws IOException {
-        List<String> parametros = new ArrayList<>(Arrays.asList(args));
-        boolean prueba = parametros.remove("--prueba");
-
-        int idJugador;
-        if (!parametros.isEmpty()) {
-            idJugador = Integer.parseInt(parametros.get(0));
-        } else {
-            System.out.println("Ingresa numero de jugador prueba: ");
-            idJugador = new Scanner(System.in).nextInt();
+        String ipServidor = "127.0.0.1";
+        Integer idElegido = null;
+        for (String arg : args) {
+            if (arg.matches("\\d+")) {
+                idElegido = Integer.valueOf(arg);
+            } else {
+                ipServidor = arg;
+            }
         }
-        String ipServidor = parametros.size() > 1 ? parametros.get(1) : "127.0.0.1";
-        int puertoLocal = PUERTO_BASE_LOCAL + idJugador;
+
+        ReceptorRedCliente receptor = new ReceptorRedCliente();
+        int[] idYPuerto = new int[2];
+        IDispatcher dispatcher = abrirPuerto(receptor, idElegido, idYPuerto);
+        int idJugador = idYPuerto[0];
+        int puertoLocal = idYPuerto[1];
 
         IDominio dominio = FabricaDominio.crear();
         ICasoUsoCliente casoUso = FabricaCasoUsoCliente.crear(dominio);
@@ -92,12 +92,10 @@ public class AppCliente {
         ModeloElegirTablero modeloElegir = new ModeloElegirTablero(iniciarPartida);
         iniciarPartida.setObservador(modeloElegir);
 
-        ReceptorRedCliente receptor = new ReceptorRedCliente();
         receptor.setCasoUso(casoUso);
         receptor.setSolicitarInicio(solicitarInicio);
         receptor.setIniciarPartida(iniciarPartida);
         receptor.setRegistro(registro);
-        IDispatcher dispatcher = EnsambladorComunicacion.ensamblar(puertoLocal, receptor);
 
         EmisorRedCliente emisorRed = new EmisorRedCliente();
         emisorRed.setDispatcher(dispatcher);
@@ -128,28 +126,49 @@ public class AppCliente {
         modeloRegistro.setControladorIngreso(controladorIngreso);
         receptor.setRecepcionIngreso(casoUsoIngreso);
 
+        // Al cerrar la aplicacion (Salir o la X) se avisa al servidor
+        Runtime.getRuntime().addShutdownHook(new Thread(controladorIngreso::salirDePartida));
+
         // El nivel que se juega; el anfitrion lo cambia al configurar
         AtomicReference<NivelDTO> nivel = new AtomicReference<>(NIVEL);
+        AtomicReference<ModeloSalaEspera> modeloSala = new AtomicReference<>();
         modeloElegir.agregarSubscriptor(modelo -> {
             if (modelo.getEvento() == EventoElegirTablero.TABLERO_ASIGNADO) {
-                armarPartida(casoUso, modeloElegir.getJugadorLocal(), nivel.get());
+                armarPartida(casoUso, modeloElegir.getJugadorLocal(), nivel.get(), () -> {
+                    // Volver a jugar: la sala y la eleccion empiezan de nuevo
+                    modeloSala.get().reiniciar();
+                    modeloElegir.reiniciar();
+                    controladorIngreso.regresarAPartida(modeloRegistro.getJugadorLocal());
+                });
             }
         });
 
-        if (prueba) {
-            JugadorJuegoDTO jugadorLocal = casoUso.crearJugador(idJugador, "Jugador" + idJugador, "/avatars/image " + idJugador + ".png");
-            ModeloSalaEspera modeloSala = new ModeloSalaEspera(solicitarInicio, jugadorLocal);
-            solicitarInicio.setObservador(modeloSala);
-            SwingUtilities.invokeLater(() -> {
-                abrirSala(modeloSala, modeloElegir, NIVEL, PUNTAJES);
-                casoUso.unirseAPartida();
-            });
-        } else {
-            SwingUtilities.invokeLater(() -> abrirRegistro(
-                    modeloRegistro, casoUso, solicitarInicio,
-                    modeloElegir, nivel, frmSalaIngreso));
-        }
+        SwingUtilities.invokeLater(() -> abrirRegistro(
+                modeloRegistro, casoUso, solicitarInicio,
+                modeloElegir, nivel, modeloSala, frmSalaIngreso));
         System.out.println("Jugador " + idJugador + " escuchando en el puerto " + puertoLocal + ", servidor en " + ipServidor + ":" + PUERTO_SERVIDOR);
+    }
+
+    // Abre un puerto libre; el numero de jugador es el puerto menos 6000.
+    private static IDispatcher abrirPuerto(ReceptorRedCliente receptor, Integer idElegido, int[] idYPuerto) throws IOException {
+        if (idElegido != null) {
+            idYPuerto[0] = idElegido;
+            idYPuerto[1] = PUERTO_BASE_LOCAL + idElegido;
+            return EnsambladorComunicacion.ensamblar(idYPuerto[1], receptor);
+        }
+        // Al azar para que dos computadoras no elijan el mismo numero
+        for (int intento = 0; intento < INTENTOS_PUERTO; intento++) {
+            int id = ThreadLocalRandom.current().nextInt(1, MAX_ID_JUGADOR + 1);
+            try {
+                IDispatcher dispatcher = EnsambladorComunicacion.ensamblar(PUERTO_BASE_LOCAL + id, receptor);
+                idYPuerto[0] = id;
+                idYPuerto[1] = PUERTO_BASE_LOCAL + id;
+                return dispatcher;
+            } catch (IOException ocupado) {
+                // Ese puerto ya lo usa otro jugador: se prueba otro
+            }
+        }
+        throw new IOException("No hay un puerto libre para el jugador");
     }
 
     // Registrarse como jugador (CU1)
@@ -159,6 +178,7 @@ public class AppCliente {
             ICasoUsoSolicitarInicio solicitarInicio,
             ModeloElegirTablero modeloElegir,
             AtomicReference<NivelDTO> nivel,
+            AtomicReference<ModeloSalaEspera> modeloSala,
             mvcingreso.FrmSalaEspera frmSalaIngreso) {
 
         ControladorRegistro controlador = new ControladorRegistro(modeloRegistro);
@@ -167,8 +187,6 @@ public class AppCliente {
 
         modeloRegistro.agregarObservador(frmRegistrar);
         modeloRegistro.agregarObservador(new FrmConfigurarPartida(controlador));
-
-        AtomicReference<ModeloSalaEspera> modeloSala = new AtomicReference<>();
 
         modeloRegistro.agregarObservador(modelo -> {
 
@@ -238,6 +256,11 @@ public class AppCliente {
 
         ControladorElegirTablero controladorElegir = new ControladorElegirTablero(modeloElegir);
         FrmElegirTablero frmElegir = new FrmElegirTablero(controladorElegir);
+        // La ventana de la partida anterior ya no escucha
+        if (frmElegirActual != null) {
+            modeloElegir.quitarSubscriptor(frmElegirActual);
+        }
+        frmElegirActual = frmElegir;
         modeloElegir.agregarSubscriptor(frmElegir);
         modeloSala.setAlAceptarse(() -> SwingUtilities.invokeLater(() -> {
             sala.dispose();
@@ -246,8 +269,10 @@ public class AppCliente {
         }));
     }
 
-    private static void armarPartida(ICasoUsoCliente casoUso, JugadorJuegoDTO jugadorConTablero, NivelDTO nivel) {
+    private static void armarPartida(ICasoUsoCliente casoUso, JugadorJuegoDTO jugadorConTablero, NivelDTO nivel,
+            Runnable alSiguientePartida) {
         ModeloPartida modelo = new ModeloPartida(casoUso, jugadorConTablero, nivel);
+        modelo.setAlSiguientePartida(alSiguientePartida);
         casoUso.setObservador(modelo);
         Controlador controlador = new Controlador(modelo);
         try {

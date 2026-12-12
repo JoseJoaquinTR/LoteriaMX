@@ -4,6 +4,7 @@ import com.itson.protocolo.dto.ListaTablerosDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.TableroDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
+import com.itson.servidor.dominio.EstadoPartida;
 import com.itson.servidor.dominio.IPartida;
 
 public class CasoUsoIniciarPartida implements IIniciarPartidaGriton {
@@ -38,6 +39,17 @@ public class CasoUsoIniciarPartida implements IIniciarPartidaGriton {
             emisor.enviarA(new Mensaje(TipoMensaje.ESPERAR_JUGADORES, ID_GRITON, null), idJugador);
             return;
         }
+        iniciarPartida();
+    }
+
+    @Override
+    public synchronized void jugadorSalio() {
+        if (partida.isSolicitudAceptada() && partida.getEstado() == EstadoPartida.ESPERA && partida.todosTienenTablero()) {
+            iniciarPartida();
+        }
+    }
+
+    private void iniciarPartida() {
         partida.barajar();
         partida.definirOrdenTurnos();
         emisor.enviarATodos(new Mensaje(TipoMensaje.INICIAR_PARTIDA, ID_GRITON, null));

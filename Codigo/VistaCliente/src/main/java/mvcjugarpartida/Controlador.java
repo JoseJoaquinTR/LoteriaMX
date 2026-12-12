@@ -18,4 +18,8 @@ public class Controlador {
     public void marcarJugada(TipoJugadaDTO tipo) {
         modelo.marcarJugada(tipo);
     }
+
+    public void siguientePartida() {
+        modelo.siguientePartida();
+    }
 }

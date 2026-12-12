@@ -28,6 +28,20 @@ public class ModeloElegirTablero implements IModeloElegirTablero, IObservadorIni
         subscriptores.add(subscriptor);
     }
 
+    public void quitarSubscriptor(ISubscriptor subscriptor) {
+        subscriptores.remove(subscriptor);
+    }
+
+    // Volver a jugar: se elige tablero otra vez.
+    public synchronized void reiniciar() {
+        tablerosDisponibles.clear();
+        tableroSeleccionado = null;
+        tableroAsignado = null;
+        jugadorLocal = null;
+        mensaje = null;
+        partidaIniciada = false;
+    }
+
     private void notificarSubscriptores(EventoElegirTablero evento) {
         this.evento = evento;
         for (ISubscriptor subscriptor : subscriptores) {

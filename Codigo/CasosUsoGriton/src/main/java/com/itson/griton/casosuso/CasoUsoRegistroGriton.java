@@ -66,11 +66,6 @@ class CasoUsoRegistroGriton implements ICasoUsoRegistroGriton {
         return true;
     }
 
-    @Override
-    public boolean hayCupo(int idJugador) {
-        return partida.hayCupo(idJugador);
-    }
-
     private void responder(TipoMensaje tipo, String contenido, String ip, int puerto) {
         emisor.notificar(new Mensaje(tipo, ID_GRITON, contenido), ip, puerto);
     }

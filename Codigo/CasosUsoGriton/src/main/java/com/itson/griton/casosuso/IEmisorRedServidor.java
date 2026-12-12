@@ -18,4 +18,7 @@ public interface IEmisorRedServidor extends INotificadorCartas {
     void notificar(Mensaje m, String ip, int puerto);
     
     void registrarIp(int idJugador, String ip);
+
+    // Deja de avisarle a ese jugador.
+    void quitarIp(int idJugador);
 }

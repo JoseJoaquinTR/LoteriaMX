@@ -18,4 +18,10 @@ public interface IGestionIngreso {
 
     boolean esAnfitrion(int idJugador);
 
+    // Volver a jugar: regresa a la sala sin pedir permiso. Regresa true si entro.
+    boolean regresarJugador(int idJugador, RegistroDTO datosJugador, String ipOrigen);
+
+    // Quita al jugador de la partida y avisa a los demas.
+    void jugadorSalio(int idJugador);
+
 }

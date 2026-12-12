@@ -1,7 +1,6 @@
 package com.itson.protocolo.mensajes;
 
 public enum TipoMensaje {
-    REGISTRAR_JUGADOR,
     INICIO_JUEGO,
     CARTA_CANTADA,
     MARCAR_CASILLA,
@@ -16,7 +15,6 @@ public enum TipoMensaje {
     RECHAZO,
     SOLICITUD_ACEPTADA,
     SOLICITUD_RECHAZADA,
-    JUGADORES_SALA,
     SOLICITAR_TABLEROS_DISPONIBLES,
     TABLEROS_DISPONIBLES,
     ELEGIR_TABLERO,
@@ -40,5 +38,8 @@ public enum TipoMensaje {
     RESPUESTA_SOLICITUD,
     INGRESO_NO_PERMITIDO,
     INGRESO_ACEPTADO,
-    JUGADORES_ACTUALIZADOS
+    JUGADORES_ACTUALIZADOS,
+    // Volver a jugar y salir de la partida
+    REGRESAR_A_PARTIDA,
+    SALIR_DE_PARTIDA
 }

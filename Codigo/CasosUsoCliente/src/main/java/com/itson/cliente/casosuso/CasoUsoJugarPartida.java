@@ -14,7 +14,7 @@ import com.itson.protocolo.dto.InicioJuegoDTO;
 import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.JugadorPartidaDTO;
 import com.itson.protocolo.dto.Mensaje;
-import com.itson.protocolo.dto.RegistroDTO;
+
 import com.itson.protocolo.mensajes.TipoMensaje;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,11 +53,6 @@ class CasoUsoJugarPartida implements ICasoUsoCliente {
         return jugadorLocal;
     }
 
-    @Override
-    public void unirseAPartida() {
-        RegistroDTO registro = new RegistroDTO(jugadorLocal.nombre(), jugadorLocal.avatar(), new CartaDTO[0]);
-        emisorRed.enviar(new Mensaje(TipoMensaje.REGISTRAR_JUGADOR, jugadorLocal.id(), registro));
-    }
 
     @Override
     public boolean marcarCasilla(CasillaJuegoDTO casilla) {

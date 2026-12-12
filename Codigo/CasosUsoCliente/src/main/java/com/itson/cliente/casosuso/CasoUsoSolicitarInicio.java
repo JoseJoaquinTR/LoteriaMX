@@ -1,13 +1,8 @@
 package com.itson.cliente.casosuso;
 
-import com.itson.cliente.casosuso.dto.JugadorJuegoDTO;
-import com.itson.protocolo.dto.JugadorPartidaDTO;
-import com.itson.protocolo.dto.JugadoresSalaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.SolicitudDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
-import java.util.ArrayList;
-import java.util.List;
 
 // Caso de uso Solicitar inicio (CU3) del cliente. Envia y avisa, las reglas las decide el servidor.
 class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
@@ -74,14 +69,5 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicio {
     @Override
     public void solicitudRechazada() {
         observador.updateSolicitudRechazada();
-    }
-
-    @Override
-    public void jugadoresSalaRecibidos(JugadoresSalaDTO sala) {
-        List<JugadorJuegoDTO> jugadores = new ArrayList<>();
-        for (JugadorPartidaDTO jugador : sala.jugadores()) {
-            jugadores.add(new JugadorJuegoDTO(jugador.id(), jugador.nombre(), jugador.avatar(), List.of()));
-        }
-        observador.updateJugadores(jugadores);
     }
 }

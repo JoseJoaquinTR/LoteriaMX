@@ -32,17 +32,6 @@ final class MapeadorDTO {
         return new CartaDTO(carta.getNumero(), carta.getNombre(), carta.getImagen());
     }
 
-    static int[] aNumeros(CartaDTO[] tablero) {
-        if (tablero == null) {
-            return null;
-        }
-        int[] numeros = new int[tablero.length];
-        for (int i = 0; i < tablero.length; i++) {
-            numeros[i] = tablero[i].numero();
-        }
-        return numeros;
-    }
-
     static InicioJuegoDTO aDTO(List<JugadorInfo> jugadores) {
         JugadorPartidaDTO[] dtos = new JugadorPartidaDTO[jugadores.size()];
         for (int i = 0; i < dtos.length; i++) {

@@ -24,14 +24,18 @@ class Partida implements IPartida {
     private static final int SIN_ANFITRION = -1;
     // Con mas jugadores ya no se solicita inicio (CU3)
     private static final int MAX_PARA_SOLICITAR = 3;
+    // Con 4 jugadores la partida inicia sola (CU2)
+    private static final int INICIO_AUTOMATICO = 4;
 
     private final Set<Integer> idsSolicitantesPendientes = new HashSet<>();
+    // Quienes jugaron la partida anterior y pueden volver sin pedir permiso
+    private final Set<Integer> idsPartidaAnterior = new HashSet<>();
 
     private Configuracion configuracion;
     private int idAnfitrion = SIN_ANFITRION;
-    private final ListaTablero listaTablero = new ListaTablero();
-    private final Mazo mazo = new Mazo();
-    private final HistorialCartas historial = new HistorialCartas();
+    private ListaTablero listaTablero = new ListaTablero();
+    private Mazo mazo = new Mazo();
+    private HistorialCartas historial = new HistorialCartas();
     private final List<Jugador> jugadores = new ArrayList<>();
     private final List<Integer> ordenTurnos = new ArrayList<>();
     private final Set<TipoJugada> puntajesReclamados = EnumSet.noneOf(TipoJugada.class);
@@ -203,7 +207,7 @@ class Partida implements IPartida {
 
     @Override
     public synchronized Carta gritarCarta() {
-        if (estado == EstadoPartida.FINALIZADA) {
+        if (estado != EstadoPartida.CURSO) {
             return null;
         }
         Carta carta = mazo.sacarCarta();
@@ -302,6 +306,7 @@ class Partida implements IPartida {
     @Override
     public synchronized boolean validarDisponibilidad() {
         return existeAnfitrion()
+                && !jugadores.isEmpty()
                 && getEstado() == EstadoPartida.ESPERA
                 && getNumJugadores() < configuracion.getMaxJugadores()
                 && idSolicitante == SIN_SOLICITUD
@@ -342,8 +347,94 @@ class Partida implements IPartida {
         buscarJugador(id).setPuerto(puerto);
     }
 
+    // Volver a jugar y salir de la partida
+
+    @Override
+    public synchronized boolean iniciarSiEstaCompleta() {
+        if (estado != EstadoPartida.ESPERA || solicitudAceptada || jugadores.size() != INICIO_AUTOMATICO) {
+            return false;
+        }
+        terminarSolicitud();
+        solicitudAceptada = true;
+        return true;
+    }
+
+    @Override
+    public synchronized void reiniciarJuego() {
+        idsPartidaAnterior.clear();
+        jugadores.forEach(j -> idsPartidaAnterior.add(j.getId()));
+        jugadores.clear();
+        limpiarJuego();
+        estado = EstadoPartida.ESPERA;
+        if (idsPartidaAnterior.isEmpty()) {
+            reiniciarTodo();
+        }
+    }
+
+    @Override
+    public synchronized boolean regresarJugador(int id, String nombre, String avatar) {
+        if (!idsPartidaAnterior.contains(id) || estado != EstadoPartida.ESPERA || solicitudAceptada
+                || jugadores.size() >= configuracion.getMaxJugadores() || !validarNombreDisponible(nombre)) {
+            return false;
+        }
+        idsPartidaAnterior.remove(id);
+        registrarJugador(id, nombre, avatar, null);
+        reasignarAnfitrion();
+        return true;
+    }
+
+    @Override
+    public synchronized boolean quitarJugador(int id) {
+        idsPartidaAnterior.remove(id);
+        idsSolicitantesPendientes.remove(id);
+        boolean estaba = jugadores.removeIf(j -> j.getId() == id);
+        if (!jugadores.isEmpty()) {
+            reasignarAnfitrion();
+        } else if (estado == EstadoPartida.CURSO) {
+            // Sin jugadores la partida termina y el Griton la reinicia
+            terminar(null);
+        } else if (estado != EstadoPartida.FINALIZADA && idsPartidaAnterior.isEmpty()) {
+            limpiarJuego();
+            reiniciarTodo();
+        }
+        return estaba;
+    }
+
+    @Override
+    public synchronized boolean isSolicitudAceptada() {
+        return solicitudAceptada;
+    }
+
+    // Si el anfitrion ya no esta, lo es el primero que quede
+    private void reasignarAnfitrion() {
+        if (buscarJugador(idAnfitrion) == null && !jugadores.isEmpty()) {
+            idAnfitrion = jugadores.get(0).getId();
+        }
+    }
+
+    // Tableros, cartas y puntajes nuevos, con los mismos jugadores
+    private void limpiarJuego() {
+        listaTablero = new ListaTablero();
+        mazo = new Mazo();
+        historial = new HistorialCartas();
+        puntajesReclamados.clear();
+        ordenTurnos.clear();
+        ganador = null;
+        idSolicitante = SIN_SOLICITUD;
+        solicitudAceptada = false;
+    }
+
+    // Sin nadie en la partida se empieza desde el registro (CU1)
+    private void reiniciarTodo() {
+        idAnfitrion = SIN_ANFITRION;
+        idsSolicitantesPendientes.clear();
+        configuracion = Configuracion.porDefecto(configuracion.getDificultad());
+        estado = EstadoPartida.ESPERA;
+    }
+
     @Override
     public synchronized int getIdAnfitrion() {
+
         return idAnfitrion;
     }
 

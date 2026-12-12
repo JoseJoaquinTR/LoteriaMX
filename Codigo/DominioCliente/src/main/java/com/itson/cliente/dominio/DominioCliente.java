@@ -8,7 +8,7 @@ import java.util.Map;
  */
 class DominioCliente implements IDominio {
 
-    private final HistorialCartas historial = new HistorialCartas();
+    private HistorialCartas historial = new HistorialCartas();
     private Jugador jugadorLocal;
 
     @Override
@@ -56,5 +56,14 @@ class DominioCliente implements IDominio {
     @Override
     public String validarConfiguracion(int numJugadores, Map<TipoJugada, Integer> puntajes) {
         return Partida.validarConfiguracion(numJugadores, puntajes);
+    }
+
+    @Override
+    public void reiniciarPartida() {
+        historial = new HistorialCartas();
+        if (jugadorLocal != null) {
+            JugadorInfo info = jugadorLocal.aInfo();
+            jugadorLocal = Jugador.crear(info.id(), info.nombre(), info.avatar());
+        }
     }
 }

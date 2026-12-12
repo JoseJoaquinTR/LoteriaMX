@@ -62,23 +62,10 @@ public class ReceptorRedServidor implements IReceptorExterno {
                     emisor.registrarIp(m.getIdJugador(), ipOrigen);
                 }
             }
-            case CONFIGURAR_PARTIDA -> {
-                if (registro.configurarPartida(m.getIdJugador(),
-                        (ConfiguracionPartidaDTO) m.getContenido())) {
-                    griton.jugadoresActualizados(m.getIdJugador());
-                }
-            }
-            case REGISTRAR_JUGADOR -> {
-                if (!registro.hayCupo(m.getIdJugador())) {
-                    break;
-                }
-                emisor.registrarIp(m.getIdJugador(), ipOrigen);
-                juego.jugadorRegistrado(m.getIdJugador(),
-                        (RegistroDTO) m.getContenido());
+            case CONFIGURAR_PARTIDA ->
+                registro.configurarPartida(m.getIdJugador(),
+                        (ConfiguracionPartidaDTO) m.getContenido());
 
-                // Compatibilidad con el registro directo
-                griton.jugadoresActualizados(m.getIdJugador());
-            }
             case MARCAR_CASILLA ->
                 juego.casillaMarcadaRecibida(m.getIdJugador(),
                         (CasillaDTO) m.getContenido());
@@ -119,6 +106,20 @@ public class ReceptorRedServidor implements IReceptorExterno {
                             respuesta.idJugador(),
                             respuesta.acepta());
                 }
+            }
+
+            // Volver a jugar y salir de la partida
+            case REGRESAR_A_PARTIDA -> {
+                if (gestionIngreso.regresarJugador(m.getIdJugador(),
+                        (RegistroDTO) m.getContenido(), ipOrigen)) {
+                    griton.jugadoresActualizados(m.getIdJugador());
+                }
+            }
+
+            case SALIR_DE_PARTIDA -> {
+                griton.jugadoresActualizados(m.getIdJugador());
+                gestionIngreso.jugadorSalio(m.getIdJugador());
+                iniciarPartida.jugadorSalio();
             }
 
             default -> {

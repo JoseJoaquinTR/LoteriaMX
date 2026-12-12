@@ -96,11 +96,46 @@ public class CasoUsoGestionIngreso implements IGestionIngreso {
 
         limpiarContextoPendiente(idJugador);
 
-        // Inicio automatico al los cuatro jugadores.
-        if (partida.getNumJugadores() == 4) {
+        iniciarSiEstaCompleta();
+    }
+
+    @Override
+    public synchronized boolean regresarJugador(int idJugador, RegistroDTO datosJugador, String ipOrigen) {
+        if (!partida.regresarJugador(idJugador, datosJugador.nombre(), datosJugador.avatar())) {
+            notificador.notificar(prepararAvisoPartidaNoDisponible(), ipOrigen, datosJugador.puerto());
+            return false;
+        }
+        notificador.registrarIp(idJugador, ipOrigen);
+        JugadoresSalaDTO listaJugadores = new JugadoresSalaDTO(MapeadorDTO.aDTO(partida.obtenerJugadores()).jugadores());
+        notificador.enviarA(prepararAvisoIngresoAceptado(listaJugadores), idJugador);
+        notificador.enviarATodosExcepto(prepararActualizacionJugadores(listaJugadores), idJugador);
+        iniciarSiEstaCompleta();
+        return true;
+    }
+
+    @Override
+    public synchronized void jugadorSalio(int idJugador) {
+        int anfitrionAntes = partida.getIdAnfitrion();
+        boolean estaba = partida.quitarJugador(idJugador);
+        notificador.quitarIp(idJugador);
+        contextosPendientes.remove(idJugador);
+        if (!estaba) {
+            return;
+        }
+        JugadoresSalaDTO listaJugadores = new JugadoresSalaDTO(MapeadorDTO.aDTO(partida.obtenerJugadores()).jugadores());
+        notificador.enviarATodos(prepararActualizacionJugadores(listaJugadores));
+        // El nuevo anfitrion recibe las solicitudes que nadie contesto
+        if (partida.getIdAnfitrion() != anfitrionAntes) {
+            contextosPendientes.forEach((id, contexto)
+                    -> notificador.enviarA(prepararAvisoAnfitrion(id, contexto.datosJugador()), partida.getIdAnfitrion()));
+        }
+    }
+
+    // Inicio automatico con los cuatro jugadores.
+    private void iniciarSiEstaCompleta() {
+        if (partida.iniciarSiEstaCompleta()) {
             notificador.enviarATodos(new Mensaje(TipoMensaje.SOLICITUD_ACEPTADA, ID_GRITON, null));
         }
-
     }
 
     private Mensaje prepararAvisoPartidaNoDisponible() {

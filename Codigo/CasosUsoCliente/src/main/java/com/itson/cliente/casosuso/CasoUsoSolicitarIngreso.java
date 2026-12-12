@@ -43,6 +43,18 @@ public class CasoUsoSolicitarIngreso implements ICasoUsoIngreso, IRecepcionIngre
         emisorRed.enviar(prepararSolicitud(datosJugador));
     }
 
+    @Override
+    public void regresarAPartida(JugadorDTO datosJugador) {
+        dominio.reiniciarPartida();
+        RegistroDTO registro = new RegistroDTO(datosJugador.nombre(), datosJugador.avatar(), new CartaDTO[0], puertoLocal);
+        emisorRed.enviar(new Mensaje(TipoMensaje.REGRESAR_A_PARTIDA, idJugador, registro));
+    }
+
+    @Override
+    public void salirDePartida() {
+        emisorRed.enviar(new Mensaje(TipoMensaje.SALIR_DE_PARTIDA, idJugador, null));
+    }
+
     private Mensaje prepararSolicitud(JugadorDTO datosJugador) {
 
         RegistroDTO registro = new RegistroDTO(datosJugador.nombre(), datosJugador.avatar(), new CartaDTO[0], puertoLocal);

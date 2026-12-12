@@ -15,4 +15,10 @@ public interface ICasoUsoIngreso {
     void solicitarIngreso(JugadorDTO datosJugador);
 
     void responderSolicitud(int idJugador, boolean acepta);
+
+    // Volver a jugar: regresa a la sala con los mismos datos.
+    void regresarAPartida(JugadorDTO datosJugador);
+
+    // Avisa al servidor que el jugador se fue.
+    void salirDePartida();
 }

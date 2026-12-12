@@ -19,6 +19,7 @@ import java.io.IOException;
 /**
  * Raiz de composicion del servidor: crea los componentes, los conecta y lleva
  * el ritmo del Griton (una carta cada INTERVALO_MS). No tiene logica del juego.
+ * Al terminar una partida sigue escuchando para la siguiente.
  */
 public class AppServidor {
 
@@ -52,21 +53,24 @@ public class AppServidor {
         IGestionIngreso gestionIngreso = FabricaCasoUsoGriton.crearGestionIngreso(partida, emisorRed);
 
         receptor.setGestionIngreso(gestionIngreso);
+        solicitarInicio.setObservador(() -> System.out.println("Todos aceptaron, esperando que elijan tablero..."));
 
         System.out.println("Griton escuchando en el puerto " + PUERTO);
-        System.out.println("Esperando que se acepte una solicitud de inicio y que todos elijan tablero...");
-        while (!partida.todosTienenTablero()) {
-            Thread.sleep(500);
-        }
-
-        casoUso.iniciarJuego();
         while (true) {
-            System.out.println((INTERVALO_MS / 1000) + " segundos para la siguiente carta");
-            Thread.sleep(INTERVALO_MS);
-            if (!casoUso.gritarCarta()) {
-                break;
+            System.out.println("Esperando que se acepte una solicitud de inicio y que todos elijan tablero...");
+            while (!partida.todosTienenTablero()) {
+                Thread.sleep(500);
             }
+
+            casoUso.iniciarJuego();
+            while (true) {
+                System.out.println((INTERVALO_MS / 1000) + " segundos para la siguiente carta");
+                Thread.sleep(INTERVALO_MS);
+                if (!casoUso.gritarCarta()) {
+                    break;
+                }
+            }
+            System.out.println("La partida termino. Se envio el resultado; los jugadores pueden volver a jugar.");
         }
-        System.out.println("La partida termino. Se envio el resultado a los jugadores.");
     }
 }

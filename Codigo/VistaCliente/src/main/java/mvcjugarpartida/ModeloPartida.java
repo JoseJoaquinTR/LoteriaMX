@@ -44,6 +44,7 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
     private String mensaje;
     private ResultadoPartidaDTO resultado;
     private EventoModelo evento;
+    private Runnable alSiguientePartida;
 
     public ModeloPartida(ICasoUso casoUso, JugadorJuegoDTO jugadorLocal, NivelDTO nivel) {
         this.casoUso = casoUso;
@@ -53,6 +54,17 @@ public class ModeloPartida implements IModelo, IObservadorPartida {
 
     public void agregarObserver(IObservador observador) {
         this.observador = observador;
+    }
+
+    // Lo conecta quien arma la aplicacion: regresa a la sala.
+    public void setAlSiguientePartida(Runnable alSiguientePartida) {
+        this.alSiguientePartida = alSiguientePartida;
+    }
+
+    public void siguientePartida() {
+        if (alSiguientePartida != null) {
+            alSiguientePartida.run();
+        }
     }
 
     public synchronized void agregarJugadorRemoto(JugadorJuegoDTO jugador) {

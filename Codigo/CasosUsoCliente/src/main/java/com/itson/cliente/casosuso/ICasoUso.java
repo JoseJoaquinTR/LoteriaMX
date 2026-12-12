@@ -12,8 +12,6 @@ public interface ICasoUso {
 
     JugadorJuegoDTO crearJugador(int id, String nombre, String avatar);
 
-    void unirseAPartida();
-
     boolean marcarCasilla(CasillaJuegoDTO casilla);
 
     ResultadoJugadaDTO marcarJugada(TipoJugadaDTO tipo);

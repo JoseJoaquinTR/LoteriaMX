@@ -28,6 +28,11 @@ public class EmisorRedServidor implements IEmisorRedServidor {
     }
 
     @Override
+    public void quitarIp(int idJugador) {
+        ipsJugadores.remove(idJugador);
+    }
+
+    @Override
     public void enviarATodos(Mensaje m) {
         byte[] datos = traductor.traducirABytes(m);
         ipsJugadores.forEach((id, ip) -> dispatcher.enviar(datos, ip, puertoBase + id));

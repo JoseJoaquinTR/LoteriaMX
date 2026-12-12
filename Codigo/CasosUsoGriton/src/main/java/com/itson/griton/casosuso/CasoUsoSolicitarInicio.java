@@ -1,6 +1,5 @@
 package com.itson.griton.casosuso;
 
-import com.itson.protocolo.dto.JugadoresSalaDTO;
 import com.itson.protocolo.dto.Mensaje;
 import com.itson.protocolo.dto.SolicitudDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
@@ -31,11 +30,14 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicioGriton {
 
     @Override
     public synchronized void solicitarInicio(int idJugador) {
-        if (!partida.puedeSolicitarInicio()) {
-            emisor.enviarA(new Mensaje(TipoMensaje.SOLICITUD_RECHAZADA, ID_GRITON, null), idJugador);
-            return;
+        // Junto con la Partida para que nadie entre a media revision
+        synchronized (partida) {
+            if (!partida.puedeSolicitarInicio()) {
+                emisor.enviarA(new Mensaje(TipoMensaje.SOLICITUD_RECHAZADA, ID_GRITON, null), idJugador);
+                return;
+            }
+            partida.registrarSolicitud(idJugador);
         }
-        partida.registrarSolicitud(idJugador);
         SolicitudDTO aviso = new SolicitudDTO(partida.getNumAceptados(), partida.getNumJugadores(), true);
         emisor.enviarATodosExcepto(new Mensaje(TipoMensaje.SOLICITUD_INICIO, idJugador, aviso), idJugador);
     }
@@ -69,12 +71,10 @@ class CasoUsoSolicitarInicio implements ICasoUsoSolicitarInicioGriton {
     }
 
     @Override
-    public synchronized void jugadoresActualizados(int idJugadorNuevo) {
+    public synchronized void jugadoresActualizados(int idJugador) {
         if (partida.getNumAceptados() > 0) {
             partida.terminarSolicitud();
-            emisor.enviarATodosExcepto(new Mensaje(TipoMensaje.SOLICITUD_RECHAZADA, ID_GRITON, null), idJugadorNuevo);
+            emisor.enviarATodosExcepto(new Mensaje(TipoMensaje.SOLICITUD_RECHAZADA, ID_GRITON, null), idJugador);
         }
-        JugadoresSalaDTO sala = new JugadoresSalaDTO(MapeadorDTO.aDTO(partida.obtenerJugadores()).jugadores());
-        emisor.enviarATodos(new Mensaje(TipoMensaje.JUGADORES_SALA, ID_GRITON, sala));
     }
 }

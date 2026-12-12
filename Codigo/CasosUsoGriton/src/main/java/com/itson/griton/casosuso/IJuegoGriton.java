@@ -2,7 +2,6 @@ package com.itson.griton.casosuso;
 
 import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.JugadaDTO;
-import com.itson.protocolo.dto.RegistroDTO;
 
 /**
  * Puerto de entrada del caso de uso Jugar partida del lado del servidor.
@@ -10,8 +9,6 @@ import com.itson.protocolo.dto.RegistroDTO;
  * ritmo del juego (hoy AppServidor) para iniciar y pedir cada carta.
  */
 public interface IJuegoGriton {
-
-    void jugadorRegistrado(int idJugador, RegistroDTO registro);
 
     /**
      * Arranca el juego: avisa a todos los jugadores con quienes van a jugar y

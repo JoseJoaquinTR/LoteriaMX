@@ -3,7 +3,6 @@ package com.itson.griton.casosuso;
 import com.itson.protocolo.dto.CasillaDTO;
 import com.itson.protocolo.dto.JugadaDTO;
 import com.itson.protocolo.dto.Mensaje;
-import com.itson.protocolo.dto.RegistroDTO;
 import com.itson.protocolo.mensajes.TipoMensaje;
 import com.itson.servidor.dominio.Carta;
 import com.itson.servidor.dominio.IPartida;
@@ -31,16 +30,8 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
     }
 
     @Override
-    public void jugadorRegistrado(int idJugador, RegistroDTO registro) {
-        try {
-            partida.registrarJugador(idJugador, registro.nombre(), registro.avatar(), MapeadorDTO.aNumeros(registro.tablero()));
-        } catch (IllegalArgumentException e) {
-            // Un tablero mal formado no se registra: ese jugador no entra a la partida.
-        }
-    }
-
-    @Override
-    public void iniciarJuego() {
+    public synchronized void iniciarJuego() {
+        resultadoEnviado = false;
         partida.iniciar();
         emisor.enviarATodos(new Mensaje(TipoMensaje.INICIO_JUEGO, ID_GRITON, MapeadorDTO.aDTO(partida.obtenerJugadores())));
     }
@@ -75,7 +66,8 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
     }
 
     /**
-     * Avisa a todos quien gano y la tabla de posiciones, una sola vez.
+     * Avisa a todos quien gano y la tabla de posiciones, una sola vez. Luego
+     * reinicia la partida: cada jugador decide en los resultados si vuelve.
      */
     private synchronized void enviarResultado() {
         if (resultadoEnviado) {
@@ -83,5 +75,7 @@ class CasoUsoJugarPartida implements ICasoUsoGriton {
         }
         resultadoEnviado = true;
         emisor.enviarATodos(new Mensaje(TipoMensaje.FIN_PARTIDA, ID_GRITON, MapeadorDTO.aDTO(partida.getResultado())));
+        partida.obtenerJugadores().forEach(j -> emisor.quitarIp(j.id()));
+        partida.reiniciarJuego();
     }
 }
