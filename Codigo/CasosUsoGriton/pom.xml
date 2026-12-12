@@ -21,4 +21,5 @@
             <version>1.0</version>
         </dependency>
     </dependencies>
+    <name>CasosUsoServidor</name>
 </project>
